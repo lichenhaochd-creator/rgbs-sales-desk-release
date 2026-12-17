@@ -53,6 +53,16 @@ window.__ModuleLoader__.load({
       'today.ask': '可以直接对助理说',
       'truncated': '仅显示 {shown} 条 · 共 {total} 条',
       'starter.today': '今天该跟谁？',
+      'st.newCustomer': '新建客户', 'st.newCustomer.d': '新建客户：（公司名），（国家），联系人（姓名），邮箱（邮箱）',
+      'st.newProject': '新建项目', 'st.newProject.d': '给（客户名）建一个项目：（型号或间距），（面积或尺寸），预计（金额）',
+      'st.mail': '最近来信', 'st.mail.d': '最近三天有哪些来信？',
+      'st.price': '查价格', 'st.price.d': '（型号或系列）多少钱？',
+      'st.quote': '做报价', 'st.quote.d': '给（客户名）报（型号），（宽 × 高或几列几行）',
+      'st.revise': '改报价', 'st.revise.d': '把报价（单号）的（哪一项）改成（什么）',
+      'st.transfer': '转移客户', 'st.transfer.d': '把（客户名）转给（组员名）',
+      'st.approvals': '有什么要批的', 'st.approvals.d': '有什么要批的？',
+      'st.priceChange': '改价格库', 'st.priceChange.d': '（型号或系列）的（哪一项价格）改成（多少，或涨跌多少）',
+      'st.outreach': '写开发信', 'st.outreach.d': '给（哪些客户或哪条雷达线索）写一封（什么内容）的邮件',
       'starter.log': '记一条跟进',
       'starter.customer': '看一个客户的情况',
       'starter.logDraft': '刚联系了（客户名），情况是：',
@@ -354,6 +364,16 @@ window.__ModuleLoader__.load({
       'today.ask': 'You can say to the assistant',
       'truncated': 'Showing {shown} of {total}',
       'starter.today': 'Who should I follow up today?',
+      'st.newCustomer': 'New customer', 'st.newCustomer.d': 'Create a customer: (company), (country), contact (name), email (email)',
+      'st.newProject': 'New project', 'st.newProject.d': 'Create a project for (customer): (model or pitch), (area or size), expected (amount)',
+      'st.mail': 'Recent mail', 'st.mail.d': 'Which emails came in over the last three days?',
+      'st.price': 'Look up a price', 'st.price.d': 'How much is (model or series)?',
+      'st.quote': 'Make a quote', 'st.quote.d': 'Quote (model) for (customer), (width × height or columns × rows)',
+      'st.revise': 'Revise a quote', 'st.revise.d': 'In quote (number), change (which item) to (what)',
+      'st.transfer': 'Transfer a customer', 'st.transfer.d': 'Transfer (customer) to (team member)',
+      'st.approvals': 'Waiting for approval', 'st.approvals.d': 'What is waiting for my approval?',
+      'st.priceChange': 'Change a price', 'st.priceChange.d': 'Change (which price item) of (model or series) to (value, or up / down by)',
+      'st.outreach': 'Write outreach email', 'st.outreach.d': 'Write an email about (what) to (which customers or radar lead)',
       'starter.log': 'Log a follow-up',
       'starter.customer': 'Check a customer',
       'starter.logDraft': 'I just contacted (customer). Update: ',
@@ -677,6 +697,7 @@ window.__ModuleLoader__.load({
 .rgbsd button:focus-visible,.rgbsd a:focus-visible,.rgbsd input:focus-visible{outline:2px solid var(--dsw-alias-border-selected);outline-offset:1px}
 .rgbsd-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-card-fill);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .rgbsd-chip:hover{background:var(--dsw-alias-card-fill-hover)}
+.rgbsd-chips{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%}
 .rgbsd-dot{width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-success-primary);flex:none;align-self:center}
 .rgbsd-dot-off{background:var(--dsw-alias-state-warn-primary)}
 .rgbsd-strip{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:4px 6px 8px;width:100%;max-width:calc(var(--dsh-composer-card-max-width,720px) - 2 * var(--dsh-composer-dock-inset,12px));margin:0 auto;font-size:12px;color:var(--dsw-alias-label-secondary)}
@@ -1976,6 +1997,41 @@ window.__ModuleLoader__.load({
         const TurnCards = (props) => h(Boundary, null, h(TurnCardsInner, props));
 
         // ---------- 输入框上方一条 ----------
+        // ---------- 新会话的提示按钮 ----------
+        // 先做过「每个功能一个、分五组」, 用户看后说太多, 定为下面七个(12-17)。只列这个账号在 CRM 里办得了的(与 lib/tools.js 的 NEED 同一组条件)。
+        // send = 点了直接发出去(不需要补内容的查询); 否则把一句带(括号占位)的话填进输入框, 补完再发。
+        // 每种账号各一套(用户 12-17 定按角色分): 要调某个角色的按钮, 改 STARTER_SETS 里那一行的清单和顺序就行。
+        const STARTER_DEFS = {
+          newCustomer: { need: 'write' }, newProject: { need: 'write' }, mail: { need: 'crm', send: true }, price: { need: 'any' }, quote: { need: 'any' }, revise: { need: 'any' }, outreach: { need: 'crm' },
+          transfer: { need: 'transfer' }, approvals: { need: 'approve', send: true, count: 'approvals' }, priceChange: { need: 'edit_prices' },
+        };
+        const STARTER_SETS = {
+          sales: ['newCustomer', 'newProject', 'mail', 'price', 'quote', 'revise', 'outreach'],
+          lead: ['newCustomer', 'newProject', 'mail', 'price', 'quote', 'revise', 'outreach', 'transfer'],
+          inquiry: ['approvals', 'price', 'quote', 'revise', 'priceChange'],
+          admin: ['approvals', 'mail', 'price', 'quote', 'revise', 'outreach'],
+        };
+        const starterSet = (me) => STARTER_SETS[me.role === 'admin' ? 'admin' : me.role === 'inquiry' ? 'inquiry' : me.is_lead ? 'lead' : 'sales'];
+        const starterAllowed = (need, me) => {
+          const can = me.can || {};
+          if (need === 'any') return true;
+          if (need === 'crm') return me.role !== 'inquiry';
+          if (need === 'assign') return !!(can.assign_inquiry || can.transfer);
+          return !!can[need];
+        };
+        function Starters({ me, t, inputActions }) {
+          // 清单按角色给; 权限这一层照留(角色清单里的事这个账号实际办不了时不显示, 例如权限在 CRM 里被调过)
+          const list = starterSet(me).map((k) => ({ k, ...STARTER_DEFS[k] })).filter((x) => starterAllowed(x.need, me));
+          const counts = me.counts || {};
+          if (!list.length) return null;
+          return h(React.Fragment, null,
+            h('span', { className: 'rgbsd-grow', style: { flexBasis: '100%', height: 0 } }),
+            h('div', { className: 'rgbsd-chips' }, list.map((x) => h('button', {
+              key: x.k, type: 'button', className: 'rgbsd-chip', title: x.send ? undefined : t(`st.${x.k}.d`),
+              onClick: () => (x.send ? say(inputActions, sayT(t, `st.${x.k}.d`)) : inputActions.setDraft(t(`st.${x.k}.d`))),
+            }, t(`st.${x.k}`), x.count && counts[x.count] ? h('span', { className: 'rgbsd-num rgbsd-warn', style: { marginLeft: 6 } }, counts[x.count]) : null))));
+        }
+
         function StripInner({ useSession, inputActions, sessionId, t }) {
           const c = useStore(conn);
           const blank = useSession((s) => !!s.blank);
@@ -1997,15 +2053,7 @@ window.__ModuleLoader__.load({
               h('span', { className: 'rgbsd-ter' }, `${t('focus')}：`),
               h('span', { className: 'rgbsd-wrap', style: { color: 'var(--dsw-alias-label-primary)' } }, [f.customer, f.project].filter(Boolean).join(' › ')),
               h('button', { type: 'button', className: 'rgbsd-x', 'aria-label': t('focus.clear'), onClick: () => { const next = { ...focus.get() }; next[sessionId] = { seq: Number.MAX_SAFE_INTEGER }; focus.set(next); } }, '×')) : null,
-            blank ? h(React.Fragment, null,
-              h('span', { className: 'rgbsd-grow', style: { flexBasis: '100%', height: 0 } }),
-              h('button', { type: 'button', className: 'rgbsd-chip', onClick: () => say(inputActions, sayT(t, 'starter.today')) },
-                t('starter.today'), counts.followups_due ? h('span', { className: 'rgbsd-num rgbsd-warn', style: { marginLeft: 6 } }, counts.followups_due) : null),
-              h('button', { type: 'button', className: 'rgbsd-chip', onClick: () => inputActions.setDraft(t('starter.logDraft')) }, t('starter.log')),
-              h('button', { type: 'button', className: 'rgbsd-chip', onClick: () => inputActions.setDraft(t('starter.customerDraft')) }, t('starter.customer')),
-              h('button', { type: 'button', className: 'rgbsd-chip', onClick: () => say(inputActions, sayT(t, 'starter.inquiries')) },
-                t('starter.inquiries'), counts.new_inquiries ? h('span', { className: 'rgbsd-num rgbsd-warn', style: { marginLeft: 6 } }, counts.new_inquiries) : null),
-              h('button', { type: 'button', className: 'rgbsd-chip', onClick: () => say(inputActions, sayT(t, 'starter.mail')) }, t('starter.mail'))) : null);
+            blank ? h(Starters, { me, t, inputActions }) : null);
         }
         const Strip = (props) => h(Boundary, null, h(StripInner, props));
 
