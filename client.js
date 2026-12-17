@@ -240,6 +240,7 @@ window.__ModuleLoader__.load({
       'home.work': '客户与项目', 'home.work.due': '该跟进 {n}', 'home.work.projects': '在跟项目', 'home.work.customers': '客户', 'home.work.open': '在跟 {n}',
       'home.work.none.customers': '名下还没有客户', 'home.work.none.projects': '没有在跟的项目',
       'home.price': '价格表',
+      'demo.bar': '演示环境', 'demo.note': '连的是 CRM 演示环境：数据是正式系统的副本，在这里办的事不会进入正式系统，每晚自动重置。',
       'upd.title': '有新版本 {latest}', 'upd.how': '现在是 {current}。复制地址，到 DSH 插件页重新添加一次，然后重启 DSH。', 'upd.copy': '复制地址', 'upd.copied': '已复制',
       'pend.web.go': '去 CRM 网页确认', 'pend.web.check': '我确认过了', 'pend.web.note': '审批和改价格库要你本人登录 CRM 后确认，10 分钟内有效',
       'home.changes': '经业务台办过的事（近 7 天）', 'home.say.quote': '做一份报价', 'home.say.quoteDraft': '帮我给客户 做一份报价，型号 ，尺寸 ',
@@ -559,6 +560,7 @@ window.__ModuleLoader__.load({
       'home.work': 'Customers & projects', 'home.work.due': 'Due {n}', 'home.work.projects': 'Projects', 'home.work.customers': 'Customers', 'home.work.open': '{n} open',
       'home.work.none.customers': 'No customers yet', 'home.work.none.projects': 'No open projects',
       'home.price': 'Price list',
+      'demo.bar': 'Demo environment', 'demo.note': 'Connected to the CRM demo environment: the data is a copy of the live system, nothing you do here reaches the live system, and it resets every night.',
       'upd.title': 'Version {latest} is available', 'upd.how': 'You have {current}. Copy the address, add it again on the DSH Plugins page, then restart DSH.', 'upd.copy': 'Copy address', 'upd.copied': 'Copied',
       'pend.web.go': 'Confirm in CRM', 'pend.web.check': 'I have confirmed', 'pend.web.note': 'Approvals and price changes are confirmed by you in the CRM after signing in. Valid for 10 minutes.',
       'home.changes': 'Done through Sales Desk (last 7 days)', 'home.say.quote': 'Draft a quote', 'home.say.quoteDraft': 'Draft a quote for customer , model , size ',
@@ -824,6 +826,8 @@ canvas[data-home-whale]{display:none}
 .rgbsd-enter{animation:rgbsd-in .28s cubic-bezier(.22,1,.36,1) both}
 @media (prefers-reduced-motion:reduce){.rgbsd-enter{animation:none}.rgbsd-kpi{transition:none}}
 .rgbsd-update{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-card-fill);font-size:13px}
+.rgbsd-demo{border-color:color-mix(in srgb,#d97706 45%,transparent);background:color-mix(in srgb,#f59e0b 12%,transparent)}
+.rgbsd-demo>svg{color:#d97706;flex:none}
 .rgbsd-update-spec{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:3px 8px;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere;min-width:0}
 .rgbsd-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .rgbsd-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-card-fill);color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
@@ -2700,6 +2704,8 @@ canvas[data-home-whale]{display:none}
               h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.title', { latest: text(upd.latest) })), h('span', { className: 'rgbsd-sec' }, ` ${t('upd.how', { current: text(upd.current) })}`)),
               h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)),
               h('button', { type: 'button', className: 'rgbsd-btn', onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy'))) : null,
+            c.status === 'ready' && c.connected && (c.me || {}).demo ? h('div', { className: 'rgbsd-update rgbsd-demo', role: 'status' },
+              h(Icon, { name: 'warn', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('demo.bar')), h('span', { className: 'rgbsd-sec' }, ` ${t('demo.note')}`))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
               : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
                 : h(ConnectForm, { t, state: c }))));
