@@ -12,9 +12,11 @@ DeepSeek Harness（DSH）插件：在对话里办 RGBs CRM 的事——查客户
    github:lichenhaochd-creator/rgbs-sales-desk-release
    ```
 
-2. 装好后在侧栏打开「RGBs 业务台」，填入管理员发给你的 Key，点连接。
+2. 登录 CRM 网页，点右上角的钥匙图标，生成你自己的 Key 并复制。
 
-Key 是你个人的，和你的 CRM 账号绑定，不要给别人。
+3. 在 DSH 侧栏打开「RGBs 业务台」，把 Key 填进去，点连接。
+
+Key 是你个人的，和你的 CRM 账号绑定，不要给别人。忘了或丢了，回 CRM 网页同一个地方换一把，旧的立即失效。
 
 ## 更新
 
@@ -23,7 +25,7 @@ Key 是你个人的，和你的 CRM 账号绑定，不要给别人。
 也可以指定某个版本安装，地址后面加 `#v版本号`，例如：
 
 ```
-github:lichenhaochd-creator/rgbs-sales-desk-release#v0.14.2
+github:lichenhaochd-creator/rgbs-sales-desk-release#v0.14.3
 ```
 
 ## 说明
