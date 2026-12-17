@@ -42,10 +42,10 @@ export function apply(ctx) {
 
   const files = createFiles();
   /** 取 CRM 生成的 PDF 存到本机, 返回给卡片用的信息(工具与页面按钮共用)。 */
-  const fetchPdf = async (kind, ref, signal) => {
-    const r = await crm.docPdf(kind, ref, signal);
+  const fetchPdf = async (kind, ref, signal, format) => {
+    const r = await crm.docFile(kind, ref, format, signal);
     const full = await files.save(r.file, r.buffer);
-    return { kind: 'file', doc: kind === 'pi' ? 'pi' : 'quote', no: r.no, version: r.version, status: r.status, file: r.file, path: full, folder: files.dir, size_kb: Math.max(1, Math.round(r.buffer.length / 1024)) };
+    return { kind: 'file', doc: kind === 'pi' ? 'pi' : 'quote', format: format === 'xlsx' ? 'xlsx' : 'pdf', no: r.no, version: r.version, status: r.status, file: full.split(/[\\/]/).pop(), path: full, folder: files.dir, size_kb: Math.max(1, Math.round(r.buffer.length / 1024)) };
   };
   // 工具按账号权限注册(和 CRM 网页同一组权限): 这个账号办不了的事, 工具不交给助理, 它介绍自己时也就不会算上。
   // 连接 / 断开 / 打开业务台页面 / 每次工具调用之后都会重新核对一次(账号权限在 CRM 里变了也跟得上)。

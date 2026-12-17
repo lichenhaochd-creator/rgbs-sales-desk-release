@@ -1,6 +1,6 @@
 # RGBs 业务台
 
-DeepSeek Harness（DSH）插件：在对话里办 RGBs CRM 的事——查客户和邮件、记跟进、做报价、出 PDF。
+DeepSeek Harness（DSH）插件：在对话里办 RGBs CRM 的事——查客户和邮件、记跟进、做报价和 PI、取 PDF 或 Excel、看客户雷达、写开发信草稿。
 
 这个仓库只放可安装的成品，每个版本一次提交。
 
@@ -25,7 +25,7 @@ Key 是你个人的，和你的 CRM 账号绑定，不要给别人。忘了或�
 也可以指定某个版本安装，地址后面加 `#v版本号`，例如：
 
 ```
-github:lichenhaochd-creator/rgbs-sales-desk-release#v0.14.3
+github:lichenhaochd-creator/rgbs-sales-desk-release#v0.15.0
 ```
 
 ## 说明

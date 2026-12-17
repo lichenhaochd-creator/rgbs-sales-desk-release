@@ -20,7 +20,11 @@ window.__ModuleLoader__.load({
       'rgbs_inquiries', 'rgbs_file_inquiry', 'rgbs_dismiss_inquiry', 'rgbs_review_emails', 'rgbs_attach_email',
       'rgbs_emails', 'rgbs_email', 'rgbs_draft_reply',
       'rgbs_customers', 'rgbs_prices', 'rgbs_quotes', 'rgbs_quote', 'rgbs_draft_quote', 'rgbs_doc_status', 'rgbs_create_pi',
-      'rgbs_archive_project', 'rgbs_delete_followup', 'rgbs_transfer_customer', 'rgbs_assign_inquiry', 'rgbs_price_change', 'rgbs_approvals', 'rgbs_decide', 'rgbs_pending_status', 'rgbs_doc_pdf', 'rgbs_revise_quote'];
+      'rgbs_archive_project', 'rgbs_delete_followup', 'rgbs_transfer_customer', 'rgbs_assign_inquiry', 'rgbs_price_change', 'rgbs_approvals', 'rgbs_decide', 'rgbs_pending_status', 'rgbs_doc_pdf', 'rgbs_revise_quote',
+      'rgbs_price_export', // 12-17 补: 此前漏登记, 导出价格表的文件卡在对话里一直没显示
+      // 第五批(§7.205)
+      'rgbs_revise_pi', 'rgbs_addon_price_change', 'rgbs_model_listing', 'rgbs_company_info', 'rgbs_outreach_list', 'rgbs_draft_emails',
+      'rgbs_radar', 'rgbs_radar_lead', 'rgbs_radar_decide', 'rgbs_radar_status', 'rgbs_radar_convert'];
 
     const zh = {
       'nav': 'RGBs 业务台',
@@ -187,6 +191,16 @@ window.__ModuleLoader__.load({
       'draft.copied': '已复制',
       'draft.points': '要点',
       'act.archive_project': '已归档',
+      'act.revise_pi': '已另存 PI 新版本',
+      'act.radar_decide': '已处理雷达线索', 'act.radar_adopt': '已采纳', 'act.radar_defer': '已暂挂', 'act.radar_reject': '已拒绝', 'act.radar_status': '已更新进展', 'act.radar_convert': '已转为客户',
+      'file.saved.xlsx': '已取到 Excel',
+      'drafts.title': '邮件草稿 · {n} 封', 'drafts.to': '写给', 'drafts.copyTo': '复制邮箱',
+      'out.title': '客户名单 · 共 {total} 家', 'out.noEmail': '{n} 家没有邮箱', 'out.never': '没有联系记录', 'out.days': '{n} 天没联系', 'out.noMail': '没有邮箱', 'out.orders': '成交 {n} 单',
+      'radar.title': '雷达 · {tab} {total} 条', 'radar.lead': '雷达线索', 'radar.none': '这里没有线索。', 'radar.score': '{n} 分', 'radar.locked': '{name} 在跟', 'radar.touch': '复联 {date}',
+      'radar.view': '看一下雷达线索 {name}（lead_id={id}）', 'radar.owner': '归 {name}', 'radar.customer': '已转为客户 {name}', 'radar.angle': '切入角度', 'radar.reason': '原因', 'radar.checks': '判据与证据', 'radar.readonly': '这条由别人在跟，只能看',
+      'radar.adopt': '采纳', 'radar.defer': '暂挂', 'radar.reject': '拒绝', 'radar.mail': '写开发信', 'radar.convert': '转为客户',
+      'radar.adopt.say': '采纳雷达线索 {name}（lead_id={id}）', 'radar.defer.say': '把雷达线索 {name}（lead_id={id}）先暂挂', 'radar.reject.say': '我要拒绝雷达线索 {name}（lead_id={id}）',
+      'radar.mail.say': '给雷达线索 {name}（lead_id={id}）写一封开发信', 'radar.convert.say': '把雷达线索 {name}（lead_id={id}）转为客户',
       'pend.wait': '等你确认',
       'pend.done': '已执行',
       'pend.cancelled': '已取消',
@@ -478,6 +492,16 @@ window.__ModuleLoader__.load({
       'draft.copied': 'Copied',
       'draft.points': 'Key points',
       'act.archive_project': 'Archived',
+      'act.revise_pi': 'PI saved as a new version',
+      'act.radar_decide': 'Radar lead handled', 'act.radar_adopt': 'Adopted', 'act.radar_defer': 'Deferred', 'act.radar_reject': 'Rejected', 'act.radar_status': 'Progress updated', 'act.radar_convert': 'Converted to customer',
+      'file.saved.xlsx': 'Excel ready',
+      'drafts.title': 'Email drafts · {n}', 'drafts.to': 'To', 'drafts.copyTo': 'Copy address',
+      'out.title': 'Customer list · {total}', 'out.noEmail': '{n} without email', 'out.never': 'No contact on record', 'out.days': '{n} days quiet', 'out.noMail': 'No email', 'out.orders': '{n} orders',
+      'radar.title': 'Radar · {tab} {total}', 'radar.lead': 'Radar lead', 'radar.none': 'No leads here.', 'radar.score': 'Score {n}', 'radar.locked': 'Handled by {name}', 'radar.touch': 'Follow up {date}',
+      'radar.view': 'Show radar lead {name} (lead_id={id})', 'radar.owner': 'Owner {name}', 'radar.customer': 'Converted to {name}', 'radar.angle': 'Angle', 'radar.reason': 'Reason', 'radar.checks': 'Criteria and evidence', 'radar.readonly': 'Handled by someone else, view only',
+      'radar.adopt': 'Adopt', 'radar.defer': 'Defer', 'radar.reject': 'Reject', 'radar.mail': 'Write intro email', 'radar.convert': 'Convert to customer',
+      'radar.adopt.say': 'Adopt radar lead {name} (lead_id={id})', 'radar.defer.say': 'Defer radar lead {name} (lead_id={id}) for now', 'radar.reject.say': 'I want to reject radar lead {name} (lead_id={id})',
+      'radar.mail.say': 'Write an intro email to radar lead {name} (lead_id={id})', 'radar.convert.say': 'Convert radar lead {name} (lead_id={id}) to a customer',
       'pend.wait': 'Waiting for you',
       'pend.done': 'Done',
       'pend.cancelled': 'Cancelled',
@@ -1065,6 +1089,15 @@ window.__ModuleLoader__.load({
                   h('span', { className: 'rgbsd-wrap rgbsd-grow rgbsd-clamp', style: { flexBasis: 200 } }, text(c.note)))
                 : h('div', { className: 'rgbsd-row' }, h('span', { className: 'rgbsd-name rgbsd-wrap' }, text(c.name)))))));
           }
+          if (m.need === 'lead') {
+            return h('div', { className: 'rgbsd rgbsd-card' },
+              h('div', { className: 'rgbsd-title rgbsd-wrap', style: { marginBottom: 6 } }, text(m.message)),
+              h(Paged, { className: 'rgbsd-list' }, arr(m.candidates).map((c) => h('button', {
+                key: c.lead_id, type: 'button', className: 'rgbsd-item', onClick: () => say(inputActions, sayT(t, 'radar.view', { name: c.name, id: c.lead_id })),
+              }, h('div', { className: 'rgbsd-row' },
+                h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-grow', style: { flexBasis: 140 } }, text(c.name)),
+                h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, [text(c.country), text(c.tab_label)].filter(Boolean).join(' · ')))))));
+          }
           const isCustomer = m.need === 'customer';
           return h('div', { className: 'rgbsd rgbsd-card' },
             h('div', { className: 'rgbsd-title rgbsd-wrap', style: { marginBottom: 6 } }, text(m.message)),
@@ -1156,7 +1189,7 @@ window.__ModuleLoader__.load({
               h('span', { className: `rgbsd-name rgbsd-num ${struck}` }, text(isPi ? m.pi_no : m.quote_no)),
               h('span', { className: `rgbsd-sec rgbsd-wrap ${struck}` }, text(m.customer)),
               h('span', { className: 'rgbsd-grow' }),
-              m.change_id && !gone ? h(UndoButton, { changeId: m.change_id, t }) : null),
+              m.change_id && !gone ? (m.undoable === false ? h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('card.noUndo')) : h(UndoButton, { changeId: m.change_id, t })) : null),
             h('div', { className: struck, style: { marginTop: 6 } },
               arr(m.screens).map((x, i) => h('div', { key: i, className: 'rgbsd-wrap', style: { marginBottom: 2 } },
                 h('span', { style: { fontWeight: 600 } }, text(x.model)),
@@ -1184,7 +1217,7 @@ window.__ModuleLoader__.load({
           const open = (reveal) => { setNote(''); api('/file/open', { path: m.path, reveal }).then(() => {}, (e) => setNote(e.message)); };
           return h('div', { className: 'rgbsd rgbsd-card' },
             h('div', { className: 'rgbsd-row' },
-              h('span', { className: 'rgbsd-ok', style: { fontWeight: 600 } }, t('file.saved')),
+              h('span', { className: 'rgbsd-ok', style: { fontWeight: 600 } }, t(/\.xlsx$/i.test(text(m.file)) ? 'file.saved.xlsx' : 'file.saved')),
               h('span', { className: 'rgbsd-name rgbsd-wrap' }, text(m.file)),
               h('span', { className: 'rgbsd-grow' }),
               h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12 } }, `${m.size_kb || ''} KB`)),
@@ -1562,6 +1595,96 @@ window.__ModuleLoader__.load({
               h(CopyButton, { value: text(m.subject), label: t('draft.copySubject'), t, ghost: true })));
         }
 
+        /** 一批邮件草稿(开发信 / 推广邮件): 一页一封, 各带复制按钮。只是草稿, 不发信。 */
+        function DraftsCard({ m, t }) {
+          const drafts = arr(m.drafts);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' },
+              h('span', { className: 'rgbsd-title' }, t('drafts.title', { n: drafts.length })),
+              m.title ? h('span', { className: 'rgbsd-sec rgbsd-wrap' }, text(m.title)) : null,
+              m.todo ? h('span', { className: 'rgbsd-badge rgbsd-t-b' }, t('draft.todo', { n: m.todo })) : null,
+              h('span', { className: 'rgbsd-grow' }),
+              h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('draft.notSent'))),
+            h(Paged, { size: 1 }, drafts.map((d, i) => {
+              const parts = text(d.body).split(/(【待填[^】]*】)/g);
+              return h('div', { key: i },
+                h('div', { className: 'rgbsd-kv' }, h('span', null, t('drafts.to')), h('span', { className: 'rgbsd-wrap' }, [text(d.customer), text(d.to)].filter(Boolean).join(' · ') || '—')),
+                h('div', { className: 'rgbsd-kv' }, h('span', null, t('draft.subject')), h('span', { className: 'rgbsd-wrap', style: { fontWeight: 600 } }, text(d.subject))),
+                d.points ? h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, `${t('draft.points')}：${d.points}`) : null,
+                h('div', { className: 'rgbsd-body', style: { maxHeight: 280 } }, parts.map((x, k) => (/^【待填/.test(x) ? h('span', { key: k, className: 'rgbsd-todo' }, x) : x))),
+                h('div', { className: 'rgbsd-acts' },
+                  h(CopyButton, { value: text(d.body), label: t('draft.copyBody'), t }),
+                  h(CopyButton, { value: text(d.subject), label: t('draft.copySubject'), t, ghost: true }),
+                  d.to ? h(CopyButton, { value: text(d.to), label: t('drafts.copyTo'), t, ghost: true }) : null));
+            })));
+        }
+
+        /** 写推广邮件 / 开发信用的客户名单。 */
+        function OutreachCard({ m, t, inputActions }) {
+          const items = arr(m.items);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' },
+              h('span', { className: 'rgbsd-title' }, t('out.title', { total: m.total || 0 })),
+              m.no_email ? h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('out.noEmail', { n: m.no_email })) : null),
+            h(Paged, { className: 'rgbsd-list', size: 8 }, items.map((c) => h('button', {
+              key: c.customer_id, type: 'button', className: 'rgbsd-item', onClick: () => say(inputActions, sayT(t, 'cust.view', { name: c.name, id: c.customer_id })),
+            }, h('div', { className: 'rgbsd-row' },
+              h('span', { className: levelClass(c.level) }, c.level),
+              h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-grow', style: { flexBasis: 140 } }, text(c.name)),
+              h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, text(c.country || c.region)),
+              h('span', { className: 'rgbsd-sec rgbsd-num', style: { fontSize: 12, whiteSpace: 'nowrap' } }, c.days_since_contact == null ? t('out.never') : t('out.days', { n: c.days_since_contact }))),
+            h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, [text(c.contact_name), text(c.emails) || t('out.noMail'), c.orders ? t('out.orders', { n: c.orders }) : '', arr(c.models).slice(0, 3).map(text).join(' / ')].filter(Boolean).join(' · '))))),
+            m.total > items.length ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('cust.more', { n: items.length })) : null);
+        }
+
+        // ---------- 客户雷达(§7.205) ----------
+        const verdictClass = (v) => `rgbsd-badge rgbsd-t-${({ '合格': 'ok', '低分': 'b', '已淘汰': 'a' })[v] || 'd'}`;
+        function RadarCard({ m, t, inputActions }) {
+          const items = arr(m.items);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' },
+              h('span', { className: 'rgbsd-title rgbsd-wrap' }, t('radar.title', { tab: text(m.tab_label), total: m.total || 0 })),
+              h('span', { className: 'rgbsd-grow' }), h(OpenLink, { url: m.url, t })),
+            h('div', { className: 'rgbsd-ter rgbsd-wrap', style: { fontSize: 12, marginBottom: 4 } }, arr(m.counts).map((c) => `${text(c.label)} ${c.n}`).join(' · ')),
+            items.length ? h(Paged, { className: 'rgbsd-list', size: 6 }, items.map((x) => h('button', {
+              key: x.lead_id, type: 'button', className: 'rgbsd-item', onClick: () => say(inputActions, sayT(t, 'radar.view', { name: x.name, id: x.lead_id })),
+            }, h('div', { className: 'rgbsd-row' },
+              h('span', { className: verdictClass(x.verdict) }, text(x.verdict)),
+              h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-grow', style: { flexBasis: 140 } }, text(x.name)),
+              h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, text(x.country)),
+              x.score != null ? h('span', { className: 'rgbsd-sec rgbsd-num', style: { fontSize: 12, whiteSpace: 'nowrap' } }, t('radar.score', { n: x.score })) : null),
+            h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, [x.locked ? t('radar.locked', { name: text(x.owner) || '—' }) : '', x.status && x.status !== '新线索' ? text(x.status) : '', x.next_touch_at ? t('radar.touch', { date: day(x.next_touch_at) }) : '', text(x.angle)].filter(Boolean).join(' · '))))) : h('div', { className: 'rgbsd-sec' }, t('radar.none')),
+            m.total > items.length ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('cust.more', { n: items.length })) : null);
+        }
+        function LeadCard({ m, t, inputActions }) {
+          const checks = arr(m.checks);
+          const ask = (key) => say(inputActions, sayT(t, key, { name: m.name, id: m.lead_id }));
+          const mark = (c) => (c.passed == null ? h('span', { className: 'rgbsd-ter', style: { flex: 'none' } }, '—') : h('span', { className: c.passed ? 'rgbsd-ok' : 'rgbsd-warn', style: { flex: 'none', fontWeight: 600 } }, c.passed ? '✓' : '✕'));
+          const site = /^https?:\/\//i.test(text(m.website)) ? text(m.website) : '';
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' },
+              h('span', { className: verdictClass(m.verdict) }, text(m.verdict)),
+              h('span', { className: 'rgbsd-title rgbsd-wrap rgbsd-grow', style: { flexBasis: 160 } }, text(m.name)),
+              h(OpenLink, { url: m.url, t })),
+            h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, [[text(m.country), text(m.city)].filter(Boolean).join(' '), m.score != null ? t('radar.score', { n: m.score }) : '', `${text(m.tab_label)}${m.status && m.status !== '新线索' ? ` · ${text(m.status)}` : ''}`, m.owner ? t('radar.owner', { name: text(m.owner) }) : '', m.customer ? t('radar.customer', { name: text(m.customer) }) : ''].filter(Boolean).join(' · ')),
+            site ? h('div', { className: 'rgbsd-ter rgbsd-wrap', style: { fontSize: 12 } }, site) : null,
+            m.angle ? h('div', { className: 'rgbsd-wrap', style: { marginTop: 6 } }, `${t('radar.angle')}：${text(m.angle)}`) : null,
+            m.rationale ? h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 4, whiteSpace: 'pre-wrap' } }, text(m.rationale)) : null,
+            m.veto_reason ? h('div', { className: 'rgbsd-warn rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, text(m.veto_reason)) : null,
+            m.decision_reason || m.defer_reason ? h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, `${t('radar.reason')}：${text(m.decision_reason || m.defer_reason)}`) : null,
+            checks.length ? h(React.Fragment, null,
+              h('div', { className: 'rgbsd-label' }, t('radar.checks')),
+              h(Paged, { size: 5 }, checks.map((c, i) => h('div', { key: i, className: 'rgbsd-static' },
+                h('div', { className: 'rgbsd-row', style: { alignItems: 'baseline', flexWrap: 'nowrap' } }, mark(c), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, text(c.label))),
+                c.evidence ? h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, text(c.evidence)) : null)))) : null,
+            m.can_act ? h('div', { className: 'rgbsd-acts' },
+              m.tab === 'todo' || m.tab === 'defer' ? h(Btn, { label: t('radar.adopt'), onClick: () => ask('radar.adopt.say') }) : null,
+              m.tab === 'todo' ? h(Btn, { label: t('radar.defer'), ghost: true, onClick: () => ask('radar.defer.say') }) : null,
+              m.tab === 'todo' || m.tab === 'defer' ? h(Btn, { label: t('radar.reject'), ghost: true, onClick: () => ask('radar.reject.say') }) : null,
+              m.tab === 'adopt' ? h(Btn, { label: t('radar.mail'), onClick: () => ask('radar.mail.say') }) : null,
+              m.tab === 'adopt' && !m.customer_id ? h(Btn, { label: t('radar.convert'), ghost: true, onClick: () => ask('radar.convert.say') }) : null) : m.locked ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('radar.readonly')) : null);
+        }
+
         function TodayCard({ m, t, inputActions }) {
           const me = m.me || {};
           return h('div', { className: 'rgbsd', style: { maxWidth: 640 } },
@@ -1656,7 +1779,7 @@ window.__ModuleLoader__.load({
             })) : h('div', { className: 'rgbsd-ter' }, t('appr.empty')));
         }
 
-        const WRITES = { rgbs_archive_project: true, rgbs_delete_followup: true, rgbs_transfer_customer: true, rgbs_assign_inquiry: true, rgbs_price_change: true, rgbs_decide: true, rgbs_draft_quote: true, rgbs_revise_quote: true, rgbs_doc_status: true, rgbs_create_pi: true, rgbs_add_followup: true, rgbs_undo: true, rgbs_update_customer: true, rgbs_create_customer: true, rgbs_create_project: true, rgbs_update_project: true, rgbs_file_inquiry: true, rgbs_dismiss_inquiry: true, rgbs_attach_email: true };
+        const WRITES = { rgbs_revise_pi: true, rgbs_addon_price_change: true, rgbs_model_listing: true, rgbs_radar_decide: true, rgbs_radar_status: true, rgbs_radar_convert: true, rgbs_archive_project: true, rgbs_delete_followup: true, rgbs_transfer_customer: true, rgbs_assign_inquiry: true, rgbs_price_change: true, rgbs_decide: true, rgbs_draft_quote: true, rgbs_revise_quote: true, rgbs_doc_status: true, rgbs_create_pi: true, rgbs_add_followup: true, rgbs_undo: true, rgbs_update_customer: true, rgbs_create_customer: true, rgbs_create_project: true, rgbs_update_project: true, rgbs_file_inquiry: true, rgbs_dismiss_inquiry: true, rgbs_attach_email: true };
         const VALID = {
           receipt: (m) => m.change_id && (m.customer || m.summary),
           inquiries: (m) => Array.isArray(m.items),
@@ -1679,6 +1802,11 @@ window.__ModuleLoader__.load({
           approvals: (m) => Array.isArray(m.items),
           file: (m) => m.path && m.file,
           quote_form: (m) => m.form_id && m.body && Array.isArray(m.screens),
+          // 第五批(§7.205)
+          outreach: (m) => Array.isArray(m.items),
+          drafts: (m) => Array.isArray(m.drafts) && m.drafts.length,
+          radar: (m) => Array.isArray(m.items) && Array.isArray(m.counts),
+          lead: (m) => m.lead_id && m.name,
         };
         const validMeta = (m) => !!(m && typeof m === 'object' && VALID[m.kind] && VALID[m.kind](m));
         function renderCard(m, t, inputActions) {
@@ -1694,6 +1822,10 @@ window.__ModuleLoader__.load({
           if (m.kind === 'emails') return h(EmailsCard, { m, t, inputActions });
           if (m.kind === 'email') return h(EmailCard, { m, t, inputActions });
           if (m.kind === 'draft') return h(DraftCard, { m, t });
+          if (m.kind === 'drafts') return h(DraftsCard, { m, t });
+          if (m.kind === 'outreach') return h(OutreachCard, { m, t, inputActions });
+          if (m.kind === 'radar') return h(RadarCard, { m, t, inputActions });
+          if (m.kind === 'lead') return h(LeadCard, { m, t, inputActions });
           if (m.kind === 'prices') return h(PricesCard, { m, t });
           if (m.kind === 'customers') return h(CustomersCard, { m, t, inputActions });
           if (m.kind === 'docs') return h(DocsCard, { m, t, inputActions });
@@ -1711,6 +1843,10 @@ window.__ModuleLoader__.load({
           if (m.kind === 'emails') return mailTitle(m, t);
           if (m.kind === 'email') return text(m.subject);
           if (m.kind === 'draft') return `${t('draft.title')} · ${text(m.subject)}`;
+          if (m.kind === 'drafts') return t('drafts.title', { n: arr(m.drafts).length });
+          if (m.kind === 'outreach') return t('out.title', { total: m.total || 0 });
+          if (m.kind === 'radar') return t('radar.title', { tab: text(m.tab_label), total: m.total || 0 });
+          if (m.kind === 'lead') return `${t('radar.lead')} · ${text(m.name)}`;
           if (m.kind === 'prices') return t('price.title', { q: text(m.q) });
           if (m.kind === 'customers') return t('cust.title', { total: m.total || 0 });
           if (m.kind === 'docs') return t(m.type === 'pi' ? 'doc.pis' : 'doc.quotes', { total: m.total || 0 });
@@ -1794,8 +1930,8 @@ window.__ModuleLoader__.load({
          *   · 空结果只在它是唯一一张时显示。
          */
         function pickTurnCards(cards) {
-          const isWrite = (m) => m.kind === 'receipt' || m.kind === 'draft' || m.kind === 'undone' || m.kind === 'pending' || m.kind === 'file' || m.kind === 'quote_form' || (m.kind === 'doc' && m.change_id);
-          const isEmpty = (m) => m.kind === 'empty' || ((m.kind === 'emails' || m.kind === 'docs' || m.kind === 'inquiries' || m.kind === 'review' || m.kind === 'followups') && !arr(m.items).length)
+          const isWrite = (m) => m.kind === 'receipt' || m.kind === 'draft' || m.kind === 'drafts' || m.kind === 'undone' || m.kind === 'pending' || m.kind === 'file' || m.kind === 'quote_form' || (m.kind === 'doc' && m.change_id);
+          const isEmpty = (m) => m.kind === 'empty' || ((m.kind === 'emails' || m.kind === 'docs' || m.kind === 'inquiries' || m.kind === 'review' || m.kind === 'followups' || m.kind === 'outreach' || m.kind === 'radar') && !arr(m.items).length)
             || (m.kind === 'prices' && !arr(m.models).length && !arr(m.options).length && !arr(m.accessories).length);
           const isBackground = (m) => m.kind === 'today' || m.kind === 'followups';
           const keep = new Set();
