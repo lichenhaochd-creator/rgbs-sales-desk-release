@@ -48,7 +48,7 @@ window.__ModuleLoader__.load({
       'ph.sales': '说说要办的事；打 @ 选客户、项目或型号，打 / 看常用事项', 'ph.inquiry': '说说要办的事；打 @ 选型号，打 / 看常用事项', 'ph.off': '先连接 CRM，再让助理帮你办事',
       'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的蓝色配色（浅色、深色各一套，跟着 DSH 的外观设置走）；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
-      'loading': '加载中…',
+      'loading': '加载中…', 'refreshing': '正在刷新',
       'retry': '重试',
       'conn.down': 'CRM 暂时连不上。你的 Key 还保存着，不用重填，稍等一下再试。',
       'role.admin': '管理员',
@@ -373,7 +373,7 @@ window.__ModuleLoader__.load({
       'ph.sales': 'Say what you need; type @ for a customer, project or model, / for common tasks', 'ph.inquiry': 'Say what you need; type @ for a model, / for common tasks', 'ph.off': 'Connect the CRM first, then ask the assistant',
       'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs blue look (light and dark, following the app appearance). Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
-      'loading': 'Loading…',
+      'loading': 'Loading…', 'refreshing': 'Refreshing',
       'retry': 'Retry',
       'conn.down': 'The CRM is unreachable right now. Your Key is still saved — no need to re-enter it. Try again in a moment.',
       'role.admin': 'Admin',
@@ -835,6 +835,11 @@ canvas[data-home-whale]{display:none}
 @keyframes rgbsd-in{from{opacity:0;translate:0 6px}}
 .rgbsd-enter{animation:rgbsd-in .28s cubic-bezier(.22,1,.36,1) both}
 @media (prefers-reduced-motion:reduce){.rgbsd-enter{animation:none}.rgbsd-kpi{transition:none}}
+.rgbsd-sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
+.rgbsd-sync i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:rgbsd-turn .8s linear infinite}
+@keyframes rgbsd-turn{to{rotate:1turn}}
+@media (max-width:520px){.rgbsd-sync{font-size:0;gap:0}}
+@media (prefers-reduced-motion:reduce){.rgbsd-sync i{animation-duration:2.4s}}
 .rgbsd-update{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-card-fill);font-size:13px}
 .rgbsd-demo{border-color:color-mix(in srgb,#d97706 45%,transparent);background:color-mix(in srgb,#f59e0b 12%,transparent)}
 .rgbsd-demo>svg{color:#d97706;flex:none}
@@ -1124,6 +1129,25 @@ canvas[data-home-whale]{display:none}
             (e) => { const was = conn.get(); if (!(was.status === 'ready' && was.connected)) conn.set({ status: 'ready', connected: false, unreachable: true, error: e.message }); },
           );
           return connLoading;
+        }
+        // 页面数据: 到 CRM 一趟往返要半秒上下, 所以切回看过的页面先给上次的内容, 同时在后台重新取(用户 12-17 同意, 并要求有「正在刷新」的标识)。
+        // snap 只活在这次打开 DSH 期间; 换 Key / 断开时清掉, 免得看到别的账号的东西。
+        let snap = {};
+        const refreshing = createStore(PREVIEW.refreshing ? 1 : 0); // 正在后台刷新的页面数(PREVIEW.refreshing: 只给静态截图用)
+        const dropSnap = () => { snap = {}; };
+        function fresh(key, fetcher, apply, fail) {
+          const had = snap[key] !== undefined;
+          const mine = snap;
+          if (had) refreshing.set(refreshing.get() + 1);
+          const done = () => { if (had) refreshing.set(Math.max(0, refreshing.get() - 1)); };
+          return fetcher().then(
+            (d) => { done(); if (mine === snap) snap[key] = d; apply(d); },
+            (e) => { done(); if (!had) fail(e); }); // 手上有上次的内容时, 这次没取成就先留着旧的, 不换成报错
+        }
+        /** 页头右侧的小标识: 手上显示的是上次的内容、正在取新的时候亮起。 */
+        function RefreshMark({ t }) {
+          const n = useStore(refreshing);
+          return n > 0 ? h('span', { className: 'rgbsd-sync', role: 'status' }, h('i', { 'aria-hidden': true }), t('refreshing')) : null;
         }
         const undone = createStore({}); // change_id → true
         let undoneLoaded = false;
@@ -2431,7 +2455,7 @@ canvas[data-home-whale]{display:none}
             if (busy || !key.trim()) return;
             setBusy(true); setError('');
             api('/connect', { key: key.trim(), base_url: url.trim() }).then(
-              (s) => { conn.set({ status: 'ready', ...s }); },
+              (s) => { dropSnap(); conn.set({ status: 'ready', ...s }); },
               (err) => { setError(err.message); setBusy(false); });
           };
           return h('form', { className: 'rgbsd-form', onSubmit: submit },
@@ -2551,14 +2575,14 @@ canvas[data-home-whale]{display:none}
          */
         const BASIS_UNIT = { sqm: '/㎡', unit: '/个', set: '/套' };
         function PricesView({ t, me }) {
-          const [data, setData] = useState(PREVIEW.table || null);
+          const [data, setData] = useState(PREVIEW.table || snap.table || null);
           const [error, setError] = useState('');
           const [tab, setTab] = useState(PREVIEW.tableTab || 'models');
           const [family, setFamily] = useState('');
           const [q, setQ] = useState('');
           const [vendor, setVendor] = useState('');
-          const load = useCallback(() => { setError(''); api('/price-table').then(setData, (e) => setError(e.message)); }, []);
-          useEffect(() => { if (!data) load(); }, [load]);
+          const load = useCallback(() => { setError(''); fresh('table', () => api('/price-table'), setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.table) load(); }, [load]);
           if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
           if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
           const series = arr(data.series), options = arr(data.options), accessories = arr(data.accessories);
@@ -2645,12 +2669,12 @@ canvas[data-home-whale]{display:none}
         }
 
         function Today({ t, me }) {
-          const [data, setData] = useState(PREVIEW.home || null);
+          const [data, setData] = useState(PREVIEW.home || snap.home || null);
           const [error, setError] = useState('');
           const [hint, setHint] = useState('');
           const load = useCallback(() => {
             setError('');
-            api('/home').then(setData, (e) => setError(e.message));
+            fresh('home', () => api('/home'), setData, (e) => setError(e.message));
           }, []);
           useEffect(() => { load(); }, [load]);
           const ask = (prompt) => { if (!startChat(prompt)) { setHint(t('copied')); setTimeout(() => setHint(''), 4000); } };
@@ -2709,7 +2733,7 @@ canvas[data-home-whale]{display:none}
           const copySpec = () => { try { navigator.clipboard.writeText(text(upd.spec)); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch (e) { /* 复制不了就照着地址手填 */ } };
           const disconnect = () => {
             if (!window.confirm(t('disconnect.confirm'))) return;
-            api('/disconnect', {}).then(() => conn.set({ status: 'ready', connected: false, base_url: c.base_url }), () => {});
+            api('/disconnect', {}).then(() => { dropSnap(); conn.set({ status: 'ready', connected: false, base_url: c.base_url }); }, () => {});
           };
           const on = c.status === 'ready' && c.connected;
           const themed = useStore(themeOn);
@@ -2718,6 +2742,7 @@ canvas[data-home-whale]{display:none}
               h(Logo, { height: 18 }),
               h('span', { className: 'rgbsd-title' }, t('brand')),
               h('span', { className: 'rgbsd-grow' }),
+              h(RefreshMark, { t }),
               themeState.apply || PREVIEW.themeSwitch ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-theme', role: 'switch', 'aria-checked': themed, title: t('theme.tip'), onClick: () => setTheme(!themed) },
                 h('span', { className: 'rgbsd-sw', 'data-on': themed ? '' : undefined }), t('theme')) : null,
               c.status === 'ready' && c.connected ? h(React.Fragment, null,
@@ -2743,7 +2768,7 @@ canvas[data-home-whale]{display:none}
 
         /** 报价与 PI 页: 最近 30 份报价单和 PI(CRM 一次最多给 30 份), 搜索交给 CRM 找(能找到更早的); 点一行让助理调出明细。 */
         function DocsView({ t }) {
-          const [data, setData] = useState(PREVIEW.docs || null);
+          const [data, setData] = useState(PREVIEW.docs || snap.docs || null);
           const [error, setError] = useState('');
           const [tab, setTab] = useState(PREVIEW.docsTab || 'quotes');
           const [q, setQ] = useState('');
@@ -2753,7 +2778,9 @@ canvas[data-home-whale]{display:none}
           useEffect(() => {
             if (PREVIEW.docs) return undefined;
             const word = q.trim(), mine = ++seq.current;
-            const id = setTimeout(() => { setError(''); api('/docs', { q: word }).then((d) => { if (mine === seq.current) setData(d); }, (e) => { if (mine === seq.current) setError(e.message); }); }, word ? 300 : 0);
+            const got = (d) => { if (mine === seq.current) setData(d); }, bad = (e) => { if (mine === seq.current) setError(e.message); };
+            // 不带搜索词的那份(最近的单据)记下来, 切回来先显示; 搜索结果每次现取
+            const id = setTimeout(() => { setError(''); if (word) api('/docs', { q: word }).then(got, bad); else fresh('docs', () => api('/docs', { q: '' }), got, bad); }, word ? 300 : 0);
             return () => clearTimeout(id);
           }, [q, tick]);
           if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => setTick((n) => n + 1) }, t('retry')));
@@ -2788,12 +2815,12 @@ canvas[data-home-whale]{display:none}
 
         /** 客户页: 名下客户与在跟项目两张清单, 本页内搜索; 点一行让助理调出情况。询价组没有这两样, 说明一句。 */
         function CustomersView({ t, me }) {
-          const [data, setData] = useState(PREVIEW.customersPage || null);
+          const [data, setData] = useState(PREVIEW.customersPage || snap.customers || null);
           const [error, setError] = useState('');
           const [tab, setTab] = useState(PREVIEW.customersTab || 'customers');
           const [q, setQ] = useState('');
           const [hint, ask] = useAsk(t);
-          const load = useCallback(() => { setError(''); api('/customers').then(setData, (e) => setError(e.message)); }, []);
+          const load = useCallback(() => { setError(''); fresh('customers', () => api('/customers'), setData, (e) => setError(e.message)); }, []);
           useEffect(() => { if (!PREVIEW.customersPage && me.role !== 'inquiry') load(); }, [load]);
           if (me.role === 'inquiry') return h('div', { className: 'rgbsd-enter' }, h(PageHead, { title: t('cp.title') }), h(Blank, null, t('cp.na')));
           if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));

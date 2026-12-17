@@ -40,6 +40,19 @@ export function apply(ctx) {
   const read = async (ref) => { try { return (await credentials.resolve(ref))?.value || undefined; } catch { return undefined; } };
   const crm = createCrm({ getKey: () => read(KEY_REF), getBaseUrl: () => read(URL_REF) });
 
+  // 账号信息(我是谁 / 权限 / 几个数字)记 30 秒: 每个页面都要用它, 到 CRM 一趟往返要半秒上下,
+  // 不记的话每切一页都得先等它再取内容。办了事、换了 Key 就作废, 下次重新取。
+  let meAt = 0, meP = null;
+  const meNow = () => {
+    if (meP && Date.now() - meAt < 30000) return meP;
+    meAt = Date.now();
+    const p = crm.me();
+    meP = p;
+    p.catch(() => { if (meP === p) meP = null; });
+    return p;
+  };
+  const meDrop = () => { meP = null; };
+
   const files = createFiles();
   /** 取 CRM 生成的 PDF 存到本机, 返回给卡片用的信息(工具与页面按钮共用)。 */
   const fetchPdf = async (kind, ref, signal, format) => {
@@ -83,7 +96,7 @@ export function apply(ctx) {
   };
   for (const tool of allTools) {
     const run = tool.execute;
-    tool.execute = async (args, exec) => { try { return await run(args, exec); } finally { if (Date.now() - syncedAt > 60000) sync().catch(() => {}); } };
+    tool.execute = async (args, exec) => { try { return await run(args, exec); } finally { meDrop(); if (Date.now() - syncedAt > 60000) sync().catch(() => {}); } };
   }
   ctx.effect(() => {
     apply_(null, false); // 先只放「今日」, 取到账号后按权限补齐
@@ -97,7 +110,7 @@ export function apply(ctx) {
     'GET /state': async () => {
       const baseUrl = (await read(URL_REF)) || DEFAULT_BASE_URL;
       if (!(await read(KEY_REF))) { sync(null); return { connected: false, base_url: baseUrl }; }
-      try { const me = await crm.me(); sync(me); return { connected: true, base_url: baseUrl, me }; }
+      try { const me = await meNow(); sync(me); return { connected: true, base_url: baseUrl, me }; }
       catch (e) {
         // Key 被 CRM 拒了才算「没连接」。CRM 一时连不上(502 / 断网)不是 Key 的问题:
         // 认得这个账号就照旧显示, 不认得(刚启动就连不上)也说清楚 Key 还在, 别让人以为要重填。
@@ -114,6 +127,7 @@ export function apply(ctx) {
       if (baseUrl && !/^https?:\/\/[^\s/]+(\/[^\s]*)?$/.test(baseUrl)) throw new CrmError('bad_url', 'CRM 地址格式不对。', 400);
       if (baseUrl && !allowedBase(baseUrl)) throw new CrmError('bad_url', 'CRM 地址只能是公司的 CRM（https://crm.rgb-shine.com）。别人给的其它地址不要填，Key 会被送到那边去。', 400);
       const me = await createCrm({ getKey: async () => key, getBaseUrl: async () => baseUrl || DEFAULT_BASE_URL }).me();
+      meDrop();
       await credentials.set(KEY_REF, key);
       if (baseUrl && baseUrl !== DEFAULT_BASE_URL) await credentials.set(URL_REF, baseUrl);
       else await credentials.unset(URL_REF).catch(() => {});
@@ -122,18 +136,19 @@ export function apply(ctx) {
     },
     'POST /disconnect': async () => {
       await credentials.unset(KEY_REF).catch(() => {});
+      meDrop();
       sync(null);
       return { connected: false };
     },
     'GET /today': async () => {
-      const me = await crm.me();
+      const me = await meNow();
       // 询价组账号没有客户和跟进, 只看今天经业务台办过什么
       const [followups, changes] = await Promise.all([me.role === 'inquiry' ? { items: [], total: 0, shown: 0 } : crm.followUps({ state: 'due', limit: 10 }), crm.changes({ days: 1 })]);
       return { me, followups, changes };
     },
     // 首页(工作台 + 业务概览): 各块各取各的, 某一块没权限或出错就不带那一块, 不拖累整页
     'GET /home': async () => {
-      const me = await crm.me();
+      const me = await meNow();
       const soft = (p) => p.then((r) => r, () => null);
       const sales = me.role !== 'inquiry';
       const [followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals] = await Promise.all([
@@ -160,7 +175,7 @@ export function apply(ctx) {
     },
     // 客户页: 名下客户 + 在跟项目(询价组没有这两样)
     'GET /customers': async () => {
-      const me = await crm.me();
+      const me = await meNow();
       if (me.role === 'inquiry') return { customers: null, projects: null };
       const soft = (p) => p.then((r) => r, () => null);
       const [customers, projects] = await Promise.all([soft(crm.searchCustomers('')), soft(crm.followUps({ state: 'all', limit: 200 }))]);
@@ -188,6 +203,7 @@ export function apply(ctx) {
       kind: 'exact',
       path: ROUTE + path,
       handler: (req, res) => {
+        if (method === 'POST' && !READ_POSTS.has(path)) meDrop(); // 页面上按了会改东西的按钮: 账号那几个数字可能变了
         handle(req, res, method, run).catch((e) => send(res, 500, { error: { code: 'internal', message: message(e) } }));
       },
     }));
@@ -207,6 +223,8 @@ export function apply(ctx) {
   }
 }
 
+/** 用 POST 但只是查 / 算的路由(不改 CRM 里的东西)。 */
+const READ_POSTS = new Set(['/docs', '/pending/state', '/quote/options', '/file/open']);
 const message = (e) => (e instanceof CrmError ? e.message : String((e && e.message) || e));
 
 async function handle(req, res, method, run) {
