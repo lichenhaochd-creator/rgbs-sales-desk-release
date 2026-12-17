@@ -39,7 +39,14 @@ window.__ModuleLoader__.load({
       'connect.submit': '连接',
       'connect.submitting': '连接中…',
       'disconnect': '断开',
-      'theme': 'RGBs 配色', 'theme.tip': '给整个界面换上 RGBs 的浅蓝配色；随时可以关掉，只影响这台电脑',
+      'hero.g.night': '夜深了', 'hero.g.morning': '早上好', 'hero.g.noon': '中午好', 'hero.g.afternoon': '下午好', 'hero.g.evening': '晚上好', 'hero.named': '{g}，{name}', 'hero.sub.due': '今天有 {n} 个项目该跟进', 'hero.sub.appr': '有 {n} 份单据等你审批', 'hero.sub.off': '还没连接 CRM，先到业务台页填 Key',
+      'foot.crm': '打开 CRM', 'foot.appr': '待审批', 'foot.appr.tip': '有 {n} 份单据等你审批，点一下让助理列出来', 'foot.connect': '连接 CRM',
+      'at.customers': '客户', 'at.projects': '项目', 'at.models': '型号', 'at.open': '在跟 {n} 个项目', 'slash.title': 'RGBs 业务台', 'st.log': '记跟进', 'st.log.d': '刚联系了（客户名），情况是：', 'st.today': '今天该跟谁', 'st.today.d': '今天该跟谁？',
+      'nav.home': '工作台', 'nav.prices': '价格表', 'nav.docs': '报价与 PI', 'nav.customers': '客户',
+      'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行让助理调出明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
+      'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行让助理调出情况。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
+      'ph.sales': '说说要办的事；打 @ 选客户、项目或型号，打 / 看常用事项', 'ph.inquiry': '说说要办的事；打 @ 选型号，打 / 看常用事项', 'ph.off': '先连接 CRM，再让助理帮你办事',
+      'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的浅蓝配色；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
       'loading': '加载中…',
       'retry': '重试',
@@ -351,7 +358,14 @@ window.__ModuleLoader__.load({
       'connect.submit': 'Connect',
       'connect.submitting': 'Connecting…',
       'disconnect': 'Disconnect',
-      'theme': 'RGBs colours', 'theme.tip': 'Give the whole app the RGBs pale-blue look. Turn it off any time; this computer only',
+      'hero.g.night': 'Working late', 'hero.g.morning': 'Good morning', 'hero.g.noon': 'Good afternoon', 'hero.g.afternoon': 'Good afternoon', 'hero.g.evening': 'Good evening', 'hero.named': '{g}, {name}', 'hero.sub.due': '{n} projects are due for a follow-up today', 'hero.sub.appr': '{n} documents are waiting for your approval', 'hero.sub.off': 'Not connected to the CRM yet — add your Key on the Sales Desk page',
+      'foot.crm': 'Open CRM', 'foot.appr': 'Approvals', 'foot.appr.tip': '{n} documents are waiting for your approval — click to have the assistant list them', 'foot.connect': 'Connect CRM',
+      'at.customers': 'Customers', 'at.projects': 'Projects', 'at.models': 'Models', 'at.open': '{n} open projects', 'slash.title': 'RGBs Sales Desk', 'st.log': 'Log a follow-up', 'st.log.d': 'I just contacted (customer). What happened: ', 'st.today': 'Who to follow up today', 'st.today.d': 'Who should I follow up today?',
+      'nav.home': 'Today', 'nav.prices': 'Price list', 'nav.docs': 'Quotes & PIs', 'nav.customers': 'Customers',
+      'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to have the assistant pull up the details.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
+      'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to have the assistant pull up the details.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
+      'ph.sales': 'Say what you need; type @ for a customer, project or model, / for common tasks', 'ph.inquiry': 'Say what you need; type @ for a model, / for common tasks', 'ph.off': 'Connect the CRM first, then ask the assistant',
+      'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs pale-blue look. Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
       'loading': 'Loading…',
       'retry': 'Retry',
@@ -665,7 +679,13 @@ window.__ModuleLoader__.load({
 .rgbsd-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rgbsd-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rgbsd-grow{flex:1 1 0}
-.rgbsd-card{border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-card-fill);padding:12px 14px;margin:4px 0;max-width:640px}
+.rgbsd-card{border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-card-fill);padding:14px 16px 12px;margin:4px 0;max-width:640px;box-sizing:border-box}
+.rgbsd-cw{position:relative;max-width:640px}
+.rgbsd-cw-ic{position:absolute;top:21px;left:16px;color:var(--dsw-alias-state-business-primary);pointer-events:none}
+.rgbsd-cw[data-tone=ok] .rgbsd-cw-ic{color:var(--dsw-alias-state-success-primary)}
+.rgbsd-cw[data-tone=warn] .rgbsd-cw-ic{color:var(--dsw-alias-state-warn-primary)}
+.rgbsd-cw>.rgbsd-card>:first-child{padding-left:24px;min-height:21px}
+.rgbsd-cardfoot{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--dsw-alias-border-l1);font-size:12px}
 .rgbsd-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 0;max-width:640px}
 .rgbsd-title{font-size:14px;font-weight:600}
 .rgbsd-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -694,7 +714,7 @@ window.__ModuleLoader__.load({
 .rgbsd-btn:active{background:var(--dsw-alias-interactive-bg-active)}
 .rgbsd-btn:disabled{opacity:.5;cursor:default}
 .rgbsd-btn-primary{height:36px;padding:0 14px;font-size:14px;border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}
-.rgbsd-btn-primary:hover{background:var(--dsw-alias-button-primary-fill-hover)}
+.rgbsd-btn-primary:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-button-primary-fill))}
 .rgbsd-btn-ghost{border-color:transparent;color:var(--dsw-alias-label-secondary)}
 .rgbsd button:focus-visible,.rgbsd a:focus-visible,.rgbsd input:focus-visible{outline:2px solid var(--dsw-alias-border-selected);outline-offset:1px}
 .rgbsd-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-card-fill);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
@@ -713,6 +733,43 @@ window.__ModuleLoader__.load({
 .rgbsd-glow i:nth-child(2){bottom:-24vh;left:50%;transform:translateX(-50%);width:85vh;max-width:110%;height:55vh;border-radius:50% 50% 0 0;background:rgba(96,165,250,.28);filter:blur(60px)}
 .rgbsd-glow i:nth-child(3){left:10%;top:16%;width:300px;height:300px;background:rgba(56,189,248,.14);filter:blur(90px)}
 .rgbsd-glow i:nth-child(4){right:10%;bottom:12%;width:300px;height:300px;background:rgba(0,93,255,.1);filter:blur(90px)}
+.rgbsd-hero{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:default}
+span:has(>[data-slot="conversation.hero.brand.mark"]):has(.rgbsd-hero)+span{display:none}
+.rgbsd-hero-t{overflow-wrap:anywhere}
+.rgbsd-hero-s{font-size:13px;line-height:18px;font-weight:400;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-mosaic{position:absolute;left:50%;bottom:var(--rgbsd-mb,calc(50% + 190px));translate:-50% 0;z-index:-1;height:min(112px,var(--rgbsd-mh,calc(50% - 230px)));aspect-ratio:44/14;max-width:88%;opacity:.5;display:grid;grid-template-columns:repeat(44,1fr);grid-template-rows:repeat(14,1fr);pointer-events:none}
+.rgbsd-mosaic i{display:block;border-radius:1.5px;background:var(--c);opacity:0;scale:.15;transition:opacity .3s ease,scale .3s ease}
+.rgbsd-mosaic[data-on] i{opacity:.92;scale:.8;transition:opacity .45s ease var(--d),scale .45s cubic-bezier(.22,1,.36,1) var(--d)}
+@media (prefers-reduced-motion:no-preference){.rgbsd-mosaic[data-on] i{animation:rgbsd-flick-a var(--t) steps(1,end) var(--s) infinite}.rgbsd-mosaic[data-on] i[data-k=b]{animation-name:rgbsd-flick-b}.rgbsd-mosaic[data-on] i[data-k=c]{animation-name:rgbsd-flick-c}}
+canvas[data-home-whale]{display:none}
+@keyframes rgbsd-flick-a{0%{opacity:.92}31%{opacity:.2}37%{opacity:.92}68%{opacity:.55}73%{opacity:.92}}
+@keyframes rgbsd-flick-b{0%{opacity:.92}12%{opacity:.4}16%{opacity:.92}55%{opacity:.12}63%{opacity:.92}88%{opacity:.65}92%{opacity:.92}}
+@keyframes rgbsd-flick-c{0%{opacity:.92}47%{opacity:0}52%{opacity:.92}}
+.rgbsd-ic{flex:none;display:block}
+.rgbsd-foot{display:flex;align-items:center;gap:4px;width:100%;min-width:0;box-sizing:border-box;font-size:14px;line-height:22px}
+.rgbsd-foot[data-rail]{flex-direction:column;width:auto}
+.rgbsd-foot-b{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 6px;min-width:0;border:0;border-radius:var(--dsw-radius-md,12px);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;text-decoration:none;cursor:pointer;transition:background .18s ease}
+.rgbsd-foot-b>.rgbsd-ic{width:24px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-foot-b:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-foot-b:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}
+.rgbsd-foot-main{flex:1 1 auto}
+.rgbsd-foot[data-rail] .rgbsd-foot-b{width:36px;padding:0;justify-content:center;flex:none}
+.rgbsd-foot-n{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--dsw-alias-state-business-primary);color:#fff;font-size:11px;line-height:18px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.rgbsd-foot[data-rail] .rgbsd-foot-n{position:absolute;top:1px;right:0;min-width:14px;height:14px;padding:0 3px;line-height:14px;font-size:10px;border-radius:7px}
+.rgbsd-tb{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.rgbsd-tb-note{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-pt tr.rgbsd-click{cursor:pointer}
+.rgbsd-pt tr.rgbsd-click td{transition:background .18s ease}
+.rgbsd-pt tr.rgbsd-click:hover td{background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-pt tr.rgbsd-click:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}
+.rgbsd-pt .rgbsd-pt-clip{max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.rgbsd-page .rgbsd-pills{margin-bottom:12px}
+.rgbsd-page .rgbsd-pt-legend{margin:0 2px 8px}
+.rgbsd-chip .rgbsd-ic{margin-right:5px;color:var(--dsw-alias-state-business-primary)}
+.rgbsd-btn-m{gap:6px}
+.rgbsd-btn-m .rgbsd-ic{color:var(--dsw-alias-state-business-primary)}
+.rgbsd-btn-solid .rgbsd-ic{color:inherit}
+.rgbsd-smark{display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-state-business-primary);opacity:.8}
 .rgbsd-theme{gap:7px}
 .rgbsd-sw{position:relative;width:26px;height:15px;border-radius:8px;background:var(--dsw-alias-state-idle-primary);flex:none;transition:background .2s ease}
 .rgbsd-sw::after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--dsw-alias-switch-thumb);transition:transform .2s ease}
@@ -732,18 +789,24 @@ window.__ModuleLoader__.load({
 .rgbsd-ph p{font-size:12px;color:var(--dsw-alias-label-tertiary);margin:2px 0 0}
 .rgbsd-btn-m{height:32px;padding:0 12px;font-size:13px;border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-card-fill)}
 .rgbsd-btn-solid,.rgbsd-btn-solid:hover{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}
-.rgbsd-btn-solid:hover{background:var(--dsw-alias-button-primary-fill-hover)}
+.rgbsd-btn-solid:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-button-primary-fill))}
 .rgbsd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .rgbsd-kpi{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-card-fill);padding:14px 16px 12px;color:inherit;font:inherit;cursor:pointer;transition:translate .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .18s ease}
-.rgbsd-kpi-l{font-size:12px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-kpi-l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-kpi-l .rgbsd-ic{color:var(--dsw-alias-state-business-primary);opacity:.75}
+.rgbsd-panel-ic{color:var(--dsw-alias-state-business-primary)}
 .rgbsd-kpi b{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}
 .rgbsd-kpi b.rgbsd-zero{color:var(--dsw-alias-label-dimmed)}
 .rgbsd-kpi-n{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover){.rgbsd-kpi:hover{translate:0 -2px;border-color:var(--dsw-alias-border-l3);box-shadow:0 6px 18px -8px rgba(23,23,42,.22)}}
 .rgbsd-kpi:active{translate:0 .5px}
-.rgbsd-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
-.rgbsd-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-@container (max-width:880px){.rgbsd-cols{grid-template-columns:minmax(0,1fr)}.rgbsd-page-in{padding:18px 16px 48px}}
+.rgbsd-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;grid-auto-flow:row dense}
+.rgbsd-cell{display:flex;min-width:0;grid-row:span var(--rs,1)}
+.rgbsd-cell-l{grid-column:1}
+.rgbsd-cell-r{grid-column:2}
+.rgbsd-cell>.rgbsd-panel{flex:1 1 auto;display:flex;flex-direction:column}
+.rgbsd-cell>.rgbsd-panel>.rgbsd-pager{margin-top:auto;padding-top:6px}
+@container (max-width:880px){.rgbsd-cols{grid-template-columns:minmax(0,1fr)}.rgbsd-cell{grid-column:1;grid-row:auto}.rgbsd-page-in{padding:18px 16px 48px}}
 @container (max-width:560px){.rgbsd-ph>.rgbsd-grow{flex-basis:100%}}
 .rgbsd-panel{min-width:0;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-card-fill);padding:14px 16px 12px}
 .rgbsd-panel-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;min-height:30px}
@@ -778,7 +841,7 @@ window.__ModuleLoader__.load({
 .rgbsd-pt th.rgbsd-pt-group{text-align:center;color:var(--dsw-alias-label-secondary);font-weight:600;border-left:1px solid var(--dsw-alias-border-l1)}
 .rgbsd-pt .rgbsd-pt-end{border-right:1px solid var(--dsw-alias-border-l1)}
 .rgbsd-pt .rgbsd-pt-end:last-child{border-right:0}
-.rgbsd-pt .rgbsd-pt-model{position:sticky;left:0;z-index:1;text-align:left;min-width:220px;max-width:280px;background:var(--dsw-alias-card-fill);border-right:1px solid var(--dsw-alias-border-l1)}
+.rgbsd-pt .rgbsd-pt-model{position:sticky;left:0;z-index:1;text-align:left;min-width:220px;max-width:280px;background:linear-gradient(var(--dsw-alias-card-fill),var(--dsw-alias-card-fill)),var(--dsw-alias-bg-base);border-right:1px solid var(--dsw-alias-border-l1)}
 .rgbsd-pt th.rgbsd-pt-model{z-index:3;background:var(--dsw-alias-bg-base);vertical-align:bottom;padding-bottom:8px}
 .rgbsd-pt td.rgbsd-pt-model{height:52px}
 .rgbsd-pt .rgbsd-pt-l{text-align:left}
@@ -833,6 +896,8 @@ window.__ModuleLoader__.load({
 .rgbsd-dline>span:last-child{flex:none;white-space:nowrap;text-align:right}
 .rgbsd-dtotal{margin-top:4px;padding-top:6px;border-top:1px solid var(--dsw-alias-border-l1);font-weight:600}
 .rgbsd-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rgbsd-card .rgbsd-acts{flex-direction:row-reverse;justify-content:flex-start;align-items:center}
+.rgbsd-card .rgbsd-acts>:not(button):not(a){margin-right:auto}
 .rgbsd-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow-y:auto;padding:10px 12px;border-radius:var(--dsw-radius-sm,8px);background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);margin-top:8px}
 .rgbsd-todo{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 12%,transparent);border-radius:4px;padding:0 2px}
 .rgbsd-struck{text-decoration:line-through;color:var(--dsw-alias-label-tertiary)}
@@ -910,20 +975,21 @@ window.__ModuleLoader__.load({
           '--dsw-alias-bg-base': ['rgb(246, 250, 255)', DARK('neutral-bluish-950')],
           '--dsw-alias-card-fill': ['rgba(255, 255, 255, 0.72)', DARK('neutral-850')],
           '--dsw-alias-card-fill-hover': ['rgba(255, 255, 255, 0.94)', DARK('neutral-800')],
-          '--dsw-alias-link': ['rgb(0, 93, 255)', DARK('deepseek-400')],
+          '--dsw-alias-link': ['rgb(59, 130, 246)', DARK('deepseek-400')],
           // 用户 12-17 看后: 纯黑的按钮和深色浮层不好看, 也用蓝色。主按钮 / 发送键 / 选中的分段 = RGBs 蓝; 提示气泡 / 悬浮卡 / 底部通知 = 深蓝
-          '--dsw-alias-brand-primary': ['rgb(0, 93, 255)', DARK('neutral-bluish-50')],
-          '--dsw-alias-button-primary-fill': ['rgb(0, 93, 255)', 'var(--dsw-alias-brand-primary)'],
-          '--dsw-alias-button-primary-hover': ['rgb(43, 123, 255)', DARK('neutral-bluish-100')],
-          '--dsw-alias-button-contrast-fill': ['rgb(0, 93, 255)', DARK('neutral-bluish-50')],
+          // 用户 12-17 再看: 蓝色太深 → 主色从 rgb(0,93,255) 调浅到 rgb(59,130,246), 悬停再浅一档
+          '--dsw-alias-brand-primary': ['rgb(59, 130, 246)', DARK('neutral-bluish-50')],
+          '--dsw-alias-button-primary-fill': ['rgb(59, 130, 246)', 'var(--dsw-alias-brand-primary)'],
+          '--dsw-alias-button-primary-hover': ['rgb(96, 165, 250)', DARK('neutral-bluish-100')],
+          '--dsw-alias-button-contrast-fill': ['rgb(59, 130, 246)', DARK('neutral-bluish-50')],
           '--dsw-alias-tooltip-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
           '--dsw-alias-hovercard-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-850')],
           '--dsw-alias-toast-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
-          '--dsw-alias-state-business-primary': ['rgb(0, 93, 255)', DARK('deepseek-400')],
+          '--dsw-alias-state-business-primary': ['rgb(59, 130, 246)', DARK('deepseek-400')],
           '--dsw-alias-state-business-tertiary': ['rgb(219, 234, 254)', DARK('deepseek-800')],
-          '--dsw-alias-button-info-fill': ['rgb(0, 93, 255)', DARK('deepseek-400')],
-          '--dsw-alias-button-info-hover': ['rgb(43, 123, 255)', DARK('deepseek-500')],
-          '--dsw-alias-brand-primary-new-colorprimary-new-color': ['rgb(0, 93, 255)', DARK('deepseek-450')],
+          '--dsw-alias-button-info-fill': ['rgb(59, 130, 246)', DARK('deepseek-400')],
+          '--dsw-alias-button-info-hover': ['rgb(96, 165, 250)', DARK('deepseek-500')],
+          '--dsw-alias-brand-primary-new-colorprimary-new-color': ['rgb(59, 130, 246)', DARK('deepseek-450')],
           '--dsw-alias-markdown-code-block': ['rgb(255, 255, 255)', DARK('neutral-bluish-900')],
           '--dsw-alias-markdown-code-block-banner': ['rgb(240, 246, 255)', DARK('neutral-bluish-850')],
           '--dsw-alias-markdown-inline-code': ['rgb(234, 242, 254)', DARK('neutral-800')],
@@ -968,7 +1034,56 @@ window.__ModuleLoader__.load({
         // 背景光晕: 照 CRM 登录页的四团光(顶部天蓝、底部蓝、左右两个光点)。只是装饰图形, 颜色写死; 不透明度由 --rgbsd-glow 控制, 没开配色或深色下是 0。
         const Glow = () => h('div', { className: 'rgbsd-glow', 'aria-hidden': true }, h('i'), h('i'), h('i'), h('i'));
         // 新会话首页的背景层(conversation.hero.frame): 按约定用 display:contents 包住原内容, 光晕以负 z-index 画在背景之上、内容之下
-        const HeroGlow = ({ hero, children }) => h('div', { style: { display: 'contents' } }, hero ? h(Glow) : null, children);
+        const MOSAIC = ["########........######...########...........", "##########....####################..........", "###...#####..####...########...####.........", "##......###..###......#..##.....###...####..", "###......##.###..........##.....###..#######", "##.......##.###..........##....####.###..##.", "###.....###.##...........#########..###.....", "###...#####.##........#############.#####...", "##########..###.......#####.....###..######.", "#########...###.......#####......###...#####", "###...###....###......#####......###.....###", "###....###...#####..########...####.##...###", "###.....###...#####################.#######.", "###.....###.....######...########....#####.."];
+        const MOSAIC_CELLS = (() => {
+          let seed = 20261217; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; // 固定种子: 每次画出来一样, 静态预览也稳定
+          const out = [];
+          MOSAIC.forEach((row, y) => [...row].forEach((ch, x) => {
+            if (ch !== '#') return;
+            const d = Math.round(rnd() * 650);
+            out.push({ x, y, k: 'abc'[Math.floor(rnd() * 3)], style: { gridColumn: x + 1, gridRow: y + 1, '--c': ['#005dff', '#005dff', '#2b7bff', '#38bdf8'][Math.floor(rnd() * 4)], '--d': `${d}ms`, '--t': `${(1.3 + rnd() * 3.6).toFixed(2)}s`, '--s': `${d + 450 + Math.round(rnd() * 1800)}ms` } });
+          }));
+          return out;
+        })();
+        // 大号马赛克标志, 画在新会话首页的背景层(和 DSH 原来那只像素鲸鱼同一个位置层级, 鲸鱼用 CSS 藏掉)。平时看不见;
+        // 鼠标到对话区(它的定位祖先 = 对话区根)的上半部分、输入框以上, 就一格格浮现并各自闪动, 移到输入区或移出就淡去。只监听那个祖先的指针, 不改它。
+        function HeroMosaic() {
+          const ref = React.useRef(null);
+          const [on, setOn] = useState(!!PREVIEW.mosaicOn);
+          useEffect(() => {
+            const el = ref.current, zone = el && (el.offsetParent || el.parentElement);
+            if (!zone) return undefined;
+            let place = () => {};
+            // 触发范围(用户 12-17: 整个对话区太大, 只要界面上半部分, 到输入区域就不触发): 指针在输入框卡片顶边以上才算;
+            // 找不到输入框就以问候那一块的底边为界, 再找不到以对话区正中为界
+            let shown = false;
+            const limit = () => {
+              const card = zone.querySelector('[data-composer-card]'), hero = zone.querySelector('.rgbsd-hero');
+              const c = card && card.getBoundingClientRect(), g = hero && hero.getBoundingClientRect(), z = zone.getBoundingClientRect();
+              return c && c.height ? c.top : g && g.height ? g.bottom : z.top + z.height / 2;
+            };
+            const move = (e) => { const want = e.clientY < limit(); if (want === shown) return; shown = want; if (want) place(); setOn(want); };
+            const leave = () => { shown = false; setOn(false); };
+            zone.addEventListener('pointermove', move); zone.addEventListener('pointerleave', leave);
+            // 位置跟着问候走(用户 12-17: 和问候语重叠了): 量出问候那一块的顶边, 马赛克底边放在它上方 28px, 高度不超过上方剩余空间; 量不到就用样式里估的位置
+            place = () => {
+              const hero = zone.querySelector('.rgbsd-hero');
+              if (!hero) return;
+              const z = zone.getBoundingClientRect(), g = hero.getBoundingClientRect();
+              if (!z.height || !g.height) return;
+              el.style.setProperty('--rgbsd-mb', `${Math.round(z.bottom - g.top + 28)}px`);
+              el.style.setProperty('--rgbsd-mh', `${Math.max(0, Math.round(g.top - z.top - 28 - 24))}px`);
+            };
+            place();
+            const timer = setTimeout(place, 400); // 首页入场、提示按钮加载后高度会变, 稍后再量一次
+            let ro = null;
+            try { ro = new ResizeObserver(place); ro.observe(zone); const hero = zone.querySelector('.rgbsd-hero'); if (hero) ro.observe(hero); } catch (e) { /* 没有 ResizeObserver 就只量这两次 */ }
+            return () => { clearTimeout(timer); if (ro) ro.disconnect(); zone.removeEventListener('pointermove', move); zone.removeEventListener('pointerleave', leave); };
+          }, []);
+          return h('span', { ref, className: 'rgbsd-mosaic', 'data-on': on ? '' : undefined, 'aria-hidden': true }, MOSAIC_CELLS.map((c) => h('i', { key: `${c.x}-${c.y}`, 'data-k': c.k, style: c.style })));
+        }
+
+        const HeroGlow = ({ hero, children }) => h('div', { style: { display: 'contents' } }, hero ? h(Glow) : null, hero ? h(HeroMosaic) : null, children);
 
         // ---------- 共享状态 ----------
         // PREVIEW: 只给 dev/home.cjs 出静态截图用(服务端渲染不跑 effect, 要把数据预先放好); 正常运行时不存在
@@ -1000,6 +1115,19 @@ window.__ModuleLoader__.load({
           const cur = focus.get()[sessionId];
           if (cur && cur.seq >= seq) return;
           focus.set({ ...focus.get(), [sessionId]: { seq, ...value } });
+          if (value && value.customer) rememberTag(sessionId, value.customer);
+        }
+        // 侧栏会话列表的小标记(用户 12-17: 可以做, 要精简): 只记「这段对话在办哪个客户」, 存在本机, 最多 300 段
+        const TAGS_KEY = 'rgbsd.sessionTags';
+        const loadTags = () => { try { return JSON.parse(localStorage.getItem(TAGS_KEY) || '{}') || {}; } catch (e) { return {}; } };
+        const tags = createStore(PREVIEW.tags || loadTags());
+        function rememberTag(sessionId, customer) {
+          const cur = tags.get(), name = text(customer).slice(0, 60);
+          if (!sessionId || !name || cur[sessionId] === name) return;
+          const next = { ...cur, [sessionId]: name }; const keys = Object.keys(next);
+          if (keys.length > 300) delete next[keys[0]];
+          tags.set(next);
+          try { localStorage.setItem(TAGS_KEY, JSON.stringify(next)); } catch (e) { /* 存不了就只在本次显示 */ }
         }
 
         function startChat(prompt) {
@@ -1026,6 +1154,39 @@ window.__ModuleLoader__.load({
           static getDerivedStateFromError() { return { failed: true }; }
           render() { return this.state.failed ? h('div', { className: 'rgbsd rgbsd-line rgbsd-sec' }, this.props.fallback || '') : this.props.children; }
         }
+        /**
+         * 整套图标(用户 12-17: 图标统一, 线条风格): 24 格、同一线宽、圆头圆角、单色跟随文字。要加图标就在这张表里加一行路径。
+         */
+        const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+        const DOC = 'M7 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM14 3.5V8h4.5';
+        const ICONS = {
+          desk: 'M6 7h12a2.500 2.500 0 0 1 2.500 2.500v7.500A2.500 2.500 0 0 1 18 19.500H6A2.500 2.500 0 0 1 3.500 17V9.500A2.500 2.500 0 0 1 6 7ZM8.500 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3.500 12.500h17',
+          mail: 'M6 5.500h12a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 16V8A2.500 2.500 0 0 1 6 5.500ZM4.500 7.500l7.500 5.500 7.500-5.500',
+          inbox: 'M3.500 13.500l2.300-7.300a2 2 0 0 1 1.900-1.400h8.600a2 2 0 0 1 1.900 1.400l2.300 7.300v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-4ZM3.500 13.500H8l1.200 2.500h5.600l1.200-2.500h4.500',
+          quote: `${DOC}M8.500 12.500h7M8.500 16h4.500`,
+          pi: `${DOC}M8.800 14.200l2.200 2.200 4.200-4.400`,
+          file: `${DOC}M12 11v6M9.500 14.800l2.500 2.400 2.500-2.400`,
+          customer: `${circ(9, 8, 3.5)}M2.800 19.500c.6-3.200 3-5 6.200-5s5.600 1.800 6.200 5M15.500 4.800a3.500 3.500 0 0 1 0 6.400M17.800 14.800c1.800.7 3 2.300 3.400 4.700`,
+          project: 'M12 3.500l8.500 4.500-8.500 4.500L3.500 8 12 3.500ZM3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500',
+          price: `M3.500 12.300V5.500a2 2 0 0 1 2-2h6.800a2 2 0 0 1 1.400.6l6.200 6.200a2 2 0 0 1 0 2.800l-6.800 6.800a2 2 0 0 1-2.800 0l-6.200-6.200a2 2 0 0 1-.6-1.400Z${circ(8.2, 8.2, 1.1)}`,
+          history: `${circ(12, 12, 8.5)}M12 7.500V12l3 2`,
+          follow: 'M6 5h12a2.500 2.500 0 0 1 2.500 2.500V17.500A2.500 2.500 0 0 1 18 20H6a2.500 2.500 0 0 1-2.500-2.500V7.500A2.500 2.500 0 0 1 6 5ZM8 3v4M16 3v4M3.500 9.500h17M9 14.700l2.200 2.200 4-4.200',
+          approve: 'M12 3.200l7 2.600v5.400c0 4.300-2.800 7.600-7 9.300-4.200-1.700-7-5-7-9.300V5.800l7-2.600ZM8.800 12l2.300 2.300 4.200-4.400',
+          radar: `${circ(12, 12, 8.5)}${circ(12, 12, 4)}M12 12l6-6`,
+          external: 'M13.500 4.500h6v6M19.500 4.500L11 13M18 13.500v4a2 2 0 0 1-2 2H6.500a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4',
+          search: `${circ(10.5, 10.5, 6.5)}M15.500 15.500l5 5`,
+          pen: 'M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500 4 20ZM14.500 6l3 3',
+          plus: 'M12 5v14M5 12h14',
+          swap: 'M4 8h14l-3.500-3.500M20 16H6l3.500 3.500',
+          key: `${circ(8, 15.5, 4)}M11 12.700l8.500-8.500M16 7.500l2.500 2.500M13.500 10l2 2`,
+          model: 'M5.500 4h13A1.500 1.500 0 0 1 20 5.500v9A1.500 1.500 0 0 1 18.500 16h-13A1.500 1.500 0 0 1 4 14.500v-9A1.500 1.500 0 0 1 5.500 4ZM9 20h6M12 16v4M4 8h16M9.500 4v12M14.500 4v12M4 12h16',
+          undo: 'M8.500 5L4.500 9l4 4M4.500 9h9.500a5.500 5.500 0 0 1 0 11H9',
+          warn: 'M12 4l9 15.500H3L12 4ZM12 10v4.500M12 17.300v.2',
+          done: `${circ(12, 12, 8.5)}M8.300 12.200l2.600 2.600 4.800-5.200`,
+          ask: `${circ(12, 12, 8.5)}M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.8.5-1.200 1-1.200 1.800M12 16.600v.2`,
+        };
+        const Icon = ({ name, size = 16, className, style }) => h('svg', { className: `rgbsd-ic${className ? ` ${className}` : ''}`, style, width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d: ICONS[name] || ICONS.desk }));
+        if (PREVIEW.capture) PREVIEW.capture.icons = { Icon, names: Object.keys(ICONS) }; // 给 dev/parts.cjs 出图标总览
         const Logo = ({ height }) => h('span', { className: 'rgbsd-logo', role: 'img', 'aria-label': 'RGBs', style: { height, width: Math.round(height * 3.2) } });
         const webUrl = (u) => (/^https?:\/\//i.test(text(u)) ? text(u) : '');
         const OpenLink = ({ url, t }) => (webUrl(url) ? h('a', { href: url, target: '_blank', rel: 'noreferrer', className: 'rgbsd-ter', style: { fontSize: 12, whiteSpace: 'nowrap' } }, t('card.open')) : null);
@@ -1100,18 +1261,19 @@ window.__ModuleLoader__.load({
               h('span', { className: `rgbsd-name rgbsd-wrap ${struck}` }, text(m.customer)),
               m.project ? h('span', { className: `rgbsd-sec rgbsd-wrap ${struck}` }, `› ${text(m.project)}`) : null,
               h('span', { className: 'rgbsd-grow' }),
-              gone ? null : m.undoable === false ? h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('card.noUndo')) : h(UndoButton, { changeId: m.change_id, t })),
+              h(OpenLink, { url: m.url, t })),
             m.note ? h('div', { className: `rgbsd-wrap ${struck}`, style: { marginTop: 6, whiteSpace: 'pre-wrap' } }, text(m.note)) : null,
             changes.length ? h('div', { className: struck, style: { marginTop: 6 } }, changes.map((c, i) => h('div', { key: i, className: 'rgbsd-kv' },
               h('span', null, text(c.label)),
               h('span', { className: 'rgbsd-wrap rgbsd-num' },
                 c.from && c.from !== '—' ? h('span', { className: 'rgbsd-ter' }, `${text(c.from)} → `) : null,
                 text(c.to))))) : null,
-            h('div', { className: 'rgbsd-row rgbsd-ter', style: { fontSize: 12, marginTop: 6 } },
-              m.contacted_at ? h('span', { className: 'rgbsd-num' }, day(m.contacted_at)) : null,
-              m.next_follow_at ? h('span', { className: 'rgbsd-num' }, t('card.next', { date: day(m.next_follow_at) })) : null,
+            // 版式约定(用户 12-17 卡片统一): 「在 CRM 打开」在标题行右侧, 按钮都在卡片底部一行、靠右
+            gone && !m.contacted_at && !m.next_follow_at ? null : h('div', { className: 'rgbsd-cardfoot' },
+              m.contacted_at ? h('span', { className: 'rgbsd-ter rgbsd-num' }, day(m.contacted_at)) : null,
+              m.next_follow_at ? h('span', { className: 'rgbsd-ter rgbsd-num' }, t('card.next', { date: day(m.next_follow_at) })) : null,
               h('span', { className: 'rgbsd-grow' }),
-              h(OpenLink, { url: m.url, t })));
+              gone ? null : m.undoable === false ? h('span', { className: 'rgbsd-ter' }, t('card.noUndo')) : h(UndoButton, { changeId: m.change_id, t })));
         }
 
         function FollowUpsCard({ m, t, inputActions }) {
@@ -1295,7 +1457,7 @@ window.__ModuleLoader__.load({
               h('span', { className: `rgbsd-name rgbsd-num ${struck}` }, text(isPi ? m.pi_no : m.quote_no)),
               h('span', { className: `rgbsd-sec rgbsd-wrap ${struck}` }, text(m.customer)),
               h('span', { className: 'rgbsd-grow' }),
-              m.change_id && !gone ? (m.undoable === false ? h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('card.noUndo')) : h(UndoButton, { changeId: m.change_id, t })) : null),
+              h(OpenLink, { url: m.url, t })),
             h('div', { className: struck, style: { marginTop: 6 } },
               arr(m.screens).map((x, i) => h('div', { key: i, className: 'rgbsd-wrap', style: { marginBottom: 2 } },
                 h('span', { style: { fontWeight: 600 } }, text(x.model)),
@@ -1314,7 +1476,10 @@ window.__ModuleLoader__.load({
                 isPi ? kv(t('doc.from'), text(m.quote_no)) : kv(t('doc.pisOf'), arr(m.pis).map((p) => p.pi_no).join('、')))),
             arr(m.notes).length ? h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 6 } }, arr(m.notes).join('；')) : null,
             m.next ? h('div', { className: `${m.approval === 'pending' || m.has_placeholder ? 'rgbsd-warn' : 'rgbsd-sec'} rgbsd-wrap`, style: { fontSize: 12, marginTop: 6 } }, text(m.next)) : null,
-            h('div', { className: 'rgbsd-row', style: { marginTop: 6 } }, h('span', { className: 'rgbsd-grow' }), gone ? null : h(PdfButton, { m, t, inputActions }), h(OpenLink, { url: m.url, t })));
+            gone ? null : h('div', { className: 'rgbsd-cardfoot' }, h('span', { className: 'rgbsd-grow' }),
+              m.change_id && m.undoable === false ? h('span', { className: 'rgbsd-ter' }, t('card.noUndo')) : null,
+              h(PdfButton, { m, t, inputActions }),
+              m.change_id && m.undoable !== false ? h(UndoButton, { changeId: m.change_id, t }) : null));
         }
 
         // ---------- 单据文件(PDF 由 CRM 生成, 存在本机「下载/RGBs 单据」) ----------
@@ -1329,7 +1494,7 @@ window.__ModuleLoader__.load({
               h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12 } }, `${m.size_kb || ''} KB`)),
             h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, [text(m.status), t('file.where')].filter(Boolean).join(' · ')),
             note ? h('div', { className: 'rgbsd-warn rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, note) : null,
-            h('div', { className: 'rgbsd-row', style: { marginTop: 8 } },
+            h('div', { className: 'rgbsd-cardfoot' },
               h('span', { className: 'rgbsd-grow' }),
               h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => open(true) }, t('file.reveal')),
               h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => open(false) }, t('file.open'))));
@@ -1915,7 +2080,18 @@ window.__ModuleLoader__.load({
           lead: (m) => m.lead_id && m.name,
         };
         const validMeta = (m) => !!(m && typeof m === 'object' && VALID[m.kind] && VALID[m.kind](m));
+        // 每张卡左上角按种类带一个统一图标(用户 12-17 图标统一 + 卡片版式): 办成的事绿色, 要人确认 / 挑选的橙色, 其余 RGBs 蓝。
+        // 图标由这层包装画在卡片左上角, 卡片第一行(标题行)统一让出位置, 各卡片自己不用管。
+        const KIND_ICON = { receipt: 'done', file: 'file', quote_form: 'quote', followups: 'follow', customer: 'customer', choose: 'ask', today: 'follow', inquiries: 'inbox', review: 'mail', emails: 'mail', email: 'mail', draft: 'pen', drafts: 'pen', outreach: 'customer', radar: 'radar', lead: 'radar', prices: 'price', customers: 'customer', docs: 'quote', doc: 'quote', pending: 'approve', approvals: 'approve' };
+        const KIND_TONE = { receipt: 'ok', file: 'ok', choose: 'warn', pending: 'warn' };
         function renderCard(m, t, inputActions) {
+          const body = renderCardBody(m, t, inputActions);
+          const icon = KIND_ICON[m.kind];
+          if (!icon) return body;
+          const name = (m.kind === 'doc' || m.kind === 'docs') && (m.doc === 'pi' || m.type === 'pi') ? 'pi' : m.kind === 'doc' && m.change_id ? 'done' : icon;
+          return h('div', { className: 'rgbsd-cw', 'data-tone': m.kind === 'doc' && m.change_id ? 'ok' : KIND_TONE[m.kind] }, h(Icon, { name, size: 16, className: 'rgbsd-cw-ic' }), body);
+        }
+        function renderCardBody(m, t, inputActions) {
           if (m.kind === 'receipt') return h(Receipt, { m, t });
           if (m.kind === 'file') return h(FileCard, { m, t });
           if (m.kind === 'quote_form') return h(QuoteFormCard, { m, t, inputActions });
@@ -2071,6 +2247,11 @@ window.__ModuleLoader__.load({
             const m = last.meta;
             if (m.kind === 'receipt' && m.customer && m.action !== 'dismiss_inquiry') noteFocus(sessionId, last.seq, { customer: m.customer, project: m.project || null });
             else if (m.kind === 'customer') noteFocus(sessionId, last.seq, { customer: m.name, project: null });
+            // 侧栏的会话标记范围放宽: 这一轮里最后一张写着单个客户的卡(回执 / 客户 / 单据 / 邮件 / 草稿…)都记下
+            for (let i = cards.length - 1; i >= 0; i--) {
+              const x = cards[i].meta, name = x && (x.kind === 'customer' ? x.name : typeof x.customer === 'string' ? x.customer : '');
+              if (name) { rememberTag(sessionId, name); break; }
+            }
           }, [last, sessionId]);
           if (!cards.length) return null;
           const shown = pickTurnCards(cards);
@@ -2114,7 +2295,65 @@ window.__ModuleLoader__.load({
             h('div', { className: 'rgbsd-chips' }, list.map((x) => h('button', {
               key: x.k, type: 'button', className: 'rgbsd-chip', title: x.send ? undefined : t(`st.${x.k}.d`),
               onClick: () => (x.send ? say(inputActions, sayT(t, `st.${x.k}.d`)) : inputActions.setDraft(t(`st.${x.k}.d`))),
-            }, t(`st.${x.k}`), x.count && counts[x.count] ? h('span', { className: 'rgbsd-num rgbsd-warn', style: { marginLeft: 6 } }, counts[x.count]) : null))));
+            }, h(Icon, { name: SLASH_ICON[x.k] || 'desk', size: 13 }), t(`st.${x.k}`), x.count && counts[x.count] ? h('span', { className: 'rgbsd-num rgbsd-warn', style: { marginLeft: 6 } }, counts[x.count]) : null))));
+        }
+
+        // ---------- 输入框里的候选(用户 12-17: 「@」和「/」都做) ----------
+        // DSH 只在打「@」或「/」时弹候选。「@」: 自己名下的客户 / 项目 / 型号, 选中把准确名称填进去(助理就不会认错);
+        // 「/」: 这个账号能办的常用事, 选中把那句话填进输入框(括号里的由用户补)。数据取首页和价格表那两份, 各缓存几分钟。
+        const cached = (ms, load) => { let at = 0, p = null; return () => { if (!p || Date.now() - at > ms) { at = Date.now(); p = load().catch(() => { p = null; return null; }); } return p; }; };
+        const atHome = cached(2 * 60 * 1000, () => api('/home'));
+        const atTable = cached(10 * 60 * 1000, () => api('/price-table'));
+        const iconOf = (name) => (props) => h(Icon, { name, size: (props && props.size) || 16, className: props && props.className });
+        const AT_ICON = { customer: iconOf('customer'), project: iconOf('project'), model: iconOf('model') };
+        const SLASH_ICON = { newCustomer: 'customer', newProject: 'project', mail: 'mail', price: 'price', quote: 'quote', revise: 'pen', outreach: 'mail', transfer: 'swap', approvals: 'approve', priceChange: 'price', log: 'follow', today: 'follow' };
+        const SLASH_DEFS = { ...STARTER_DEFS, log: { need: 'write' }, today: { need: 'crm' } };
+        const SLASH_ORDER = ['quote', 'revise', 'price', 'log', 'today', 'mail', 'newCustomer', 'newProject', 'outreach', 'transfer', 'approvals', 'priceChange'];
+        const hit = (q, ...fields) => !q || fields.some((f) => text(f).toLowerCase().includes(q));
+        const connected = () => { const c = conn.get(); return c.status === 'ready' && c.connected ? (c.me || {}) : null; };
+        const atSource = {
+          trigger: '@', name: 'rgbs-crm', order: 20, showGroupTitle: false,
+          async candidates(_session, req) {
+            const me = connected();
+            if (!me) return [];
+            const q = text(req.query).trim().toLowerCase();
+            const [home, table] = await Promise.all([me.role === 'inquiry' ? null : atHome(), atTable()]);
+            if (req.signal && req.signal.aborted) return [];
+            const out = [];
+            const customers = arr(home && home.customers && home.customers.items).filter((c) => hit(q, c.name, c.country)).slice(0, q ? 6 : 4);
+            customers.forEach((c) => out.push({ name: text(c.name), description: [text(c.country || c.region), c.open_projects ? tr('at.open', { n: c.open_projects }) : ''].filter(Boolean).join(' · '), icon: AT_ICON.customer, section: tr('at.customers'), value: `c:${text(c.name)}` }));
+            const projects = arr(home && home.projects && home.projects.items).filter((x) => hit(q, x.project, x.customer)).slice(0, q ? 5 : 3);
+            projects.forEach((x) => out.push({ name: text(x.project), description: text(x.customer), icon: AT_ICON.project, section: tr('at.projects'), value: `p:${text(x.customer)} 的项目 ${text(x.project)}` }));
+            if (q) {
+              const models = [];
+              arr(table && table.series).forEach((fam) => arr(fam.rows).forEach((r) => { if (!r.half && hit(q, r.model, fam.family, r.version, `p${r.pitch}`)) models.push({ fam, r }); }));
+              models.slice(0, 6).forEach(({ fam, r }) => out.push({ name: text(r.model), description: [`${text(fam.family)} P${r.pitch}`, text(r.version)].filter(Boolean).join(' · '), icon: AT_ICON.model, section: tr('at.models'), value: `m:${text(r.model)}` }));
+            }
+            return out;
+          },
+          // 填进输入框的名字来自 CRM(可能源自客户来信): 去掉换行和括号引号、限长; 用户发出前看得见
+          onPick(pick) { return { text: `${text(pick.candidate.value).slice(2).replace(/[\r\n\t<>{}\[\]`"]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)} ` }; },
+        };
+        const slashSource = {
+          trigger: '/', name: 'rgbs-desk', order: 20, showGroupTitle: true,
+          async candidates(_session, req) {
+            const me = connected();
+            if (!me || req.position !== 'leading') return [];
+            const q = text(req.query).trim().toLowerCase();
+            return SLASH_ORDER.filter((k) => starterAllowed(SLASH_DEFS[k].need, me) && hit(q, k, tr(`st.${k}`), tr(`st.${k}.d`)))
+              .map((k) => ({ name: tr(`st.${k}`), description: tr(`st.${k}.d`), icon: iconOf(SLASH_ICON[k]), section: tr('slash.title'), value: k }));
+          },
+          onPick(pick) { const k = text(pick.candidate.value); return SLASH_DEFS[k] ? { text: tr(`st.${k}.d`) } : undefined; },
+        };
+        if (PREVIEW.capture) PREVIEW.capture.triggers = { atSource, slashSource };
+        try {
+          ctx.inject(['inputTriggers'], (c) => {
+            if (!c.inputTriggers || typeof c.inputTriggers.registerSource !== 'function') return; // 这版 DSH 没有输入候选服务: 不出候选, 其余照常
+            c.effect(() => c.inputTriggers.registerSource(atSource));
+            c.effect(() => c.inputTriggers.registerSource(slashSource));
+          });
+        } catch (e) {
+          try { console.warn('[rgbs-sales-desk] input triggers failed:', e); } catch (e2) { /* 无 console */ }
         }
 
         function StripInner({ useSession, inputActions, sessionId, t }) {
@@ -2173,9 +2412,10 @@ window.__ModuleLoader__.load({
          * 业务台首页(用户 12-16: 原来只有跟进提醒; 定位 = 今天的工作台 + 我的业务概览, 另加价格表查看)。
          * 每一块 = 标题 + 分段切换 + 翻页清单; 点一行 = 把这件事交给助理(开一段对话)。某一块账号没有权限(如询价组没有客户)就不出现。
          */
-        function Panel({ title, count, tabs, tab, onTab, extra, children }) {
+        function Panel({ title, icon, count, tabs, tab, onTab, extra, children }) {
           return h('section', { className: 'rgbsd-panel' },
             h('div', { className: 'rgbsd-panel-top' },
+              icon ? h(Icon, { name: icon, size: 16, className: 'rgbsd-panel-ic' }) : null,
               h('h2', { className: 'rgbsd-panel-h' }, title),
               count != null ? h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12 } }, count) : null,
               h('span', { className: 'rgbsd-grow' }),
@@ -2200,7 +2440,7 @@ window.__ModuleLoader__.load({
           const list = tab === 'wait' ? waiting.map((x) => row(x.thread_key, text(x.company || x.from_name || x.from_addr), h('span', { className: 'rgbsd-warn', style: { fontSize: 12, flex: 'none' } }, t('inq.days', { n: x.days })), x.subject, x.summary, x.sent_at, open(x)))
             : tab === 'recent' ? recent.map((x) => row(x.email_id, text(x.customer || x.party || x.from), x.filed === false ? h('span', { className: 'rgbsd-badge rgbsd-t-d' }, t('mail.unfiled')) : null, x.subject, x.summary, x.sent_at, open(x)))
               : review.map((x) => row(x.thread_key, text(x.customer), null, x.subject, x.summary, x.sent_at, () => ask(sayT(t, 'starter.review'))));
-          return h(Panel, { title: t('home.mail'), tabs, tab, onTab: setTab },
+          return h(Panel, { title: t('home.mail'), icon: 'mail', tabs, tab, onTab: setTab },
             list.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 4 }, list) : h(Blank, null, t(`home.mail.none.${tab}`)));
         }
 
@@ -2222,7 +2462,7 @@ window.__ModuleLoader__.load({
                   : x.below_guide ? h('span', { className: 'rgbsd-warn', style: { flex: 'none' } }, t('appr.below')) : null,
                 h('span', { className: 'rgbsd-ter rgbsd-num', style: { flex: 'none' } }, day(x.created_at))));
           });
-          return h(Panel, { title: t('home.kpi.approve'), count: ((data.approvals && data.approvals.total) || items.length) || null, extra: h(OpenLink, { url: data.approvals && data.approvals.url, t }) },
+          return h(Panel, { title: t('home.kpi.approve'), icon: 'approve', count: ((data.approvals && data.approvals.total) || items.length) || null, extra: h(OpenLink, { url: data.approvals && data.approvals.url, t }) },
             rows.length ? h(Paged, { className: 'rgbsd-list', size: 5 }, rows) : h(Blank, null, t('appr.empty')));
         }
 
@@ -2246,8 +2486,8 @@ window.__ModuleLoader__.load({
                 h('span', { className: warn ? 'rgbsd-warn' : 'rgbsd-ter', style: { flex: 'none' } }, [text(x.status_label), text(x.approval_label)].filter(Boolean).join(' · ')),
                 h('span', { className: 'rgbsd-ter rgbsd-num', style: { flex: 'none' } }, day(x.created_at))));
           });
-          return h(Panel, { title: t('home.docs'), tabs, tab, onTab: setTab },
-            rows.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 4 }, rows) : h(Blank, null, t(`home.docs.none.${tab}`)));
+          return h(Panel, { title: t('home.docs'), icon: 'quote', tabs, tab, onTab: setTab },
+            rows.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 5 }, rows) : h(Blank, null, t(`home.docs.none.${tab}`)));
         }
 
         function WorkPanel({ data, t, ask }) {
@@ -2256,7 +2496,7 @@ window.__ModuleLoader__.load({
           const tabs = [{ value: 'due', label: t('home.work.due', { n: (data.followups && data.followups.total) || due.length }) }, { value: 'projects', label: t('home.work.projects') }, { value: 'customers', label: t('home.work.customers') }];
           const pick = (x) => ask(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id }));
           const projects = [...all].sort((x, y) => (y.days_since || 0) - (x.days_since || 0));
-          return h(Panel, { title: t('home.work'), tabs, tab, onTab: setTab },
+          return h(Panel, { title: t('home.work'), icon: 'customer', tabs, tab, onTab: setTab },
             tab === 'customers'
               ? (customers.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 6 }, customers.map((c) => h('button', { key: c.customer_id, type: 'button', className: 'rgbsd-item', onClick: () => ask(sayT(t, 'cust.view', { name: c.name, id: c.customer_id })) },
                 h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } },
@@ -2304,12 +2544,8 @@ window.__ModuleLoader__.load({
           const search = h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t(tab === 'models' ? 'pt.ph.models' : tab === 'options' ? 'pt.ph.options' : 'pt.ph.acc'), 'aria-label': t('home.price'), onChange: (e) => setQ(e.target.value) });
           const price = (v, unit) => (v == null ? h('span', { className: 'rgbsd-pt-ask' }, t('price.ask')) : h(React.Fragment, null, usd(v), unit ? h('span', { className: 'rgbsd-ter', style: { fontWeight: 400 } }, unit) : null));
           return h('div', { className: 'rgbsd-enter' },
-            h('div', { className: 'rgbsd-ph' },
-              h('div', { className: 'rgbsd-grow' },
-                h('h1', null, t('pt.title')),
-                h('p', null, text(data.note))),
-              h(OpenLink, { url: crmUrl, t })),
-            h('div', { className: 'rgbsd-row', style: { marginBottom: 12 } },
+            h(PageHead, { title: t('pt.title'), note: text(data.note) }, webUrl(crmUrl) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: crmUrl, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 15 }), t('card.open')) : null),
+            h('div', { className: 'rgbsd-tb' },
               h(Seg, { value: tab, onPick: (v) => { setTab(v); setQ(''); }, options: [
                 { value: 'models', label: t('pt.tab.models', { n: series.reduce((n, x) => n + arr(x.rows).length, 0) }) },
                 { value: 'options', label: t('pt.tab.options', { n: options.length }) },
@@ -2357,8 +2593,8 @@ window.__ModuleLoader__.load({
         function ChangesPanel({ data, t }) {
           const gone = useStore(undone);
           const changes = arr(data.changes && data.changes.items);
-          return h(Panel, { title: t('home.changes'), count: changes.length || null },
-            changes.length ? h(Paged, { size: 5 }, changes.map((c) => {
+          return h(Panel, { title: t('home.changes'), icon: 'history', count: changes.length || null },
+            changes.length ? h(Paged, { size: 7 }, changes.map((c) => {
               const off = c.undone || gone[c.change_id];
               const at = new Date(`${text(c.at).replace(' ', 'T')}Z`);
               return h('div', { key: c.change_id, className: 'rgbsd-static rgbsd-row' },
@@ -2387,39 +2623,45 @@ window.__ModuleLoader__.load({
           const drafts = arr(data.quotes && data.quotes.items).filter((x) => /草稿|draft/i.test(text(x.status_label)) && !/作废|void/i.test(text(x.status_label)));
           const waiting = arr(data.inquiries && data.inquiries.items).filter((x) => !x.replied).length;
           const now = new Date();
-          const kpi = (label, n, note, onClick) => h('button', { type: 'button', className: 'rgbsd-kpi', onClick },
-            h('span', { className: 'rgbsd-kpi-l' }, label), h('b', { className: n ? '' : 'rgbsd-zero' }, n || 0), h('span', { className: 'rgbsd-kpi-n' }, note));
+          const kpi = (label, n, note, onClick, icon) => h('button', { type: 'button', className: 'rgbsd-kpi', onClick },
+            h('span', { className: 'rgbsd-kpi-l' }, label, icon ? h(Icon, { name: icon, size: 16 }) : null), h('b', { className: n ? '' : 'rgbsd-zero' }, n || 0), h('span', { className: 'rgbsd-kpi-n' }, note));
           return h('div', { className: 'rgbsd-enter' },
             h('div', { className: 'rgbsd-ph' },
               h('div', { className: 'rgbsd-grow' },
                 h('h1', null, t('home.title')),
                 h('p', null, `${now.toLocaleDateString(t('home.locale'), { month: 'long', day: 'numeric', weekday: 'long' })} · ${who(who2, t)}`)),
-              sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.logDraft')) }, t('starter.log')) : null,
-              sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.customerDraft')) }, t('starter.customer')) : null,
-              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, t('home.say.quote'))),
+              sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.logDraft')) }, h(Icon, { name: 'follow', size: 15 }), t('starter.log')) : null,
+              sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.customerDraft')) }, h(Icon, { name: 'customer', size: 15 }), t('starter.customer')) : null,
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, h(Icon, { name: 'quote', size: 15 }), t('home.say.quote'))),
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-kpis' },
-              sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => ask(sayT(t, 'starter.today'))) : null,
-              sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => ask(sayT(t, 'starter.inquiries'))) : null,
-              sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => ask(sayT(t, 'starter.review'))) : null,
-              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals'))) : null,
-              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => ask(sayT(t, 'home.say.drafts'))),
-              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals'))) : null),
-            h('div', { className: 'rgbsd-cols' },
-              h('div', { className: 'rgbsd-col' },
+              sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => ask(sayT(t, 'starter.today')), 'follow') : null,
+              sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => ask(sayT(t, 'starter.inquiries')), 'inbox') : null,
+              sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => ask(sayT(t, 'starter.review')), 'mail') : null,
+              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals')), 'approve') : null,
+              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => ask(sayT(t, 'home.say.drafts')), 'quote'),
+              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals')), 'approve') : null),
+            // 左右两栏按行对齐(用户 12-17: 内容权重不变, 只理排版): 同一行两块等高、翻页条贴底; 哪一栏少一块, 它的最后一块就占满剩下的行, 两栏底边齐平
+            (() => {
+              const left = [
                 data.emails || data.inquiries ? h(MailPanel, { data, t, ask }) : null,
                 data.followups || data.customers ? h(WorkPanel, { data, t, ask }) : null,
                 !sales && data.approvals ? h(ApprovalsPanel, { data, t, ask }) : null,
-                sales ? null : h(ChangesPanel, { data, t })),
-              h('div', { className: 'rgbsd-col' },
+                sales ? null : h(ChangesPanel, { data, t })].filter(Boolean);
+              const right = [
                 sales && data.approvals ? h(ApprovalsPanel, { data, t, ask }) : null,
                 data.quotes ? h(DocsPanel, { data, t, ask }) : null,
-                sales ? h(ChangesPanel, { data, t }) : null)));
+                sales ? h(ChangesPanel, { data, t }) : null].filter(Boolean);
+              const rows = Math.max(left.length, right.length);
+              const cells = (list, side) => list.map((el, i) => h('div', { key: `${side}${i}`, className: `rgbsd-cell rgbsd-cell-${side}`, style: i === list.length - 1 && rows > list.length ? { '--rs': rows - list.length + 1 } : undefined }, el));
+              return h('div', { className: 'rgbsd-cols' }, cells(left, 'l'), cells(right, 'r'));
+            })());
         }
 
-        function PageInner({ t }) {
+        // 侧栏拆成四个独立入口(用户 12-17): 工作台 / 价格表 / 报价与 PI / 客户, 各是一页; 页头(标志、主题开关、连接状态)四页共用
+        function PageInner({ t, view: fixed }) {
           const c = useStore(conn);
-          const [view, setView] = useState(PREVIEW.view || 'home'); // home | prices
+          const view = PREVIEW.view || fixed || 'home'; // home | prices | docs | customers
           useEffect(() => { loadConn(true); }, []);
           // 有没有新版本(成品仓库里的版本号比本机的新): 给出安装地址, 在 DSH 插件页重新添加一次即更新
           const [upd, setUpd] = useState(PREVIEW.update || null);
@@ -2436,9 +2678,6 @@ window.__ModuleLoader__.load({
             h('header', { className: 'rgbsd-top' },
               h(Logo, { height: 18 }),
               h('span', { className: 'rgbsd-title' }, t('brand')),
-              on ? h('nav', { className: 'rgbsd-nav', 'aria-label': t('brand') },
-                h('button', { type: 'button', className: 'rgbsd-nav-i', 'aria-current': view === 'home' ? 'page' : undefined, onClick: () => setView('home') }, t('home.title')),
-                h('button', { type: 'button', className: 'rgbsd-nav-i', 'aria-current': view === 'prices' ? 'page' : undefined, onClick: () => setView('prices') }, t('home.price'))) : null,
               h('span', { className: 'rgbsd-grow' }),
               themeState.apply || PREVIEW.themeSwitch ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-theme', role: 'switch', 'aria-checked': themed, title: t('theme.tip'), onClick: () => setTheme(!themed) },
                 h('span', { className: 'rgbsd-sw', 'data-on': themed ? '' : undefined }), t('theme')) : null,
@@ -2451,15 +2690,140 @@ window.__ModuleLoader__.load({
               h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)),
               h('button', { type: 'button', className: 'rgbsd-btn', onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy'))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
-              : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
+              : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
                 : h(ConnectForm, { t, state: c }))));
         }
-        const Page = (props) => h(Boundary, null, h(PageInner, props));
+        const pageOf = (view) => (props) => h(Boundary, null, h(PageInner, { ...props, view }));
+
+        // 整页清单共用的零件: 页头(标题 + 说明 + 右侧动作)、工具行(分段 + 搜索)、表格里可点的行
+        const PageHead = ({ title, note, children }) => h('div', { className: 'rgbsd-ph' }, h('div', { className: 'rgbsd-grow' }, h('h1', null, title), note ? h('p', null, note) : null), children || null);
+        const clickRow = (key, onClick, cells) => h('tr', { key, className: 'rgbsd-click', tabIndex: 0, role: 'button', onClick, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } }, cells);
+        const useAsk = (t) => { const [hint, setHint] = useState(''); return [hint, (prompt) => { if (!startChat(prompt)) { setHint(t('copied')); setTimeout(() => setHint(''), 4000); } }]; };
+
+        /** 报价与 PI 页: 最近 30 份报价单和 PI(CRM 一次最多给 30 份), 搜索交给 CRM 找(能找到更早的); 点一行让助理调出明细。 */
+        function DocsView({ t }) {
+          const [data, setData] = useState(PREVIEW.docs || null);
+          const [error, setError] = useState('');
+          const [tab, setTab] = useState(PREVIEW.docsTab || 'quotes');
+          const [q, setQ] = useState('');
+          const [hint, ask] = useAsk(t);
+          const [tick, setTick] = useState(0);
+          const seq = React.useRef(0);
+          useEffect(() => {
+            if (PREVIEW.docs) return undefined;
+            const word = q.trim(), mine = ++seq.current;
+            const id = setTimeout(() => { setError(''); api('/docs', { q: word }).then((d) => { if (mine === seq.current) setData(d); }, (e) => { if (mine === seq.current) setError(e.message); }); }, word ? 300 : 0);
+            return () => clearTimeout(id);
+          }, [q, tick]);
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => setTick((n) => n + 1) }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          // 整页清单连作废的也列(状态一栏写明, 整行变淡); 「未发出」只算还在草稿的
+          const dead = (x) => /作废|void/i.test(text(x.status_label));
+          const quotes = arr(data.quotes && data.quotes.items), pis = arr(data.pis && data.pis.items), todo = quotes.filter((x) => !dead(x) && /草稿|draft/i.test(text(x.status_label)));
+          const rows = tab === 'todo' ? todo : tab === 'pis' ? pis : quotes;
+          const src = tab === 'pis' ? data.pis : data.quotes;
+          return h('div', { className: 'rgbsd-enter' },
+            h(PageHead, { title: t('dp.title'), note: t('dp.note') }),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            h('div', { className: 'rgbsd-tb' },
+              h(Seg, { value: tab, onPick: setTab, options: [{ value: 'quotes', label: t('dp.tab.quotes', { n: quotes.length }) }, { value: 'todo', label: t('dp.tab.todo', { n: todo.length }) }, { value: 'pis', label: t('dp.tab.pis', { n: pis.length }) }] }),
+              h('span', { className: 'rgbsd-tb-note rgbsd-num' }, t('dp.shown', { shown: rows.length, total: (src && src.total) || rows.length })),
+              h('span', { className: 'rgbsd-grow' }),
+              h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('dp.ph'), 'aria-label': t('dp.title'), onChange: (e) => setQ(e.target.value) })),
+            rows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
+              h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l' }, t('dp.no')), h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('dp.what')), h('th', null, t('dp.amount')), h('th', { className: 'rgbsd-pt-l' }, t('doc.status')), h('th', null, t('dp.date')))),
+              h(Paged, { as: 'tbody', key: `${tab}|${q}`, size: 12 }, rows.map((x) => {
+                const no = text(x.pi_no || x.quote_no);
+                const warn = !dead(x) && (/待审批|已退回|pending|rejected/i.test(text(x.approval_label)) || x.has_placeholder);
+                return clickRow(`${no}-${x.version}`, () => ask(sayT(t, 'doc.view', { no })), [
+                  h('td', { key: 'n', className: 'rgbsd-pt-l', style: dead(x) ? { opacity: .55 } : undefined }, h('b', null, no), x.version > 1 ? h('span', { className: 'rgbsd-ter', style: { marginLeft: 6 } }, `V${x.version}`) : null),
+                  h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, text(x.customer)),
+                  h('td', { key: 't', className: 'rgbsd-pt-l rgbsd-pt-clip' }, text(x.title || x.pay_term)),
+                  h('td', { key: 'a', className: dead(x) ? '' : 'rgbsd-pt-main' }, usd(x.total_usd)),
+                  h('td', { key: 's', className: `rgbsd-pt-l ${warn ? 'rgbsd-warn' : ''}` }, dead(x) ? text(x.status_label) : [text(x.status_label), text(x.approval_label)].filter(Boolean).join(' · ')),
+                  h('td', { key: 'd' }, day(x.created_at))]);
+              })))) : h(Blank, null, t('dp.none')));
+        }
+
+        /** 客户页: 名下客户与在跟项目两张清单, 本页内搜索; 点一行让助理调出情况。询价组没有这两样, 说明一句。 */
+        function CustomersView({ t, me }) {
+          const [data, setData] = useState(PREVIEW.customersPage || null);
+          const [error, setError] = useState('');
+          const [tab, setTab] = useState(PREVIEW.customersTab || 'customers');
+          const [q, setQ] = useState('');
+          const [hint, ask] = useAsk(t);
+          const load = useCallback(() => { setError(''); api('/customers').then(setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.customersPage && me.role !== 'inquiry') load(); }, [load]);
+          if (me.role === 'inquiry') return h('div', { className: 'rgbsd-enter' }, h(PageHead, { title: t('cp.title') }), h(Blank, null, t('cp.na')));
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          const word = q.trim().toLowerCase();
+          const has = (...parts) => !word || word.split(/\s+/).every((w) => parts.join(' ').toLowerCase().includes(w));
+          const customers = arr(data.customers && data.customers.items), projects = arr(data.projects && data.projects.items);
+          const cRows = customers.filter((c) => has(c.name, c.country, c.region));
+          const pRows = [...projects].sort((x, y) => (y.days_since || 0) - (x.days_since || 0)).filter((x) => has(x.customer, x.project, x.last_note));
+          return h('div', { className: 'rgbsd-enter' },
+            h(PageHead, { title: t('cp.title'), note: t('cp.note') }),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            h('div', { className: 'rgbsd-tb' },
+              h(Seg, { value: tab, onPick: setTab, options: [{ value: 'customers', label: t('cp.tab.customers', { n: cRows.length }) }, { value: 'projects', label: t('cp.tab.projects', { n: pRows.length }) }] }),
+              h('span', { className: 'rgbsd-grow' }),
+              h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('cp.ph'), 'aria-label': t('cp.title'), onChange: (e) => setQ(e.target.value) })),
+            tab === 'customers'
+              ? (cRows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
+                h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l', style: { width: 56 } }, t('cp.level')), h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('cp.country')), h('th', null, t('cp.open')))),
+                h(Paged, { as: 'tbody', key: word, size: 12 }, cRows.map((c) => clickRow(c.customer_id, () => ask(sayT(t, 'cust.view', { name: c.name, id: c.customer_id })), [
+                  h('td', { key: 'l', className: 'rgbsd-pt-l' }, h('span', { className: levelClass(c.level) }, c.level)),
+                  h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip' }, h('b', null, text(c.name))),
+                  h('td', { key: 'c', className: 'rgbsd-pt-l' }, [text(c.country), text(c.region)].filter(Boolean).join(' · ')),
+                  h('td', { key: 'o', className: c.open_projects ? 'rgbsd-pt-main' : '' }, c.open_projects || 0)]))))) : h(Blank, null, t('cp.none')))
+              : (pRows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
+                h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l', style: { width: 56 } }, t('cp.level')), h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('cp.project')), h('th', { className: 'rgbsd-pt-l' }, t('cp.state')), h('th', { className: 'rgbsd-pt-l' }, t('cp.last')))),
+                h(Paged, { as: 'tbody', key: word, size: 12 }, pRows.map((x) => clickRow(x.project_id, () => ask(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id })), [
+                  h('td', { key: 'l', className: 'rgbsd-pt-l' }, h('span', { className: levelClass(x.priority) }, x.priority)),
+                  h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 180 } }, h('b', null, text(x.customer))),
+                  h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 300 } }, text(x.project)),
+                  h('td', { key: 's', className: `rgbsd-pt-l ${x.state === 'due' ? 'rgbsd-warn' : ''}` }, text(x.reason) || text(x.status)),
+                  h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]))))) : h(Blank, null, t('cp.none'))));
+        }
+
+        /** 侧栏会话列表里的小标记: 这段对话在办哪个客户的事(鼠标停留显示名字)。没办过客户的事就不出现。 */
+        function SessionMark({ sessionId, t }) {
+          const name = useStore(tags)[sessionId];
+          return name ? h('span', { className: 'rgbsd-smark', title: t('mark.tip', { name }), 'aria-label': t('mark.tip', { name }) }, h(Icon, { name: 'customer', size: 12 })) : null;
+        }
+        const SessionMarkSafe = (props) => h(Boundary, null, h(SessionMark, props));
+
+        /** 输入框里的灰字提示(用户 12-17: DSH 自带的「描述你想构建的内容」不适合业务助理): 换成办事的说法, 顺带告诉 @ 和 / 能用。 */
+        function InputHint({ t }) {
+          const c = useStore(conn);
+          const on = c.status === 'ready' && c.connected;
+          return t(c.status === 'ready' && !on ? 'ph.off' : on && (c.me || {}).role === 'inquiry' ? 'ph.inquiry' : 'ph.sales');
+        }
 
         // ---------- 侧栏图标与品牌 ----------
-        const NavIcon = ({ size }) => h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
-          h('rect', { x: 3.5, y: 7, width: 17, height: 12.5, rx: 2.5 }),
-          h('path', { d: 'M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3.5 12.5h17' }));
+        const NavIcon = ({ size }) => h(Icon, { name: 'desk', size });
+        /**
+         * 侧栏底部、设置上面的一行快捷入口(用户 12-17): 打开 CRM 网页; 能审批的账号多一个「待审批」带数字, 点了让助理列出来。
+         * 没连接时这一行是「连接 CRM」, 点了去业务台页。侧栏收成窄条时只剩图标。
+         */
+        function FootInner({ wide, t }) {
+          const c = useStore(conn);
+          useEffect(() => { loadConn(false); const id = setInterval(() => loadConn(true), 5 * 60 * 1000); return () => clearInterval(id); }, []);
+          if (c.status !== 'ready') return null;
+          const rail = wide ? undefined : '';
+          const label = (s2) => (wide ? h('span', { className: 'rgbsd-one' }, s2) : null);
+          if (!c.connected) {
+            return h('div', { className: 'rgbsd-foot', 'data-rail': rail },
+              h('button', { type: 'button', className: 'rgbsd-foot-b rgbsd-foot-main', title: t('foot.connect'), 'aria-label': t('foot.connect'), onClick: () => nav.open && nav.open() }, h(Icon, { name: 'key', size: 18 }), label(t('foot.connect'))));
+          }
+          const me = c.me || {}, n = (me.counts || {}).approvals || 0, url = webUrl(me.crm_url);
+          return h('div', { className: 'rgbsd-foot', 'data-rail': rail },
+            url ? h('a', { className: 'rgbsd-foot-b rgbsd-foot-main', href: url, target: '_blank', rel: 'noreferrer', title: t('foot.crm'), 'aria-label': t('foot.crm') }, h(Icon, { name: 'external', size: 18 }), label(t('foot.crm'))) : null,
+            (me.can || {}).approve ? h('button', { type: 'button', className: 'rgbsd-foot-b', title: t('foot.appr.tip', { n }), 'aria-label': t('foot.appr.tip', { n }), onClick: () => startChat(sayT(t, 'home.say.approvals')) },
+              h(Icon, { name: 'approve', size: 18 }), label(t('foot.appr')), n ? h('span', { className: 'rgbsd-foot-n' }, n > 99 ? '99+' : n) : null) : null);
+        }
+        const FootAction = (props) => h(Boundary, null, h(FootInner, props));
         // 侧栏展开时(品牌名在场)显示完整 RGBs 标志, 收起时只显示方形的 R 标; 用 :has 在两者间切换
         const markSize = createStore(24);
         const fullHeight = (size) => Math.round(size * 0.62);
@@ -2476,6 +2840,22 @@ window.__ModuleLoader__.load({
           return h('span', { className: 'rgbsd rgbsd-brandname', style: { fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', paddingLeft: overflow, color: 'var(--dsw-alias-label-secondary)' } }, t('brand'));
         }
 
+        // ---------- 新会话首页的标题(用户 12-17: 「探索未至之境」换成问候; 鲸鱼去掉、不放固定标志; 鼠标进入对话区时 RGBs 标志以大号马赛克在背景浮现并不规律闪动, 见 HeroMosaic) ----------
+        // DSH 不让改它那句标题(同一命名空间的字典不能重复注册), 所以占品牌标志位(conversation.hero.brand.mark)自己画问候, 再用 CSS 把紧跟在后面的原标题藏起来(注意 DSH 会在槽位内容外面包一层 [data-slot] 的壳, 选择器要隔着它找)
+        const greetKey = (hour) => (hour < 5 ? 'night' : hour < 11 ? 'morning' : hour < 13 ? 'noon' : hour < 18 ? 'afternoon' : hour < 23 ? 'evening' : 'night');
+        function HeroTitle({ t }) {
+          const c = useStore(conn);
+          useEffect(() => { if (c.status === 'loading') loadConn(); }, []);
+          const [hour, setHour] = useState(() => (PREVIEW.hour != null ? PREVIEW.hour : new Date().getHours()));
+          useEffect(() => { const id = setInterval(() => setHour(new Date().getHours()), 5 * 60 * 1000); return () => clearInterval(id); }, []);
+          const on = c.status === 'ready' && c.connected, me = (on && c.me) || {}, n = me.counts || {};
+          const g = t(`hero.g.${greetKey(hour)}`);
+          const sub = c.status !== 'ready' ? '' : !on ? t('hero.sub.off') : me.role === 'inquiry' ? (n.approvals ? t('hero.sub.appr', { n: n.approvals }) : '') : (n.followups_due ? t('hero.sub.due', { n: n.followups_due }) : '');
+          return h('span', { className: 'rgbsd-hero' },
+            h('span', { className: 'rgbsd-hero-t' }, me.name ? t('hero.named', { g, name: text(me.name) }) : g),
+            sub ? h('span', { className: 'rgbsd-hero-s' }, sub) : null);
+        }
+
         // ---------- 注册 ----------
         // 每个位置单独注册: 某一处注册失败只影响它自己, 不拖垮其余界面
         const reg = (slot, options, component) => {
@@ -2485,8 +2865,14 @@ window.__ModuleLoader__.load({
             try { console.warn('[rgbs-sales-desk] slot registration failed:', slot, e); } catch (e2) { /* 无 console */ }
           }
         };
-        reg('main', { key: PANEL }, Page);
-        reg('sidebar.panellist', { id: PANEL, order: 5, label: () => tr('nav') }, NavIcon);
+        const PAGES = [[PANEL, 'home', 'desk'], [`${PANEL}-prices`, 'prices', 'price'], [`${PANEL}-docs`, 'docs', 'quote'], [`${PANEL}-customers`, 'customers', 'customer']];
+        PAGES.forEach(([id, view, icon], i) => {
+          reg('main', { key: id }, pageOf(view));
+          reg('sidebar.panellist', { id, order: 5 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
+        });
+        reg('sidebar.session.row.leading', { id: 'rgbs-desk-mark' }, SessionMarkSafe);
+        // chain 槽: select 返回非空就由我们来写这句提示; 优先级取小, 排在自带提示之前
+        reg('conversation.input.placeholder', { id: 'rgbs-desk-hint', priority: -10, select: () => true }, InputHint);
         reg('conversation.input.dock', { id: 'rgbs-desk-strip', order: 90 }, Strip);
         TOOLS.forEach((name) => reg('tool.call.toolview', { key: name }, ToolCard));
 try {
@@ -2500,6 +2886,8 @@ try {
         reg('conversation.chat.turnTail', { id: 'rgbs-desk-cards', order: 10 }, TurnCards);
         // 品牌位是 single 槽, 官方已占 priority 0; 用更小的 priority 盖过它(最小的渲染)
         reg('conversation.hero.frame', { id: 'rgbs-desk-glow' }, HeroGlow);
+        reg('conversation.hero.brand.mark', { priority: -10 }, HeroTitle);
+        reg('sidebar.footer.action', { id: 'rgbs-desk-foot', order: 5 }, FootAction);
         reg('sidebar.brand.mark', { priority: -10 }, BrandMark);
         reg('sidebar.brand.name', { priority: -10 }, BrandName);
       },

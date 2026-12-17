@@ -145,6 +145,21 @@ export function apply(ctx) {
       return { me, followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals };
     },
     'GET /price-table': async () => crm.priceTable(),
+    // 报价与 PI 页: 最近 30 份(CRM 一次最多给 30); 带搜索词时由 CRM 去找, 能找到更早的
+    'POST /docs': async (body) => {
+      const word = String(body.q || '').trim().slice(0, 80);
+      const soft = (p) => p.then((r) => r, () => null);
+      const [quotes, pis] = await Promise.all([soft(crm.docs({ limit: 30, ...(word ? { q: word } : {}) })), soft(crm.docs({ type: 'pi', limit: 30, ...(word ? { q: word } : {}) }))]);
+      return { quotes, pis };
+    },
+    // 客户页: 名下客户 + 在跟项目(询价组没有这两样)
+    'GET /customers': async () => {
+      const me = await crm.me();
+      if (me.role === 'inquiry') return { customers: null, projects: null };
+      const soft = (p) => p.then((r) => r, () => null);
+      const [customers, projects] = await Promise.all([soft(crm.searchCustomers('')), soft(crm.followUps({ state: 'all', limit: 200 }))]);
+      return { customers, projects };
+    },
     'GET /update': async () => checkUpdate(),
     'GET /changes': async () => crm.changes({ days: 30 }),
     'POST /undo': async (body) => crm.undo(Number(body.change_id)),
