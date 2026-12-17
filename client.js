@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
       'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行让助理调出明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
       'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行让助理调出情况。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
       'ph.sales': '说说要办的事；打 @ 选客户、项目或型号，打 / 看常用事项', 'ph.inquiry': '说说要办的事；打 @ 选型号，打 / 看常用事项', 'ph.off': '先连接 CRM，再让助理帮你办事',
-      'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的浅蓝配色；随时可以关掉，只影响这台电脑',
+      'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的蓝色配色（浅色、深色各一套，跟着 DSH 的外观设置走）；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
       'loading': '加载中…',
       'retry': '重试',
@@ -365,7 +365,7 @@ window.__ModuleLoader__.load({
       'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to have the assistant pull up the details.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
       'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to have the assistant pull up the details.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
       'ph.sales': 'Say what you need; type @ for a customer, project or model, / for common tasks', 'ph.inquiry': 'Say what you need; type @ for a model, / for common tasks', 'ph.off': 'Connect the CRM first, then ask the assistant',
-      'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs pale-blue look. Turn it off any time; this computer only',
+      'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs blue look (light and dark, following the app appearance). Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
       'loading': 'Loading…',
       'retry': 'Retry',
@@ -727,12 +727,12 @@ window.__ModuleLoader__.load({
 .rgbsd-x:hover{color:var(--dsw-alias-label-primary)}
 .rgbsd-pagewrap{position:relative;height:100%;isolation:isolate;background:var(--dsw-alias-bg-base)}
 .rgbsd-page{height:100%;overflow-y:auto;overflow-x:hidden}
-.rgbsd-glow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--rgbsd-glow,0);transition:opacity .4s ease;background:linear-gradient(180deg,#eff6ff 0%,rgba(239,246,255,0) 45%)}
+.rgbsd-glow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--rgbsd-glow,0);transition:opacity .4s ease;background:linear-gradient(180deg,var(--rgbsd-glow-top,#eff6ff) 0%,transparent 45%)}
 .rgbsd-glow i{position:absolute;display:block;border-radius:50%}
-.rgbsd-glow i:nth-child(1){top:-8vh;left:50%;transform:translateX(-50%);width:110vh;max-width:120%;height:52vh;border-radius:0 0 50% 50%;background:rgba(125,211,252,.35);filter:blur(70px)}
-.rgbsd-glow i:nth-child(2){bottom:-24vh;left:50%;transform:translateX(-50%);width:85vh;max-width:110%;height:55vh;border-radius:50% 50% 0 0;background:rgba(96,165,250,.28);filter:blur(60px)}
-.rgbsd-glow i:nth-child(3){left:10%;top:16%;width:300px;height:300px;background:rgba(56,189,248,.14);filter:blur(90px)}
-.rgbsd-glow i:nth-child(4){right:10%;bottom:12%;width:300px;height:300px;background:rgba(0,93,255,.1);filter:blur(90px)}
+.rgbsd-glow i:nth-child(1){top:-8vh;left:50%;transform:translateX(-50%);width:110vh;max-width:120%;height:52vh;border-radius:0 0 50% 50%;background:var(--rgbsd-glow-1,rgba(125,211,252,.35));filter:blur(70px)}
+.rgbsd-glow i:nth-child(2){bottom:-24vh;left:50%;transform:translateX(-50%);width:85vh;max-width:110%;height:55vh;border-radius:50% 50% 0 0;background:var(--rgbsd-glow-2,rgba(96,165,250,.28));filter:blur(60px)}
+.rgbsd-glow i:nth-child(3){left:10%;top:16%;width:300px;height:300px;background:var(--rgbsd-glow-3,rgba(56,189,248,.14));filter:blur(90px)}
+.rgbsd-glow i:nth-child(4){right:10%;bottom:12%;width:300px;height:300px;background:var(--rgbsd-glow-4,rgba(0,93,255,.1));filter:blur(90px)}
 .rgbsd-hero{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:default}
 span:has(>[data-slot="conversation.hero.brand.mark"]):has(.rgbsd-hero)+span{display:none}
 .rgbsd-hero-t{overflow-wrap:anywhere}
@@ -968,44 +968,55 @@ canvas[data-home-whale]{display:none}
 
         // ---------- RGBs 配色(用户 12-17: 参考 CRM 登录页, 浅色毛玻璃渐变; 先做浅色) ----------
         // 做法: 在 DSH 当前主题上叠一层颜色(theme.overrideTokens), 不另立主题——DSH 只记得住自带的浅色/深色/跟随系统,
-        // 另立的主题重启就丢, 还会被设置同步顶掉。叠加层跟着用户选的浅色/深色走: 浅色给 RGBs 的颜色, 深色那一列原样填 DSH 自带的值(深色版以后再做)。
+        // 另立的主题重启就丢, 还会被设置同步顶掉。叠加层跟着用户选的浅色/深色走: 每个变量两列, 浅色一套、深色一套(深色版用户 12-17 先说不做, 同日改为要做: 深海军蓝底 + 半透明玻璃 + 同一套蓝)。
         // 开关在业务台页右上角, 记在本机(localStorage); 默认开(用户 12-17 定), 关过的人保持关。
         const DARK = (v) => `var(--dsw-static-${v})`;
         const THEME = {
-          '--dsw-alias-bg-base': ['rgb(246, 250, 255)', DARK('neutral-bluish-950')],
-          '--dsw-alias-card-fill': ['rgba(255, 255, 255, 0.72)', DARK('neutral-850')],
-          '--dsw-alias-card-fill-hover': ['rgba(255, 255, 255, 0.94)', DARK('neutral-800')],
-          '--dsw-alias-link': ['rgb(59, 130, 246)', DARK('deepseek-400')],
+          '--dsw-alias-bg-base': ['rgb(246, 250, 255)', 'rgb(11, 17, 30)'],
+          '--dsw-alias-card-fill': ['rgba(255, 255, 255, 0.72)', 'rgba(148, 180, 255, 0.07)'],
+          '--dsw-alias-card-fill-hover': ['rgba(255, 255, 255, 0.94)', 'rgba(148, 180, 255, 0.12)'],
+          '--dsw-alias-link': ['rgb(59, 130, 246)', 'rgb(110, 168, 255)'],
           // 用户 12-17 看后: 纯黑的按钮和深色浮层不好看, 也用蓝色。主按钮 / 发送键 / 选中的分段 = RGBs 蓝; 提示气泡 / 悬浮卡 / 底部通知 = 深蓝
           // 用户 12-17 再看: 蓝色太深 → 主色从 rgb(0,93,255) 调浅到 rgb(59,130,246), 悬停再浅一档
-          '--dsw-alias-brand-primary': ['rgb(59, 130, 246)', DARK('neutral-bluish-50')],
-          '--dsw-alias-button-primary-fill': ['rgb(59, 130, 246)', 'var(--dsw-alias-brand-primary)'],
-          '--dsw-alias-button-primary-hover': ['rgb(96, 165, 250)', DARK('neutral-bluish-100')],
-          '--dsw-alias-button-contrast-fill': ['rgb(59, 130, 246)', DARK('neutral-bluish-50')],
-          '--dsw-alias-tooltip-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
-          '--dsw-alias-hovercard-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-850')],
-          '--dsw-alias-toast-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
-          '--dsw-alias-state-business-primary': ['rgb(59, 130, 246)', DARK('deepseek-400')],
-          '--dsw-alias-state-business-tertiary': ['rgb(219, 234, 254)', DARK('deepseek-800')],
-          '--dsw-alias-button-info-fill': ['rgb(59, 130, 246)', DARK('deepseek-400')],
-          '--dsw-alias-button-info-hover': ['rgb(96, 165, 250)', DARK('deepseek-500')],
-          '--dsw-alias-brand-primary-new-colorprimary-new-color': ['rgb(59, 130, 246)', DARK('deepseek-450')],
-          '--dsw-alias-markdown-code-block': ['rgb(255, 255, 255)', DARK('neutral-bluish-900')],
-          '--dsw-alias-markdown-code-block-banner': ['rgb(240, 246, 255)', DARK('neutral-bluish-850')],
-          '--dsw-alias-markdown-inline-code': ['rgb(234, 242, 254)', DARK('neutral-800')],
-          '--dsw-specific-bubble': ['rgb(224, 242, 254)', DARK('neutral-bluish-850')],
-          '--dsw-specific-bubble-highlight': ['rgb(186, 230, 253)', DARK('neutral-bluish-750')],
-          '--dsw-specific-input-major': ['rgba(255, 255, 255, 0.8)', DARK('neutral-bluish-850')],
-          '--dsw-specific-sidebar-fill': ['rgb(236, 244, 254)', DARK('neutral-bluish-900')],
-          '--dsw-specific-sidebar-nav-item-active': ['rgba(255, 255, 255, 0.78)', DARK('neutral-bluish-750')],
+          '--dsw-alias-brand-primary': ['rgb(59, 130, 246)', 'rgb(59, 130, 246)'],
+          '--dsw-alias-button-primary-fill': ['rgb(59, 130, 246)', 'rgb(59, 130, 246)'],
+          '--dsw-alias-button-primary-hover': ['rgb(96, 165, 250)', 'rgb(96, 165, 250)'],
+          '--dsw-alias-button-contrast-fill': ['rgb(59, 130, 246)', 'rgb(59, 130, 246)'],
+          '--dsw-alias-tooltip-bg': ['rgb(18, 52, 110)', 'rgb(32, 52, 92)'],
+          '--dsw-alias-hovercard-bg': ['rgb(18, 52, 110)', 'rgb(22, 34, 60)'],
+          '--dsw-alias-toast-bg': ['rgb(18, 52, 110)', 'rgb(32, 52, 92)'],
+          '--dsw-alias-state-business-primary': ['rgb(59, 130, 246)', 'rgb(96, 165, 250)'],
+          '--dsw-alias-state-business-tertiary': ['rgb(219, 234, 254)', 'rgba(59, 130, 246, 0.24)'],
+          '--dsw-alias-button-info-fill': ['rgb(59, 130, 246)', 'rgb(59, 130, 246)'],
+          '--dsw-alias-button-info-hover': ['rgb(96, 165, 250)', 'rgb(96, 165, 250)'],
+          '--dsw-alias-brand-primary-new-colorprimary-new-color': ['rgb(59, 130, 246)', 'rgb(96, 165, 250)'],
+          '--dsw-alias-markdown-code-block': ['rgb(255, 255, 255)', 'rgb(14, 22, 38)'],
+          '--dsw-alias-markdown-code-block-banner': ['rgb(240, 246, 255)', 'rgb(21, 32, 54)'],
+          '--dsw-alias-markdown-inline-code': ['rgb(234, 242, 254)', 'rgba(96, 165, 250, 0.16)'],
+          '--dsw-specific-bubble': ['rgb(224, 242, 254)', 'rgb(28, 47, 86)'],
+          '--dsw-specific-bubble-highlight': ['rgb(186, 230, 253)', 'rgb(40, 66, 118)'],
+          '--dsw-specific-input-major': ['rgba(255, 255, 255, 0.8)', 'rgba(148, 180, 255, 0.08)'],
+          '--dsw-specific-sidebar-fill': ['rgb(236, 244, 254)', 'rgb(13, 20, 35)'],
+          '--dsw-specific-sidebar-nav-item-active': ['rgba(255, 255, 255, 0.78)', 'rgba(148, 180, 255, 0.12)'],
           // 以下四个只在 macOS 起作用(侧栏是透出桌面的毛玻璃): 顶部天蓝、底部蓝的两抹光
-          '--dsw-specific-sidebar-tint': ['rgb(232 242 255 / 0.5)', 'color-mix(in srgb, var(--dsw-specific-sidebar-fill) 50%, transparent)'],
-          '--dsw-specific-sidebar-wash-top': ['rgb(125 211 252 / 0.26)', 'rgb(122 155 240 / 0.08)'],
-          '--dsw-specific-sidebar-wash-top-clear': ['rgb(125 211 252 / 0)', 'rgb(122 155 240 / 0)'],
-          '--dsw-specific-sidebar-wash-bottom': ['rgb(96 165 250 / 0.2)', 'rgb(143 137 184 / 0.07)'],
-          '--dsw-specific-sidebar-wash-bottom-clear': ['rgb(96 165 250 / 0)', 'rgb(143 137 184 / 0)'],
-          // 自己的变量: 背景光晕只在浅色下显示(见 .rgbsd-glow)
-          '--rgbsd-glow': ['1', '0'],
+          '--dsw-specific-sidebar-tint': ['rgb(232 242 255 / 0.5)', 'rgb(12 20 38 / 0.55)'],
+          '--dsw-specific-sidebar-wash-top': ['rgb(125 211 252 / 0.26)', 'rgb(56 189 248 / 0.10)'],
+          '--dsw-specific-sidebar-wash-top-clear': ['rgb(125 211 252 / 0)', 'rgb(56 189 248 / 0)'],
+          '--dsw-specific-sidebar-wash-bottom': ['rgb(96 165 250 / 0.2)', 'rgb(59 130 246 / 0.14)'],
+          '--dsw-specific-sidebar-wash-bottom-clear': ['rgb(96 165 250 / 0)', 'rgb(59 130 246 / 0)'],
+          // 自己的变量: 背景光晕开关(见 .rgbsd-glow); 浅色深色都画
+          '--rgbsd-glow': ['1', '1'],
+          // 光晕的颜色两套: 浅色是天蓝叠在近白底上, 深色是同样几团光压暗后叠在深海军蓝底上
+          '--rgbsd-mz-a': ['#005dff', 'rgb(59, 130, 246)'],
+          '--rgbsd-mz-b': ['#2b7bff', 'rgb(96, 165, 250)'],
+          '--rgbsd-mz-c': ['#38bdf8', 'rgb(125, 211, 252)'],
+          '--rgbsd-glow-top': ['#eff6ff', 'rgb(18, 32, 62)'],
+          '--rgbsd-glow-1': ['rgba(125, 211, 252, 0.35)', 'rgba(56, 132, 255, 0.20)'],
+          '--rgbsd-glow-2': ['rgba(96, 165, 250, 0.28)', 'rgba(59, 130, 246, 0.16)'],
+          '--rgbsd-glow-3': ['rgba(56, 189, 248, 0.14)', 'rgba(56, 189, 248, 0.08)'],
+          '--rgbsd-glow-4': ['rgba(0, 93, 255, 0.10)', 'rgba(96, 120, 255, 0.10)'],
+          // 蓝底按钮上的字: DSH 深色下主按钮是浅底深字, 我们把底换成蓝了, 字要跟着换成白
+          '--dsw-alias-label-primary-foreground': ['var(--dsw-static-neutral-bluish-00)', 'rgb(255, 255, 255)'],
         };
         const THEME_KEY = 'rgbsd.theme', THEME_SRC = 'rgbs-sales-desk';
         const themeWanted = () => { try { return localStorage.getItem(THEME_KEY) !== '0'; } catch (e) { return true; } };
@@ -1041,7 +1052,7 @@ canvas[data-home-whale]{display:none}
           MOSAIC.forEach((row, y) => [...row].forEach((ch, x) => {
             if (ch !== '#') return;
             const d = Math.round(rnd() * 650);
-            out.push({ x, y, k: 'abc'[Math.floor(rnd() * 3)], style: { gridColumn: x + 1, gridRow: y + 1, '--c': ['#005dff', '#005dff', '#2b7bff', '#38bdf8'][Math.floor(rnd() * 4)], '--d': `${d}ms`, '--t': `${(1.3 + rnd() * 3.6).toFixed(2)}s`, '--s': `${d + 450 + Math.round(rnd() * 1800)}ms` } });
+            out.push({ x, y, k: 'abc'[Math.floor(rnd() * 3)], style: { gridColumn: x + 1, gridRow: y + 1, '--c': ['var(--rgbsd-mz-a,#005dff)', 'var(--rgbsd-mz-a,#005dff)', 'var(--rgbsd-mz-b,#2b7bff)', 'var(--rgbsd-mz-c,#38bdf8)'][Math.floor(rnd() * 4)], '--d': `${d}ms`, '--t': `${(1.3 + rnd() * 3.6).toFixed(2)}s`, '--s': `${d + 450 + Math.round(rnd() * 1800)}ms` } });
           }));
           return out;
         })();

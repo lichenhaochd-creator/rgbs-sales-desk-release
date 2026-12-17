@@ -25,7 +25,7 @@ Key 是你个人的，和你的 CRM 账号绑定，不要给别人。忘了或�
 也可以指定某个版本安装，地址后面加 `#v版本号`，例如：
 
 ```
-github:lichenhaochd-creator/rgbs-sales-desk-release#v0.18.0
+github:lichenhaochd-creator/rgbs-sales-desk-release#v0.19.0
 ```
 
 ## 说明
