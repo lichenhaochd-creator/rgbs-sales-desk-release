@@ -39,6 +39,7 @@ window.__ModuleLoader__.load({
       'connect.submit': '连接',
       'connect.submitting': '连接中…',
       'disconnect': '断开',
+      'theme': 'RGBs 配色', 'theme.tip': '给整个界面换上 RGBs 的浅蓝配色；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
       'loading': '加载中…',
       'retry': '重试',
@@ -350,6 +351,7 @@ window.__ModuleLoader__.load({
       'connect.submit': 'Connect',
       'connect.submitting': 'Connecting…',
       'disconnect': 'Disconnect',
+      'theme': 'RGBs colours', 'theme.tip': 'Give the whole app the RGBs pale-blue look. Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
       'loading': 'Loading…',
       'retry': 'Retry',
@@ -703,7 +705,20 @@ window.__ModuleLoader__.load({
 .rgbsd-strip{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:4px 6px 8px;width:100%;max-width:calc(var(--dsh-composer-card-max-width,720px) - 2 * var(--dsh-composer-dock-inset,12px));margin:0 auto;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .rgbsd-x{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;font:inherit;padding:0 4px;border-radius:4px}
 .rgbsd-x:hover{color:var(--dsw-alias-label-primary)}
-.rgbsd-page{height:100%;overflow-y:auto;overflow-x:hidden;background:var(--dsw-alias-bg-base)}
+.rgbsd-pagewrap{position:relative;height:100%;isolation:isolate;background:var(--dsw-alias-bg-base)}
+.rgbsd-page{height:100%;overflow-y:auto;overflow-x:hidden}
+.rgbsd-glow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--rgbsd-glow,0);transition:opacity .4s ease;background:linear-gradient(180deg,#eff6ff 0%,rgba(239,246,255,0) 45%)}
+.rgbsd-glow i{position:absolute;display:block;border-radius:50%}
+.rgbsd-glow i:nth-child(1){top:-8vh;left:50%;transform:translateX(-50%);width:110vh;max-width:120%;height:52vh;border-radius:0 0 50% 50%;background:rgba(125,211,252,.35);filter:blur(70px)}
+.rgbsd-glow i:nth-child(2){bottom:-24vh;left:50%;transform:translateX(-50%);width:85vh;max-width:110%;height:55vh;border-radius:50% 50% 0 0;background:rgba(96,165,250,.28);filter:blur(60px)}
+.rgbsd-glow i:nth-child(3){left:10%;top:16%;width:300px;height:300px;background:rgba(56,189,248,.14);filter:blur(90px)}
+.rgbsd-glow i:nth-child(4){right:10%;bottom:12%;width:300px;height:300px;background:rgba(0,93,255,.1);filter:blur(90px)}
+.rgbsd-theme{gap:7px}
+.rgbsd-sw{position:relative;width:26px;height:15px;border-radius:8px;background:var(--dsw-alias-state-idle-primary);flex:none;transition:background .2s ease}
+.rgbsd-sw::after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--dsw-alias-switch-thumb);transition:transform .2s ease}
+.rgbsd-sw[data-on]{background:var(--dsw-alias-state-business-primary)}
+.rgbsd-sw[data-on]::after{transform:translateX(11px)}
+@media (prefers-reduced-motion:reduce){.rgbsd-glow,.rgbsd-sw,.rgbsd-sw::after{transition:none}}
 .rgbsd-page{container-type:inline-size}
 .rgbsd-page-in{max-width:1200px;margin:0 auto;padding:22px 28px 56px}
 .rgbsd-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--dsw-alias-border-l1)}
@@ -886,10 +901,80 @@ window.__ModuleLoader__.load({
           try { console.warn('[rgbs-sales-desk] optional services failed:', e); } catch (e2) { /* 无 console */ }
         }
 
+        // ---------- RGBs 配色(用户 12-17: 参考 CRM 登录页, 浅色毛玻璃渐变; 先做浅色) ----------
+        // 做法: 在 DSH 当前主题上叠一层颜色(theme.overrideTokens), 不另立主题——DSH 只记得住自带的浅色/深色/跟随系统,
+        // 另立的主题重启就丢, 还会被设置同步顶掉。叠加层跟着用户选的浅色/深色走: 浅色给 RGBs 的颜色, 深色那一列原样填 DSH 自带的值(深色版以后再做)。
+        // 开关在业务台页右上角, 记在本机(localStorage); 默认开(用户 12-17 定), 关过的人保持关。
+        const DARK = (v) => `var(--dsw-static-${v})`;
+        const THEME = {
+          '--dsw-alias-bg-base': ['rgb(246, 250, 255)', DARK('neutral-bluish-950')],
+          '--dsw-alias-card-fill': ['rgba(255, 255, 255, 0.72)', DARK('neutral-850')],
+          '--dsw-alias-card-fill-hover': ['rgba(255, 255, 255, 0.94)', DARK('neutral-800')],
+          '--dsw-alias-link': ['rgb(0, 93, 255)', DARK('deepseek-400')],
+          // 用户 12-17 看后: 纯黑的按钮和深色浮层不好看, 也用蓝色。主按钮 / 发送键 / 选中的分段 = RGBs 蓝; 提示气泡 / 悬浮卡 / 底部通知 = 深蓝
+          '--dsw-alias-brand-primary': ['rgb(0, 93, 255)', DARK('neutral-bluish-50')],
+          '--dsw-alias-button-primary-fill': ['rgb(0, 93, 255)', 'var(--dsw-alias-brand-primary)'],
+          '--dsw-alias-button-primary-hover': ['rgb(43, 123, 255)', DARK('neutral-bluish-100')],
+          '--dsw-alias-button-contrast-fill': ['rgb(0, 93, 255)', DARK('neutral-bluish-50')],
+          '--dsw-alias-tooltip-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
+          '--dsw-alias-hovercard-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-850')],
+          '--dsw-alias-toast-bg': ['rgb(18, 52, 110)', DARK('neutral-bluish-750')],
+          '--dsw-alias-state-business-primary': ['rgb(0, 93, 255)', DARK('deepseek-400')],
+          '--dsw-alias-state-business-tertiary': ['rgb(219, 234, 254)', DARK('deepseek-800')],
+          '--dsw-alias-button-info-fill': ['rgb(0, 93, 255)', DARK('deepseek-400')],
+          '--dsw-alias-button-info-hover': ['rgb(43, 123, 255)', DARK('deepseek-500')],
+          '--dsw-alias-brand-primary-new-colorprimary-new-color': ['rgb(0, 93, 255)', DARK('deepseek-450')],
+          '--dsw-alias-markdown-code-block': ['rgb(255, 255, 255)', DARK('neutral-bluish-900')],
+          '--dsw-alias-markdown-code-block-banner': ['rgb(240, 246, 255)', DARK('neutral-bluish-850')],
+          '--dsw-alias-markdown-inline-code': ['rgb(234, 242, 254)', DARK('neutral-800')],
+          '--dsw-specific-bubble': ['rgb(224, 242, 254)', DARK('neutral-bluish-850')],
+          '--dsw-specific-bubble-highlight': ['rgb(186, 230, 253)', DARK('neutral-bluish-750')],
+          '--dsw-specific-input-major': ['rgba(255, 255, 255, 0.8)', DARK('neutral-bluish-850')],
+          '--dsw-specific-sidebar-fill': ['rgb(236, 244, 254)', DARK('neutral-bluish-900')],
+          '--dsw-specific-sidebar-nav-item-active': ['rgba(255, 255, 255, 0.78)', DARK('neutral-bluish-750')],
+          // 以下四个只在 macOS 起作用(侧栏是透出桌面的毛玻璃): 顶部天蓝、底部蓝的两抹光
+          '--dsw-specific-sidebar-tint': ['rgb(232 242 255 / 0.5)', 'color-mix(in srgb, var(--dsw-specific-sidebar-fill) 50%, transparent)'],
+          '--dsw-specific-sidebar-wash-top': ['rgb(125 211 252 / 0.26)', 'rgb(122 155 240 / 0.08)'],
+          '--dsw-specific-sidebar-wash-top-clear': ['rgb(125 211 252 / 0)', 'rgb(122 155 240 / 0)'],
+          '--dsw-specific-sidebar-wash-bottom': ['rgb(96 165 250 / 0.2)', 'rgb(143 137 184 / 0.07)'],
+          '--dsw-specific-sidebar-wash-bottom-clear': ['rgb(96 165 250 / 0)', 'rgb(143 137 184 / 0)'],
+          // 自己的变量: 背景光晕只在浅色下显示(见 .rgbsd-glow)
+          '--rgbsd-glow': ['1', '0'],
+        };
+        const THEME_KEY = 'rgbsd.theme', THEME_SRC = 'rgbs-sales-desk';
+        const themeWanted = () => { try { return localStorage.getItem(THEME_KEY) !== '0'; } catch (e) { return true; } };
+        const themeState = { apply: null, off: null };
+        const themeOn = { v: !!((typeof globalThis !== 'undefined' && globalThis.__RGBSD_PREVIEW__) || {}).themeSwitch, subs: new Set(), get: () => themeOn.v, subscribe(f) { themeOn.subs.add(f); return () => themeOn.subs.delete(f); }, set(v) { themeOn.v = v; themeOn.subs.forEach((f) => f()); } };
+        const setTheme = (on) => {
+          try { localStorage.setItem(THEME_KEY, on ? '1' : '0'); } catch (e) { /* 记不住就只管这一次 */ }
+          try {
+            if (themeState.off) { themeState.off(); themeState.off = null; }
+            if (on && themeState.apply) themeState.off = themeState.apply();
+            themeOn.set(!!themeState.off);
+          } catch (e) { themeOn.set(false); try { console.warn('[rgbs-sales-desk] theme failed:', e); } catch (e2) { /* 无 console */ } }
+        };
+        try {
+          ctx.inject(['theme'], (c) => {
+            c.effect(() => {
+              if (!c.theme || typeof c.theme.overrideTokens !== 'function') return () => {};
+              themeState.apply = () => c.theme.overrideTokens(THEME_SRC, Object.fromEntries(Object.entries(THEME).map(([k, [light, dark]]) => [k, { light, dark }])));
+              if (themeWanted()) setTheme(true);
+              return () => { if (themeState.off) { try { themeState.off(); } catch (e) { /* 已撤 */ } themeState.off = null; } themeState.apply = null; themeOn.set(false); };
+            });
+          });
+        } catch (e) {
+          try { console.warn('[rgbs-sales-desk] theme service failed:', e); } catch (e2) { /* 无 console */ }
+        }
+        // 背景光晕: 照 CRM 登录页的四团光(顶部天蓝、底部蓝、左右两个光点)。只是装饰图形, 颜色写死; 不透明度由 --rgbsd-glow 控制, 没开配色或深色下是 0。
+        const Glow = () => h('div', { className: 'rgbsd-glow', 'aria-hidden': true }, h('i'), h('i'), h('i'), h('i'));
+        // 新会话首页的背景层(conversation.hero.frame): 按约定用 display:contents 包住原内容, 光晕以负 z-index 画在背景之上、内容之下
+        const HeroGlow = ({ hero, children }) => h('div', { style: { display: 'contents' } }, hero ? h(Glow) : null, children);
+
         // ---------- 共享状态 ----------
         // PREVIEW: 只给 dev/home.cjs 出静态截图用(服务端渲染不跑 effect, 要把数据预先放好); 正常运行时不存在
         const PREVIEW = (typeof globalThis !== 'undefined' && globalThis.__RGBSD_PREVIEW__) || {};
         const conn = createStore(PREVIEW.conn || { status: 'loading' }); // loading | ready
+        if (PREVIEW.capture) PREVIEW.capture.theme = THEME; // 给 dev 预览取配色表
         let connLoading = null;
         function loadConn(force) {
           if (connLoading && !force) return connLoading;
@@ -2346,7 +2431,8 @@ window.__ModuleLoader__.load({
             api('/disconnect', {}).then(() => conn.set({ status: 'ready', connected: false, base_url: c.base_url }), () => {});
           };
           const on = c.status === 'ready' && c.connected;
-          return h('div', { className: 'rgbsd rgbsd-page' }, h('div', { className: 'rgbsd-page-in' },
+          const themed = useStore(themeOn);
+          return h('div', { className: 'rgbsd-pagewrap' }, h(Glow), h('div', { className: 'rgbsd rgbsd-page' }, h('div', { className: 'rgbsd-page-in' },
             h('header', { className: 'rgbsd-top' },
               h(Logo, { height: 18 }),
               h('span', { className: 'rgbsd-title' }, t('brand')),
@@ -2354,6 +2440,8 @@ window.__ModuleLoader__.load({
                 h('button', { type: 'button', className: 'rgbsd-nav-i', 'aria-current': view === 'home' ? 'page' : undefined, onClick: () => setView('home') }, t('home.title')),
                 h('button', { type: 'button', className: 'rgbsd-nav-i', 'aria-current': view === 'prices' ? 'page' : undefined, onClick: () => setView('prices') }, t('home.price'))) : null,
               h('span', { className: 'rgbsd-grow' }),
+              themeState.apply || PREVIEW.themeSwitch ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-theme', role: 'switch', 'aria-checked': themed, title: t('theme.tip'), onClick: () => setTheme(!themed) },
+                h('span', { className: 'rgbsd-sw', 'data-on': themed ? '' : undefined }), t('theme')) : null,
               c.status === 'ready' && c.connected ? h(React.Fragment, null,
                 h('span', { className: 'rgbsd-dot' }),
                 h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, `${who(c.me || {}, t)} · ${t('connected')}`),
@@ -2364,7 +2452,7 @@ window.__ModuleLoader__.load({
               h('button', { type: 'button', className: 'rgbsd-btn', onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy'))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
               : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
-                : h(ConnectForm, { t, state: c })));
+                : h(ConnectForm, { t, state: c }))));
         }
         const Page = (props) => h(Boundary, null, h(PageInner, props));
 
@@ -2411,6 +2499,7 @@ try {
         }
         reg('conversation.chat.turnTail', { id: 'rgbs-desk-cards', order: 10 }, TurnCards);
         // 品牌位是 single 槽, 官方已占 priority 0; 用更小的 priority 盖过它(最小的渲染)
+        reg('conversation.hero.frame', { id: 'rgbs-desk-glow' }, HeroGlow);
         reg('sidebar.brand.mark', { priority: -10 }, BrandMark);
         reg('sidebar.brand.name', { priority: -10 }, BrandName);
       },
