@@ -310,6 +310,10 @@ window.__ModuleLoader__.load({
       'qf.loose.per': "/块",
       'qf.loose.unit': "块/套",
       'qf.warranty': "质保",
+      'qf.power': "电制",
+      'qf.power.auto': "按客户区域（{d}）",
+      'qf.power.hint': "只影响附页走线图，不影响价格。",
+      'qf.power.lbl': "label",
       'qf.warranty.over': "质保高于型号标准，建单后会通知询价组。",
       'qf.years': "{n} 年",
       'qf.term': "价格条款",
@@ -630,6 +634,10 @@ window.__ModuleLoader__.load({
       'qf.loose.per': "/pc",
       'qf.loose.unit': "pcs per set",
       'qf.warranty': "Warranty",
+      'qf.power': "Power standard",
+      'qf.power.auto': "By customer region ({d})",
+      'qf.power.hint': "Affects the wiring appendix only, not the price.",
+      'qf.power.lbl': "label_en",
       'qf.warranty.over': "Warranty exceeds the model standard; the inquiry team will be notified.",
       'qf.years': "{n} years",
       'qf.term': "Price term",
@@ -1555,16 +1563,16 @@ canvas[data-home-whale]{display:none}
           h('div', { className: 'rgbsd-qlabel' }, label),
           h('div', { className: 'rgbsd-qctl' }, children, hint ? h('div', { className: 'rgbsd-ter rgbsd-wrap', style: { fontSize: 12, marginTop: 2 } }, hint) : null));
 
-        function QuoteScreenOptions({ x, t, set }) {
+        function QuoteScreenOptions({ x, t, set, pw }) {
           const c = x.choices, b = x.body;
-          const moreCount = (b.mode && b.mode !== 'full' ? 1 : 0) + (b.card ? 1 : 0) + (b.cuts > 0 ? 1 : 0) + arr(b.options).length + (b.loose_modules > 0 ? 1 : 0) + (b.warranty ? 1 : 0);
+          const moreCount = (b.mode && b.mode !== 'full' ? 1 : 0) + (b.card ? 1 : 0) + (b.cuts > 0 ? 1 : 0) + arr(b.options).length + (b.loose_modules > 0 ? 1 : 0) + (b.warranty ? 1 : 0) + (b.power ? 1 : 0);
           // 「更多」里已经有选中的(助理按用户说的填过), 一开始就展开, 免得看不到
           const [more, setMore] = useState(moreCount > 0);
           const ctrlById = {};
           arr(c.controller.list).forEach((a) => { ctrlById[a.id] = a; });
           const vendors = [...new Set(arr(c.controller.list).map((a) => a.vendor))];
           const picked = arr(b.controllers);
-          const hasMore = c.layout.half_ok || (c.card && !c.card.fixed && arr(c.card.list).length) || (c.cut && c.cut.support) || arr(c.options).length || c.loose_module_usd != null || c.warranty_std != null;
+          const hasMore = c.layout.half_ok || (c.card && !c.card.fixed && arr(c.card.list).length) || (c.cut && c.cut.support) || arr(c.options).length || c.loose_module_usd != null || c.warranty_std != null || !!pw;
           const free = c.spare.free || {};
           const freeText = [free.module != null ? t('qf.free.module', { n: free.module }) : '', free.psu != null ? t('qf.free.psu', { n: free.psu }) : '', free.card != null ? t('qf.free.card', { n: free.card }) : '', free.hub != null ? t('qf.free.hub', { n: free.hub }) : ''].filter(Boolean).join(' · ');
           return h('div', { className: 'rgbsd-qscreen' },
@@ -1649,7 +1657,12 @@ canvas[data-home-whale]{display:none}
               h(NumBox, { value: b.loose_modules || null, placeholder: 0, min: 0, max: 99999, width: 64, suffix: t('qf.loose.unit'), onCommit: (n) => set({ loose_modules: n || 0 }) })) : null,
             more && c.warranty_std != null ? h(QRow, { label: t('qf.warranty'), hint: b.warranty && b.warranty > c.warranty_std ? t('qf.warranty.over') : null },
               h('select', { className: 'rgbsd-in', style: { width: 120 }, value: b.warranty || c.warranty_std, onChange: (e) => set({ warranty: Number(e.target.value) === c.warranty_std ? null : Number(e.target.value) }) },
-                [1, 2, 3, 4, 5].map((y) => h('option', { key: y, value: y }, `${t('qf.years', { n: y })}${y === c.warranty_std ? t('qf.card.std') : ''}`)))) : null);
+                [1, 2, 3, 4, 5].map((y) => h('option', { key: y, value: y }, `${t('qf.years', { n: y })}${y === c.warranty_std ? t('qf.card.std') : ''}`)))) : null,
+            // 附页走线图电制(CRM §7.213): 空 = 按客户区域; 旧版 CRM 不带 power 时这一行不出
+            more && pw && arr(pw.list).length ? h(QRow, { label: t('qf.power'), hint: t('qf.power.hint') },
+              h('select', { className: 'rgbsd-in', style: { width: 220 }, value: b.power || '', onChange: (e) => set({ power: e.target.value || null }) },
+                [h('option', { key: 'auto', value: '' }, t('qf.power.auto', { d: text((arr(pw.list).find((z) => z.value === pw.default) || {})[t('qf.power.lbl')] || pw.default) }))]
+                  .concat(arr(pw.list).map((k) => h('option', { key: k.value, value: k.value }, text(k[t('qf.power.lbl')] || k.label)))))) : null);
         }
 
         function QuoteFormCard({ m, t, inputActions }) {
@@ -1700,7 +1713,7 @@ canvas[data-home-whale]{display:none}
               h('span', { className: 'rgbsd-title rgbsd-wrap' }, rv ? t('qf.title.revise', { no: text(rv.quote_no), v: rv.next_version }) : t('qf.title')),
               h('span', { className: 'rgbsd-sec rgbsd-wrap rgbsd-grow' }, [text(form.customer && form.customer.name), text(form.project)].filter(Boolean).join(' › ')),
               h('span', { className: 'rgbsd-num', style: { fontWeight: 600, whiteSpace: 'nowrap', opacity: busy === 'price' ? 0.5 : 1, transition: 'opacity .18s ease' } }, rv ? h('span', { className: 'rgbsd-ter', style: { fontWeight: 400, fontSize: 12, marginRight: 6 } }, `V${rv.from_version} ${usd(rv.total_usd)} →`) : null, usd(form.total_usd))),
-            arr(form.screens).map((x, i) => h(QuoteScreenOptions, { key: i, x: { ...x, body: body.screens[i] || x.body }, t, set: (patch) => setScreen(i, patch) })),
+            arr(form.screens).map((x, i) => h(QuoteScreenOptions, { key: i, x: { ...x, body: body.screens[i] || x.body }, t, pw: form.power, set: (patch) => setScreen(i, patch) })),
             h('div', { className: 'rgbsd-qscreen' },
               h('div', { className: 'rgbsd-name', style: { marginBottom: 2 } }, t('qf.head')),
               h(QRow, { label: t('qf.term') },
