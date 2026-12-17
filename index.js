@@ -98,7 +98,13 @@ export function apply(ctx) {
       const baseUrl = (await read(URL_REF)) || DEFAULT_BASE_URL;
       if (!(await read(KEY_REF))) { sync(null); return { connected: false, base_url: baseUrl }; }
       try { const me = await crm.me(); sync(me); return { connected: true, base_url: baseUrl, me }; }
-      catch (e) { return { connected: false, base_url: baseUrl, error: message(e) }; }
+      catch (e) {
+        // Key 被 CRM 拒了才算「没连接」。CRM 一时连不上(502 / 断网)不是 Key 的问题:
+        // 认得这个账号就照旧显示, 不认得(刚启动就连不上)也说清楚 Key 还在, 别让人以为要重填。
+        const refused = e && (e.status === 401 || e.status === 403);
+        if (!refused && known && account) return { connected: true, base_url: baseUrl, me: account, stale: true };
+        return { connected: false, base_url: baseUrl, error: message(e), ...(refused ? {} : { unreachable: true }) };
+      }
     },
     // 先用新 Key 试连一次, 通了才保存
     'POST /connect': async (body) => {

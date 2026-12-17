@@ -50,6 +50,7 @@ window.__ModuleLoader__.load({
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
       'loading': '加载中…',
       'retry': '重试',
+      'conn.down': 'CRM 暂时连不上。你的 Key 还保存着，不用重填，稍等一下再试。',
       'role.admin': '管理员',
       'count.followups': '该跟进',
       'count.inquiries': '新询盘',
@@ -374,6 +375,7 @@ window.__ModuleLoader__.load({
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
       'loading': 'Loading…',
       'retry': 'Retry',
+      'conn.down': 'The CRM is unreachable right now. Your Key is still saved — no need to re-enter it. Try again in a moment.',
       'role.admin': 'Admin',
       'count.followups': 'Follow-ups due',
       'count.inquiries': 'New inquiries',
@@ -1118,7 +1120,8 @@ canvas[data-home-whale]{display:none}
           if (connLoading && !force) return connLoading;
           connLoading = api('/state').then(
             (s) => conn.set({ status: 'ready', ...s }),
-            (e) => conn.set({ status: 'ready', connected: false, error: e.message }),
+            // 这一问本身没问成(不是 Key 被拒): 原来连着的就保持原样, 不把人赶回填 Key 的页面
+            (e) => { const was = conn.get(); if (!(was.status === 'ready' && was.connected)) conn.set({ status: 'ready', connected: false, unreachable: true, error: e.message }); },
           );
           return connLoading;
         }
@@ -2410,6 +2413,14 @@ canvas[data-home-whale]{display:none}
         const Strip = (props) => h(Boundary, null, h(StripInner, props));
 
         // ---------- 主区「今日」页 ----------
+        /** 有 Key 但 CRM 一时连不上: 说清楚 Key 还在、不用重填, 给一个重试(不出填 Key 的表单, 免得以为 Key 掉了)。 */
+        function Unreachable({ t }) {
+          const [busy, setBusy] = useState(false);
+          const retry = () => { if (busy) return; setBusy(true); loadConn(true).then(() => setBusy(false), () => setBusy(false)); };
+          return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert', style: { marginTop: 20 } },
+            h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('conn.down')),
+            h('button', { type: 'button', className: 'rgbsd-btn', disabled: busy, onClick: retry }, busy ? t('loading') : t('retry')));
+        }
         function ConnectForm({ t, state }) {
           const [key, setKey] = useState('');
           const [url, setUrl] = useState(state.base_url || '');
@@ -2721,7 +2732,7 @@ canvas[data-home-whale]{display:none}
               h(Icon, { name: 'warn', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('demo.bar')), h('span', { className: 'rgbsd-sec' }, ` ${t('demo.note')}`))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
               : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
-                : h(ConnectForm, { t, state: c }))));
+                : c.unreachable ? h(Unreachable, { t }) : h(ConnectForm, { t, state: c }))));
         }
         const pageOf = (view) => (props) => h(Boundary, null, h(PageInner, { ...props, view }));
 
