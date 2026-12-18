@@ -4,27 +4,65 @@
  *   · 页面路由(/rgbs-desk/*): 给本插件的 Client 页面用, 与工具共用同一个 CRM 客户端; 浏览器拿不到 Key。
  *   · Key 存在 Harness 凭据服务里, 每次调用现取。
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import { createCrm, CrmError, DEFAULT_BASE_URL, allowedBase } from './lib/crm.js';
 import { createTools, PROMPT, toolAllowed, accountNote } from './lib/tools.js';
 import { createFiles } from './lib/files.js';
 
-// 成品仓库(公开, 只放可安装的文件): 业务员从这里装和更新; 页面据此提示有没有新版本。只读一个公开文件, 不带任何凭据。
+// 成品仓库(公开, 只放可安装的文件): 业务员从这里装和更新; 页面据此提示有没有新版本。只读公开文件, 不带任何凭据。
 const RELEASE_REPO = 'lichenhaochd-creator/rgbs-sales-desk-release';
+const PKG = '@rgbs/sales-desk';
 const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+const cleanVer = (v) => String(v || '').replace(/[^0-9.]/g, '').slice(0, 20);
+const rawFile = async (name) => {
+  const res = await fetch(`https://raw.githubusercontent.com/${RELEASE_REPO}/main/${name}`, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+  return res.ok ? JSON.parse(await res.text()) : null;
+};
 let updateCache = { at: 0, value: null };
 async function checkUpdate() {
   if (updateCache.value && Date.now() - updateCache.at < 3600_000) return updateCache.value;
   let current = '';
   try { current = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version || ''; } catch { /* 读不到就不比 */ }
-  let latest = '';
+  let latest = '', pinned = '';
   try {
-    const res = await fetch(`https://raw.githubusercontent.com/${RELEASE_REPO}/main/package.json`, { redirect: 'error', signal: AbortSignal.timeout(6000) });
-    if (res.ok) latest = String(JSON.parse(await res.text()).version || '').replace(/[^0-9.]/g, '').slice(0, 20);
+    // latest.json(发版脚本写的): 最新版本号 + 那一版成品的提交号。一键更新要用「钉到某次提交」的地址, DSH 才肯原地替换。
+    const l = await rawFile('latest.json').catch(() => null);
+    if (l && /^[0-9a-f]{40}$/.test(String(l.commit || ''))) { latest = cleanVer(l.version); pinned = `github:${RELEASE_REPO}#${l.commit}`; }
+    if (!latest) latest = cleanVer((await rawFile('package.json') || {}).version);
   } catch { /* 连不上 GitHub: 不提示 */ }
-  const value = { current, latest, newer: !!(current && latest && newer(latest, current)), spec: `github:${RELEASE_REPO}` };
+  const value = { current, latest, newer: !!(current && latest && newer(latest, current)), spec: pinned || `github:${RELEASE_REPO}`, pinned };
   if (latest) updateCache = { at: Date.now(), value };
   return value;
+}
+/**
+ * 这份插件是怎么装的, 决定能不能一键更新:
+ *   update  = 从成品仓库装、且地址钉到某次提交 → 用 DSH 的 updateBundle(失败会自动装回原版本);
+ *   install = 从成品仓库装、但地址没钉提交(早先的装法) → 用钉了提交的地址再装一次盖过去, 之后就是 update;
+ *   manual  = 开发目录链接 / 别的来源 / 拿不到插件管理服务 → 不自动动它, 只给地址。
+ */
+async function installMode(pm) {
+  if (!pm || typeof pm.listBundles !== 'function') return 'manual';
+  try {
+    const b = (await pm.listBundles({ names: [PKG] }) || []).find((x) => x && x.name === PKG);
+    const source = String((b && b.source) || '').toLowerCase();
+    if (!b || !b.installed || !source.includes(RELEASE_REPO.toLowerCase())) return 'manual';
+    return b.update === 'git' ? 'update' : 'install';
+  } catch { return 'manual'; }
+}
+// 更新时本插件会被换掉, 结果没法从这次请求带回去: 开始前在临时目录记一笔「要更新到哪一版」, 新装好的(或被装回的旧版)起来后据此告诉页面成没成。
+const UPDATE_MARK = path.join(os.tmpdir(), 'rgbs-sales-desk-update.json');
+const MARK_TTL = 10 * 60_000;
+let updating = false;
+async function updateMark(current) {
+  try {
+    const m = JSON.parse(await readFile(UPDATE_MARK, 'utf8'));
+    const age = Date.now() - Number(m.at);
+    if (!(age >= 0 && age < MARK_TTL)) { await rm(UPDATE_MARK, { force: true }); return {}; }
+    if (cleanVer(m.to) === current) return { done: current };
+    return updating ? { updating: true } : age > 20_000 ? { failed: true } : {};
+  } catch { return {}; }
 }
 
 const KEY_REF = 'RGBS_CRM_API_KEY';
@@ -181,7 +219,36 @@ export function apply(ctx) {
       const [customers, projects] = await Promise.all([soft(crm.searchCustomers('')), soft(crm.followUps({ state: 'all', limit: 200 }))]);
       return { customers, projects };
     },
-    'GET /update': async () => checkUpdate(),
+    'GET /update': async () => {
+      const u = await checkUpdate();
+      const mode = u.newer && u.pinned ? await installMode(get('pluginManager')) : 'manual';
+      return { ...u, auto: mode !== 'manual', ...(await updateMark(u.current)) };
+    },
+    // 一键更新: 只装成品仓库里 latest.json 指的那一版(地址由本插件拼, 页面传不进别的地址)
+    'POST /update/run': async () => {
+      const pm = get('pluginManager');
+      const u = await checkUpdate();
+      const mode = u.newer && u.pinned ? await installMode(pm) : 'manual';
+      if (mode === 'manual') throw new CrmError('no_auto_update', '这台电脑上不能自动更新，请按下面的地址手动更新。', 409);
+      if (updating) return { started: true };
+      updating = true;
+      try {
+        await writeFile(UPDATE_MARK, JSON.stringify({ to: u.latest, at: Date.now() }));
+        const r = mode === 'update' ? await pm.updateBundle(PKG, u.latest, { spec: u.pinned })
+          : { result: await pm.installBundle(u.pinned, { expected: { name: PKG, version: u.latest } }) };
+        const res = (r && r.result) || {};
+        if (res.application === 'applied' || res.application === 'restart-required') {
+          updateCache = { at: 0, value: null };
+          return { ok: true, restart: res.application === 'restart-required' };
+        }
+        await rm(UPDATE_MARK, { force: true });
+        throw new CrmError('update_failed', res.failedAt === 'spec-host' ? '连不上 GitHub，没有更新。请检查网络后再试。' : '更新没有成功，现在仍是原来的版本。可以按下面的地址手动更新。', 409);
+      } catch (e) {
+        if (e instanceof CrmError) throw e;
+        await rm(UPDATE_MARK, { force: true }).catch(() => {});
+        throw new CrmError('update_failed', '更新没有成功，现在仍是原来的版本。可以按下面的地址手动更新。', 409);
+      } finally { updating = false; }
+    },
     'GET /changes': async () => crm.changes({ days: 30 }),
     'POST /undo': async (body) => crm.undo(Number(body.change_id)),
     // 确认单: 这几个动作只能由人在页面上点按钮触发(助理的工具里没有它们)
@@ -224,7 +291,7 @@ export function apply(ctx) {
 }
 
 /** 用 POST 但只是查 / 算的路由(不改 CRM 里的东西)。 */
-const READ_POSTS = new Set(['/docs', '/pending/state', '/quote/options', '/file/open']);
+const READ_POSTS = new Set(['/docs', '/pending/state', '/quote/options', '/file/open', '/update/run']);
 const message = (e) => (e instanceof CrmError ? e.message : String((e && e.message) || e));
 
 async function handle(req, res, method, run) {

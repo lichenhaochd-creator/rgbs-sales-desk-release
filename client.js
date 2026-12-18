@@ -242,7 +242,9 @@ window.__ModuleLoader__.load({
       'home.work.none.customers': '名下还没有客户', 'home.work.none.projects': '没有在跟的项目',
       'home.price': '价格表',
       'demo.bar': '演示环境', 'demo.note': '连的是 CRM 演示环境：数据是正式系统的副本，在这里办的事不会进入正式系统，每晚自动重置。',
-      'upd.title': '有新版本 {latest}', 'upd.how': '现在是 {current}。复制地址，到 DSH 插件页重新添加一次，然后重启 DSH。', 'upd.copy': '复制地址', 'upd.copied': '已复制',
+      'upd.title': '有新版本 {latest}', 'upd.now': '现在是 {current}。', 'upd.how': '现在是 {current}。复制地址，到 DSH 插件页添加一次（会替换旧版本），然后重启 DSH。', 'upd.copy': '复制地址', 'upd.copied': '已复制',
+      'upd.run': '更新', 'upd.running': '正在更新，大约一分钟，请不要关闭 DSH…', 'upd.restart': '新版本已装好，重启 DSH 后生效。', 'upd.done': '已更新到 {version}。',
+      'upd.failed': '更新没有成功，现在仍是原来的版本。可以再试一次，或复制地址到 DSH 插件页添加一次（会替换旧版本）。', 'upd.retry': '再试一次',
       'pend.web.go': '去 CRM 网页确认', 'pend.web.check': '我确认过了', 'pend.web.note': '审批和改价格库要你本人登录 CRM 后确认，10 分钟内有效',
       'home.changes': '经业务台办过的事（近 7 天）', 'home.say.quote': '做一份报价', 'home.say.quoteDraft': '帮我给客户 做一份报价，型号 ，尺寸 ',
       'home.title': '今日工作台', 'home.locale': 'zh-CN', 'home.kpi.followups': '到期没联系的项目', 'home.kpi.inq': '系统识别出的新询盘', 'home.kpi.inq.wait': '其中 {n} 条还没回复',
@@ -567,7 +569,9 @@ window.__ModuleLoader__.load({
       'home.work.none.customers': 'No customers yet', 'home.work.none.projects': 'No open projects',
       'home.price': 'Price list',
       'demo.bar': 'Demo environment', 'demo.note': 'Connected to the CRM demo environment: the data is a copy of the live system, nothing you do here reaches the live system, and it resets every night.',
-      'upd.title': 'Version {latest} is available', 'upd.how': 'You have {current}. Copy the address, add it again on the DSH Plugins page, then restart DSH.', 'upd.copy': 'Copy address', 'upd.copied': 'Copied',
+      'upd.title': 'Version {latest} is available', 'upd.now': 'You have {current}.', 'upd.how': 'You have {current}. Copy the address, add it on the DSH Plugins page (it replaces the old version), then restart DSH.', 'upd.copy': 'Copy address', 'upd.copied': 'Copied',
+      'upd.run': 'Update', 'upd.running': 'Updating, about a minute. Please keep DSH open…', 'upd.restart': 'The new version is installed. Restart DSH to use it.', 'upd.done': 'Updated to {version}.',
+      'upd.failed': 'The update did not go through; you still have the previous version. Try again, or copy the address and add it on the DSH Plugins page (it replaces the old version).', 'upd.retry': 'Try again',
       'pend.web.go': 'Confirm in CRM', 'pend.web.check': 'I have confirmed', 'pend.web.note': 'Approvals and price changes are confirmed by you in the CRM after signing in. Valid for 10 minutes.',
       'home.changes': 'Done through Sales Desk (last 7 days)', 'home.say.quote': 'Draft a quote', 'home.say.quoteDraft': 'Draft a quote for customer , model , size ',
       'home.title': 'Today', 'home.locale': 'en-US', 'home.kpi.followups': 'Projects overdue for contact', 'home.kpi.inq': 'New inquiries detected', 'home.kpi.inq.wait': '{n} not answered yet',
@@ -2735,7 +2739,30 @@ canvas[data-home-whale]{display:none}
           // 有没有新版本(成品仓库里的版本号比本机的新): 给出安装地址, 在 DSH 插件页重新添加一次即更新
           const [upd, setUpd] = useState(PREVIEW.update || null);
           const [copied, setCopied] = useState(false);
-          useEffect(() => { if (!PREVIEW.update) api('/update').then(setUpd, () => {}); }, []);
+          // 一键更新(v0.22): idle → running(装的时候本插件会被换掉, 请求多半回不来, 所以改成轮询) → 页面重载 / restart / failed
+          const [phase, setPhase] = useState(PREVIEW.updatePhase || 'idle');
+          const [updErr, setUpdErr] = useState('');
+          const pollRef = React.useRef(0);
+          const watchUpdate = () => {
+            const started = Date.now();
+            clearInterval(pollRef.current);
+            pollRef.current = setInterval(() => {
+              api('/update').then((u) => {
+                if (u && u.current && !u.newer) { clearInterval(pollRef.current); try { window.location.reload(); } catch (e) { setUpd(u); setPhase('idle'); } }
+                else if (u && u.failed) { clearInterval(pollRef.current); setUpd(u); setPhase('failed'); }
+              }, () => {}).then(() => { if (Date.now() - started > 240000) { clearInterval(pollRef.current); setPhase('failed'); } });
+            }, 3000);
+          };
+          useEffect(() => {
+            if (!PREVIEW.update) api('/update').then((u) => { setUpd(u); if (u && u.updating) { setPhase('running'); watchUpdate(); } else if (u && u.failed && u.newer) setPhase('failed'); }, () => {});
+            return () => clearInterval(pollRef.current);
+          }, []);
+          const runUpdate = () => {
+            setUpdErr(''); setPhase('running');
+            api('/update/run', {}).then((r) => { if (r && r.restart) setPhase('restart'); else watchUpdate(); },
+              // 插件说了原因(连不上 GitHub 等) = 没动过, 直接告诉人; 请求断了 = 正在换插件, 等它起来
+              (e) => { if (e instanceof TypeError || /^HTTP /.test(e.message)) watchUpdate(); else { setUpdErr(e.message); setPhase('failed'); } });
+          };
           const copySpec = () => { try { navigator.clipboard.writeText(text(upd.spec)); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch (e) { /* 复制不了就照着地址手填 */ } };
           const disconnect = () => {
             if (!window.confirm(t('disconnect.confirm'))) return;
@@ -2756,9 +2783,15 @@ canvas[data-home-whale]{display:none}
                 h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, `${who(c.me || {}, t)} · ${t('connected')}`),
                 h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: disconnect }, t('disconnect'))) : null),
             upd && upd.newer ? h('div', { className: 'rgbsd-update', role: 'status' },
-              h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.title', { latest: text(upd.latest) })), h('span', { className: 'rgbsd-sec' }, ` ${t('upd.how', { current: text(upd.current) })}`)),
-              h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)),
-              h('button', { type: 'button', className: 'rgbsd-btn', onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy'))) : null,
+              phase === 'running' ? h(React.Fragment, null, h('span', { className: 'rgbsd-sync' }, h('i', null)), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('upd.running')))
+                : phase === 'restart' ? h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.restart')))
+                  : h(React.Fragment, null,
+                    h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.title', { latest: text(upd.latest) })),
+                      h('span', { className: 'rgbsd-sec' }, ` ${phase === 'failed' ? (updErr || t('upd.failed')) : upd.auto ? t('upd.now', { current: text(upd.current) }) : t('upd.how', { current: text(upd.current) })}`)),
+                    !upd.auto || phase === 'failed' ? h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)) : null,
+                    !upd.auto || phase === 'failed' ? h('button', { type: 'button', className: 'rgbsd-btn' + (upd.auto ? ' rgbsd-btn-ghost' : ''), onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy')) : null,
+                    upd.auto ? h('button', { type: 'button', className: 'rgbsd-btn', onClick: runUpdate }, phase === 'failed' ? t('upd.retry') : t('upd.run')) : null))
+              : upd && upd.done ? h('div', { className: 'rgbsd-update', role: 'status' }, h('span', { className: 'rgbsd-wrap rgbsd-grow rgbsd-sec' }, t('upd.done', { version: text(upd.done) }))) : null,
             c.status === 'ready' && c.connected && (c.me || {}).demo ? h('div', { className: 'rgbsd-update rgbsd-demo', role: 'status' },
               h(Icon, { name: 'warn', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('demo.bar')), h('span', { className: 'rgbsd-sec' }, ` ${t('demo.note')}`))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
