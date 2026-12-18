@@ -167,7 +167,7 @@ window.__ModuleLoader__.load({
       'inq.today': '今天',
       'inq.file': '建档',
       'inq.dismiss': '忽略',
-      'inq.reply': '起草回复',
+      'inq.reply': '起草回复', 'mail.view': '看邮件',
       'inq.file.say': '新询盘第 {n} 条（{name}）建档',
       'inq.dismiss.say': '忽略新询盘第 {n} 条（{name}）',
       'inq.reply.say': '帮我起草回复新询盘第 {n} 条（{name}）',
@@ -492,7 +492,7 @@ window.__ModuleLoader__.load({
       'inq.today': 'Today',
       'inq.file': 'File',
       'inq.dismiss': 'Dismiss',
-      'inq.reply': 'Draft reply',
+      'inq.reply': 'Draft reply', 'mail.view': 'View email',
       'inq.file.say': 'File new inquiry no. {n} ({name})',
       'inq.dismiss.say': 'Dismiss new inquiry no. {n} ({name})',
       'inq.reply.say': 'Draft a reply to new inquiry no. {n} ({name})',
@@ -1335,7 +1335,7 @@ canvas[data-home-whale]{display:none}
             h(Truncated, { shown: arr(m.items).length, total: m.total, t }));
         }
 
-        function CustomerCard({ m, t }) {
+        function CustomerCard({ m, t, inputActions }) {
           const projects = arr(m.open_projects);
           const shown = projects.slice(0, 5);
           const contact = m.contact || {};
@@ -1368,7 +1368,8 @@ canvas[data-home-whale]{display:none}
                 h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12, flex: 'none' } }, day(e.at)),
                 h('span', { className: 'rgbsd-sec', style: { fontSize: 12, flex: 'none' } }, e.type === 'email' ? t(e.direction === '发出' ? 'ev.email.out' : 'ev.email.in') : t(e.type === 'followup' ? 'ev.followup' : 'ev.annotation')),
                 h('span', { className: 'rgbsd-wrap rgbsd-grow rgbsd-clamp', style: { flexBasis: 200 } }, text(e.text))),
-              e.ai_summary ? h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, `${t('ev.summary')}：${e.ai_summary}`) : null)))
+              e.ai_summary ? h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, `${t('ev.summary')}：${e.ai_summary}`) : null,
+              e.type === 'email' && e.email_id ? h('div', { className: 'rgbsd-acts' }, h(ViewMail, { x: e, t, inputActions, subject: e.text })) : null)))
               : h('div', { className: 'rgbsd-ter' }, t('card.noRecent')));
         }
 
@@ -1767,6 +1768,9 @@ canvas[data-home-whale]{display:none}
 
         // ---------- 询盘 / 待确认邮件 / 邮件 / 草稿 ----------
         const ago = (n, t) => (n == null ? '' : n <= 0 ? t('inq.today') : t('inq.days', { n }));
+        /** 「看邮件」: 凡是列出邮件的卡片, 每一封都要能点开看原文(用户 12-17)。没有邮件编号(旧版 CRM / 不在本人邮件范围)就不出。 */
+        const ViewMail = ({ x, t, inputActions, subject }) => (x && x.email_id ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost',
+          onClick: () => say(inputActions, sayT(t, 'mail.open.say', { date: day(x.sent_at || x.at), subject: subj(subject != null ? subject : x.subject).slice(0, 40), id: x.email_id })) }, t('mail.view')) : null);
         const Btn = ({ label, onClick, ghost }) => h('button', { type: 'button', className: `rgbsd-btn ${ghost ? 'rgbsd-btn-ghost' : ''}`, onClick }, label);
 
         function InquiriesCard({ m, t, inputActions }) {
@@ -1791,6 +1795,7 @@ canvas[data-home-whale]{display:none}
                 x.summary ? h('div', { className: 'rgbsd-sec rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, `${t('ev.summary')}：${x.summary}`) : null,
                 x.spec || x.quantity ? h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-num', style: { fontSize: 12, marginTop: 2 } }, [x.spec, x.quantity].filter(Boolean).join(' · ')) : null,
                 h('div', { className: 'rgbsd-acts' },
+                  h(ViewMail, { x, t, inputActions }),
                   h(Btn, { label: t('inq.file'), onClick: () => say(inputActions, sayT(t, 'inq.file.say', v)) }),
                   h(Btn, { label: t('inq.reply'), onClick: () => say(inputActions, sayT(t, 'inq.reply.say', v)) }),
                   h(Btn, { label: t('inq.dismiss'), ghost: true, onClick: () => say(inputActions, sayT(t, 'inq.dismiss.say', v)) })));
@@ -1816,6 +1821,7 @@ canvas[data-home-whale]{display:none}
                 h('div', { className: 'rgbsd-wrap rgbsd-clamp', style: { marginTop: 2 } }, text(x.subject)),
                 x.summary ? h('div', { className: 'rgbsd-sec rgbsd-wrap rgbsd-clamp', style: { fontSize: 12, marginTop: 2 } }, `${t('ev.summary')}：${x.summary}`) : null,
                 h('div', { className: 'rgbsd-acts' },
+                  h(ViewMail, { x, t, inputActions }),
                   arr(x.candidates).map((c) => h('button', {
                     key: c.project_id, type: 'button', className: 'rgbsd-btn', style: { height: 'auto', minHeight: 28, whiteSpace: 'normal', textAlign: 'left', padding: '4px 10px', flex: '0 1 auto', maxWidth: '100%', overflowWrap: 'anywhere' },
                     title: c.likely ? t('rev.match') : undefined,
@@ -2151,7 +2157,7 @@ canvas[data-home-whale]{display:none}
           if (m.kind === 'file') return h(FileCard, { m, t });
           if (m.kind === 'quote_form') return h(QuoteFormCard, { m, t, inputActions });
           if (m.kind === 'followups') return h(FollowUpsCard, { m, t, inputActions });
-          if (m.kind === 'customer') return h(CustomerCard, { m, t });
+          if (m.kind === 'customer') return h(CustomerCard, { m, t, inputActions });
           if (m.kind === 'choose') return h(ChooseCard, { m, t, inputActions });
           if (m.kind === 'today') return h(TodayCard, { m, t, inputActions });
           if (m.kind === 'inquiries') return h(InquiriesCard, { m, t, inputActions });
