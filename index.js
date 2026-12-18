@@ -22,7 +22,7 @@ const rawFile = async (name) => {
 };
 let updateCache = { at: 0, value: null };
 async function checkUpdate() {
-  if (updateCache.value && Date.now() - updateCache.at < 3600_000) return updateCache.value;
+  if (updateCache.value && Date.now() - updateCache.at < 600_000) return updateCache.value;
   let current = '';
   try { current = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version || ''; } catch { /* 读不到就不比 */ }
   let latest = '', pinned = '';
