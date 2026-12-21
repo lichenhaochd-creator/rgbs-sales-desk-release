@@ -25,7 +25,8 @@ window.__ModuleLoader__.load({
       // 第五批(§7.205)
       'rgbs_revise_pi', 'rgbs_addon_price_change', 'rgbs_model_listing', 'rgbs_company_info', 'rgbs_outreach_list', 'rgbs_draft_emails',
       'rgbs_radar', 'rgbs_radar_lead', 'rgbs_radar_decide', 'rgbs_radar_status', 'rgbs_radar_convert',
-      'rgbs_fill_customers']; // 12-21: 交表代补客户资料
+      'rgbs_fill_customers', // 12-21: 交表代补客户资料
+      'rgbs_sales_data', 'rgbs_a_updates', 'rgbs_remind_inquiry']; // v0.28 老板端
 
     const zh = {
       'nav': 'RGBs 业务台',
@@ -46,7 +47,7 @@ window.__ModuleLoader__.load({
       'nav.home': '工作台', 'nav.prices': '价格表', 'nav.docs': '报价与 PI', 'nav.customers': '客户',
       'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行看这份单据的明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
       'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行看这个客户的资料、项目和往来。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
-      'hl.shown': '显示 {shown} 条 · 共 {total} 条', 'hl.more': '其余的到 CRM 里看', 'hl.ph': '在这张清单里搜', 'hl.inq.wait': '未回复 {n}', 'hl.inq.all': '全部 {n}', 'hl.col.from': '来信方', 'hl.col.subject': '主题与摘要', 'hl.col.spec': '规格', 'hl.col.when': '来信', 'hl.inq.todo': '未回复', 'hl.col.type': '类型', 'hl.col.flag': '要看的点', 'hl.col.by': '建单人', 'hl.review.go': '让助理逐封确认', 'hl.none': '没有符合的', 'hl.drafts.note': '只在最近 30 份报价单里找；更早的到「报价与 PI」页搜', 'hl.col.guess': '可能的项目',
+      'hl.shown': '显示 {shown} 条 · 共 {total} 条', 'hl.total': '共 {total} 条', 'hl.more': '其余的到 CRM 里看', 'hl.ph': '在这张清单里搜', 'hl.inq.wait': '未回复 {n}', 'hl.inq.all': '全部 {n}', 'hl.col.from': '来信方', 'hl.col.subject': '主题与摘要', 'hl.col.spec': '规格', 'hl.col.when': '来信', 'hl.inq.todo': '未回复', 'hl.col.type': '类型', 'hl.col.flag': '要看的点', 'hl.col.by': '建单人', 'hl.review.go': '让助理逐封确认', 'hl.none': '没有符合的', 'hl.drafts.note': '只在最近 30 份报价单里找；更早的到「报价与 PI」页搜', 'hl.col.guess': '可能的项目',
       'ce.edit': '编辑', 'ce.save': '保存', 'ce.saving': '保存中…', 'ce.cancel': '取消', 'ce.country': '国家', 'ce.level': '等级', 'ce.mails': '客户邮箱', 'ce.mails.tip': '多个用逗号分开；系统靠它把来信归到这个客户', 'ce.name': '姓名', 'ce.title': '职务', 'ce.phone': '电话', 'ce.primary': '主联系人', 'ce.remove': '删除', 'ce.add': '加一位联系人', 'ce.saved': '已保存', 'ce.same': '没有改动', 'ce.addr.ph': '公司注册地址或收件地址', 'ce.fixed': '客户名称和区域要到 CRM 网页上改', 'ce.leave': '改的内容还没保存，确定不要了吗？',
       'md.prev': '返回', 'md.mail': '邮件', 'md.cc': '抄送', 'md.customer': '看这个客户', 'md.noBody': '（这封邮件没有正文）', 'dd.act.approve': '去审批',
       'dd.back': '报价与 PI', 'dd.lines': '屏体与明细', 'dd.terms': '条款与状态', 'dd.buyer': '买方', 'dd.buyer.note': '印在单据上的', 'dd.company': '公司', 'dd.email': '邮箱', 'dd.phone': '电话', 'dd.approval': '审批', 'dd.lead': '交期', 'dd.warranty': '质保', 'dd.by': '建单', 'dd.version': '版本', 'dd.ver': 'V{v} · 共 {n} 版', 'dd.old': '不是最新版', 'dd.order': '整单', 'dd.warrantyOver': '质保超标准',
@@ -367,6 +368,151 @@ window.__ModuleLoader__.load({
       'choose.followup': '删 {date} 那条（event_id={id}）',
       'choose.person': '给 {name}',
       'copied': '已复制，到对话里粘贴',
+      // v0.28 审批面板 + 老板端
+      'ap.of.customer': '客户', 'ap.of.project': '项目', 'ap.guide': '指导价', 'ap.guideq': '报价单价',
+      'nav.approvals': '审批',
+      'nav.bsales': '销售数据',
+      'nav.aupdates': 'A 级项目',
+      'nav.binq': '新询盘',
+      'go.miss': '请在左侧栏点「{page}」',
+      'ap.note.page': '低于指导价的报价与 PI。看完材料，照着验证码输四位数字才算批准或退回',
+      'ap.tab.wait': '待审批 {n}',
+      'ap.tab.done': '最近已处理',
+      'ap.empty.done': '最近 14 天没有处理过的单据',
+      'ap.ck': '勾上，和其它几份一起批准',
+      'ap.ck.no': '含占位价，不能批准',
+      'ap.batch.n': '已勾 {n} 份 · 合计 {total}',
+      'ap.batch.clear': '清空',
+      'ap.batch.go': '一起批准',
+      'ap.batch.title': '一起批准 {n} 份',
+      'ap.batch.note': '一个验证码批准下面全部；想退回的请单独点开那一份',
+      'ap.batch.do': '批准这 {n} 份',
+      'ap.up': '回到清单',
+      'ap.full': '看整份单据',
+      'ap.by': '{who} 提交 · {date}',
+      'ap.total.base': '按{base}应为 {v}',
+      'ap.gap': '比{base}少收',
+      'ap.gap.pct': '比{base}低 {n}%',
+      'ap.gap.none': '逐行没有少收',
+      'ap.lines': '低于{base}',
+      'ap.lines.n': '{n} 行',
+      'ap.lines.worst': '最低的一行低 {n}%',
+      'ap.warranty': '质保 {w}，超过标准年限',
+      'ap.col.item': '型号 / 项目',
+      'ap.col.qty': '数量',
+      'ap.col.price': '报价',
+      'ap.col.diff': '差幅',
+      'ap.col.gap': '少收',
+      'ap.note': '业务备注',
+      'ap.note.none': '没有写备注',
+      'ap.opinion': '审批意见',
+      'ap.history': '同{of}以往报价',
+      'ap.foot.note': '批准后业务才能导出、发给客户',
+      'ap.do.approve': '批准{name}',
+      'ap.do.approve.sub': '合计 {total}，批准后业务就能发给客户',
+      'ap.do.reject': '退回{name}',
+      'ap.do.reject.sub': '原因：{note}',
+      'ap.reason.ph': '退回原因（业务会看到，必填）',
+      'ap.reason.next': '下一步：输验证码',
+      'ap.opinion.ph': '审批意见（可不填）',
+      'ap.code.alt': '验证码',
+      'ap.code.loading': '正在取验证码',
+      'ap.code.box': '验证码第 {n} 位',
+      'ap.code.hint': '输入左边的四位数字，输完自动提交',
+      'ap.code.checking': '正在核对并执行',
+      'ap.code.left': '{t} 后失效',
+      'ap.code.swap': '换一张',
+      'ap.code.again': '换一个验证码',
+      'ap.code.expired': '验证码过期了',
+      'ap.cancel': '取消',
+      'ap.done.ok': '已批准',
+      'ap.done.back': '已退回',
+      'ap.state.approved': '这份已经批准了',
+      'ap.state.rejected': '这份已经退回了',
+      'ap.state.gone': '这份现在不在待审批里（可能已改单或作废）',
+      'ap.state.goneShort': '不在待审批',
+      'ap.flash.ok': '已批准 {n} 份',
+      'ap.flash.back': '已退回 {n} 份',
+      'ap.flash.fail': '{no} 没办成：{reason}',
+      'ap.flash.x': '知道了',
+      'ap.card.title': '审批材料',
+      'ap.card.below': '{n} 行低于指导价 · 少收 {gap}（{pct}%）',
+      'ap.card.go.ok': '去审批页批准',
+      'ap.card.go.back': '去审批页退回',
+      'bs.note': '全公司项目口径，与 CRM 管理看板一致 · 截至 {date}',
+      'bs.open': '进行中',
+      'bs.a': 'A 级项目',
+      'bs.won': '已成交',
+      'bs.rate': '成交率 {n}%',
+      'bs.pipe': '在谈金额',
+      'bs.pipe.note': '进行中项目的预计金额',
+      'bs.wonAmt': '成交金额',
+      'bs.cur.note': '按币种分开，不折算',
+      'bs.week.new': '近 7 天新增 {n}',
+      'bs.week.won': '近 7 天成交 {n}',
+      'bs.week.none': '近 7 天没有变化',
+      'bs.funnel': '询盘推进',
+      'bs.funnel.total': '共 {n} 个项目',
+      'bs.quoted': '已报价',
+      'bs.drawing': '有图纸',
+      'bs.wonRate': '已成交',
+      'bs.funnel.note': '另有暂停 {paused} 个、丢单 {lost} 个',
+      'bs.trend': '每月询盘',
+      'bs.trend.total': '全年 {n} 个',
+      'bs.trend.tip': '{m} 月 · {n} 个',
+      'bs.trend.future': '{m} 月还没到',
+      'bs.trend.note': '按询盘日期算',
+      'bs.trend.nodate': '；另有 {n} 个没填询盘日期',
+      'bs.regions': '各区域',
+      'bs.col.region': '区域',
+      'bs.col.total': '项目',
+      'bs.col.todo': '待报价',
+      'bs.col.lost': '丢单',
+      'bs.col.rate': '成交率',
+      'bs.card.go': '看完整销售数据',
+      'bu.note': '所有进行中的 A 级项目。名称后带蓝点的，是上次看过以后业务又写了跟进的',
+      'bu.tab.unread': '有新进展 {n}',
+      'bu.tab.stale': '该跟进 {n}',
+      'bu.tab.all': '全部 {n}',
+      'bu.ph': '搜客户、项目、负责人',
+      'bu.col.owner': '负责人',
+      'bu.col.last': '最近跟进',
+      'bu.col.gap': '上次联系',
+      'bu.col.amount': '预计金额',
+      'bu.col.prob': '把握',
+      'bu.unread': '有新进展',
+      'bu.nolog': '还没有跟进记录',
+      'bu.none.unread': '没有新进展，都看过了',
+      'bu.card.title': 'A 级项目 {total} 个 · {unread} 个有新进展',
+      'bu.card.go': '看全部 A 级项目',
+      'bi.note': '全公司最近的新询盘。可以催负责人回复，或把待指派的交给业务',
+      'bi.tab.unowned': '待指派 {n}',
+      'bi.unowned': '待指派',
+      'bi.col.owner': '负责人',
+      'bi.col.act': '处理',
+      'bi.remind': '催办',
+      'bi.remind.more': '再催',
+      'bi.reminded': '已催办',
+      'bi.remind.no': '还没有负责人，先指派',
+      'bi.remind.title': '催 {who} 回复「{name}」',
+      'bi.remind.again': '再催 {who} 一次「{name}」',
+      'bi.remind.go': '发出催办',
+      'bi.sending': '正在办',
+      'bi.note.ph': '附一句话（可不填）',
+      'bi.assign': '指派',
+      'bi.assign.title': '把「{name}」指派给',
+      'bi.assign.who': '选一位业务',
+      'bi.assign.next': '下一步',
+      'bi.assign.confirm': '确认指派',
+      'inq.bossed': '老板催办',
+      'home.kpi.a': 'A 级项目新进展',
+      'home.kpi.a.note': '业务写了新跟进，你还没看',
+      'home.kpi.binq': '新询盘',
+      'home.kpi.binq.note': '全公司未归档的询盘',
+      'home.kpi.open': '进行中项目',
+      'home.kpi.open.note': '点开看销售数据',
+      'foot.appr.go': '有 {n} 份单据等你审批，点一下去审批',
+      'sum.sales': '销售数据',
     };
     const en = {
       'nav': 'RGBs Sales Desk',
@@ -387,7 +533,7 @@ window.__ModuleLoader__.load({
       'nav.home': 'Today', 'nav.prices': 'Price list', 'nav.docs': 'Quotes & PIs', 'nav.customers': 'Customers',
       'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to see the document.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
       'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to see the customer\'s profile, projects and history.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
-      'hl.shown': '{shown} shown · {total} in total', 'hl.more': 'see the CRM for the rest', 'hl.ph': 'Search this list', 'hl.inq.wait': 'Not replied {n}', 'hl.inq.all': 'All {n}', 'hl.col.from': 'From', 'hl.col.subject': 'Subject & summary', 'hl.col.spec': 'Spec', 'hl.col.when': 'Received', 'hl.inq.todo': 'Not replied', 'hl.col.type': 'Type', 'hl.col.flag': 'Check', 'hl.col.by': 'Created by', 'hl.review.go': 'Go through them with the assistant', 'hl.none': 'Nothing matches', 'hl.drafts.note': 'Only the latest 30 quotes are searched; use the Quotes & PIs page for older ones', 'hl.col.guess': 'Likely project',
+      'hl.shown': '{shown} shown · {total} in total', 'hl.total': '{total} in total', 'hl.more': 'see the CRM for the rest', 'hl.ph': 'Search this list', 'hl.inq.wait': 'Not replied {n}', 'hl.inq.all': 'All {n}', 'hl.col.from': 'From', 'hl.col.subject': 'Subject & summary', 'hl.col.spec': 'Spec', 'hl.col.when': 'Received', 'hl.inq.todo': 'Not replied', 'hl.col.type': 'Type', 'hl.col.flag': 'Check', 'hl.col.by': 'Created by', 'hl.review.go': 'Go through them with the assistant', 'hl.none': 'Nothing matches', 'hl.drafts.note': 'Only the latest 30 quotes are searched; use the Quotes & PIs page for older ones', 'hl.col.guess': 'Likely project',
       'ce.edit': 'Edit', 'ce.save': 'Save', 'ce.saving': 'Saving…', 'ce.cancel': 'Cancel', 'ce.country': 'Country', 'ce.level': 'Level', 'ce.mails': 'Emails', 'ce.mails.tip': 'Separate with commas; incoming mail is matched to this customer by these', 'ce.name': 'Name', 'ce.title': 'Job title', 'ce.phone': 'Phone', 'ce.primary': 'Primary contact', 'ce.remove': 'Remove', 'ce.add': 'Add a contact', 'ce.saved': 'Saved', 'ce.same': 'No changes', 'ce.addr.ph': 'Registered or delivery address', 'ce.fixed': 'Name and region are changed in the CRM web app', 'ce.leave': 'Your changes are not saved. Discard them?',
       'md.prev': 'Back', 'md.mail': 'Email', 'md.cc': 'Cc', 'md.customer': 'View customer', 'md.noBody': '(this email has no body)', 'dd.act.approve': 'Review for approval',
       'dd.back': 'Quotes & PIs', 'dd.lines': 'Screens & items', 'dd.terms': 'Terms & status', 'dd.buyer': 'Buyer', 'dd.buyer.note': 'as printed on the document', 'dd.company': 'Company', 'dd.email': 'Email', 'dd.phone': 'Phone', 'dd.approval': 'Approval', 'dd.lead': 'Lead time', 'dd.warranty': 'Warranty', 'dd.by': 'Created', 'dd.version': 'Version', 'dd.ver': 'V{v} · {n} versions', 'dd.old': 'not the latest', 'dd.order': 'Whole order', 'dd.warrantyOver': 'Warranty above standard',
@@ -708,6 +854,151 @@ window.__ModuleLoader__.load({
       'choose.followup': 'Delete the one on {date} (event_id={id})',
       'choose.person': 'To {name}',
       'copied': 'Copied. Paste it into the chat.',
+      // v0.28 审批面板 + 老板端
+      'ap.of.customer': 'customer', 'ap.of.project': 'project', 'ap.guide': 'guide price', 'ap.guideq': 'quoted price',
+      'nav.approvals': 'Approvals',
+      'nav.bsales': 'Sales data',
+      'nav.aupdates': 'A-level projects',
+      'nav.binq': 'New inquiries',
+      'go.miss': 'Open "{page}" from the sidebar',
+      'ap.note.page': 'Quotes and PIs below guide price. Review, then type the 4-digit code shown to approve or send back',
+      'ap.tab.wait': 'Waiting {n}',
+      'ap.tab.done': 'Recently decided',
+      'ap.empty.done': 'Nothing decided in the last 14 days',
+      'ap.ck': 'Tick to approve together with others',
+      'ap.ck.no': 'Has placeholder prices — cannot be approved',
+      'ap.batch.n': '{n} ticked · {total} in total',
+      'ap.batch.clear': 'Clear',
+      'ap.batch.go': 'Approve together',
+      'ap.batch.title': 'Approve {n} documents together',
+      'ap.batch.note': 'One code approves all of the below; to send one back, open it on its own',
+      'ap.batch.do': 'Approve these {n}',
+      'ap.up': 'Back to list',
+      'ap.full': 'Full document',
+      'ap.by': 'Submitted by {who} · {date}',
+      'ap.total.base': '{v} at {base}',
+      'ap.gap': 'Below {base} by',
+      'ap.gap.pct': '{n}% below {base}',
+      'ap.gap.none': 'No line is lower',
+      'ap.lines': 'Below {base}',
+      'ap.lines.n': '{n} line(s)',
+      'ap.lines.worst': 'lowest line {n}% below',
+      'ap.warranty': 'Warranty {w} — longer than standard',
+      'ap.col.item': 'Item',
+      'ap.col.qty': 'Qty',
+      'ap.col.price': 'Quoted',
+      'ap.col.diff': 'Diff',
+      'ap.col.gap': 'Gap',
+      'ap.note': 'Sales note',
+      'ap.note.none': 'No note',
+      'ap.opinion': 'Decision note',
+      'ap.history': 'Earlier quotes, same {of}',
+      'ap.foot.note': 'Sales can export and send it only after approval',
+      'ap.do.approve': 'Approve {name}',
+      'ap.do.approve.sub': '{total} in total; sales can send it once approved',
+      'ap.do.reject': 'Send back {name}',
+      'ap.do.reject.sub': 'Reason: {note}',
+      'ap.reason.ph': 'Reason (shown to sales, required)',
+      'ap.reason.next': 'Next: enter code',
+      'ap.opinion.ph': 'Decision note (optional)',
+      'ap.code.alt': 'Verification code',
+      'ap.code.loading': 'Getting a code',
+      'ap.code.box': 'Code digit {n}',
+      'ap.code.hint': 'Type the four digits shown; it submits on the fourth',
+      'ap.code.checking': 'Checking and applying',
+      'ap.code.left': 'expires in {t}',
+      'ap.code.swap': 'New code',
+      'ap.code.again': 'Get a new code',
+      'ap.code.expired': 'The code has expired',
+      'ap.cancel': 'Cancel',
+      'ap.done.ok': 'Approved',
+      'ap.done.back': 'Sent back',
+      'ap.state.approved': 'Already approved',
+      'ap.state.rejected': 'Already sent back',
+      'ap.state.gone': 'No longer waiting for approval (revised or voided)',
+      'ap.state.goneShort': 'Not pending',
+      'ap.flash.ok': 'Approved {n}',
+      'ap.flash.back': 'Sent back {n}',
+      'ap.flash.fail': '{no} was not done: {reason}',
+      'ap.flash.x': 'OK',
+      'ap.card.title': 'Approval material',
+      'ap.card.below': '{n} line(s) below guide · {gap} less ({pct}%)',
+      'ap.card.go.ok': 'Approve on the approvals page',
+      'ap.card.go.back': 'Send back on the approvals page',
+      'bs.note': 'Company-wide, same figures as the CRM management board · as of {date}',
+      'bs.open': 'In progress',
+      'bs.a': 'A-level',
+      'bs.won': 'Won',
+      'bs.rate': 'win rate {n}%',
+      'bs.pipe': 'Pipeline',
+      'bs.pipe.note': 'Expected amount of open projects',
+      'bs.wonAmt': 'Won amount',
+      'bs.cur.note': 'By currency, not converted',
+      'bs.week.new': '+{n} in 7 days',
+      'bs.week.won': '{n} won in 7 days',
+      'bs.week.none': 'No change in 7 days',
+      'bs.funnel': 'Progress',
+      'bs.funnel.total': '{n} projects',
+      'bs.quoted': 'Quoted',
+      'bs.drawing': 'Has drawing',
+      'bs.wonRate': 'Won',
+      'bs.funnel.note': 'Also {paused} paused and {lost} lost',
+      'bs.trend': 'Inquiries by month',
+      'bs.trend.total': '{n} this year',
+      'bs.trend.tip': 'Month {m} · {n}',
+      'bs.trend.future': 'Month {m} is yet to come',
+      'bs.trend.note': 'By inquiry date',
+      'bs.trend.nodate': '; {n} more have no inquiry date',
+      'bs.regions': 'By region',
+      'bs.col.region': 'Region',
+      'bs.col.total': 'Projects',
+      'bs.col.todo': 'To quote',
+      'bs.col.lost': 'Lost',
+      'bs.col.rate': 'Win rate',
+      'bs.card.go': 'Open sales data',
+      'bu.note': 'All open A-level projects. A blue dot means sales has logged a follow-up since you last looked',
+      'bu.tab.unread': 'Updated {n}',
+      'bu.tab.stale': 'Follow-up due {n}',
+      'bu.tab.all': 'All {n}',
+      'bu.ph': 'Search customer, project, owner',
+      'bu.col.owner': 'Owner',
+      'bu.col.last': 'Latest follow-up',
+      'bu.col.gap': 'Last contact',
+      'bu.col.amount': 'Expected',
+      'bu.col.prob': 'Odds',
+      'bu.unread': 'Updated',
+      'bu.nolog': 'No follow-up yet',
+      'bu.none.unread': 'Nothing new — all caught up',
+      'bu.card.title': '{total} A-level projects · {unread} updated',
+      'bu.card.go': 'Open A-level projects',
+      'bi.note': 'Recent inquiries company-wide. Nudge the owner to reply, or assign the unassigned ones',
+      'bi.tab.unowned': 'Unassigned {n}',
+      'bi.unowned': 'Unassigned',
+      'bi.col.owner': 'Owner',
+      'bi.col.act': 'Action',
+      'bi.remind': 'Nudge',
+      'bi.remind.more': 'Nudge again',
+      'bi.reminded': 'Nudged',
+      'bi.remind.no': 'No owner yet — assign first',
+      'bi.remind.title': 'Nudge {who} to reply to "{name}"',
+      'bi.remind.again': 'Nudge {who} again about "{name}"',
+      'bi.remind.go': 'Send nudge',
+      'bi.sending': 'Working',
+      'bi.note.ph': 'Add a line (optional)',
+      'bi.assign': 'Assign',
+      'bi.assign.title': 'Assign "{name}" to',
+      'bi.assign.who': 'Pick a salesperson',
+      'bi.assign.next': 'Next',
+      'bi.assign.confirm': 'Confirm',
+      'inq.bossed': 'Boss nudged',
+      'home.kpi.a': 'A-level updates',
+      'home.kpi.a.note': 'New follow-ups you have not seen',
+      'home.kpi.binq': 'New inquiries',
+      'home.kpi.binq.note': 'Unfiled inquiries company-wide',
+      'home.kpi.open': 'Open projects',
+      'home.kpi.open.note': 'Open sales data',
+      'foot.appr.go': '{n} documents are waiting — click to review',
+      'sum.sales': 'Sales data',
     };
 
     // ---------- 样式(只用宿主主题变量) ----------
@@ -849,6 +1140,7 @@ canvas[data-home-whale]{display:none}
 .rgbsd-cell{display:flex;min-width:0;grid-row:span var(--rs,1)}
 .rgbsd-cell-l{grid-column:1}
 .rgbsd-cell-r{grid-column:2}
+.rgbsd-cell-w{grid-column:1/-1}
 .rgbsd-cell>.rgbsd-panel{flex:1 1 auto;display:flex;flex-direction:column}
 .rgbsd-cell>.rgbsd-panel>.rgbsd-pager{margin-top:auto;padding-top:6px}
 @container (max-width:880px){.rgbsd-cols{grid-template-columns:minmax(0,1fr)}.rgbsd-cell{grid-column:1;grid-row:auto}.rgbsd-page-in{padding:18px 16px 48px}}
@@ -994,6 +1286,174 @@ canvas[data-home-whale]{display:none}
 .rgbsd-chip>button:hover{color:var(--dsw-alias-label-primary)}
 .rgbsd-todo{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 12%,transparent);border-radius:4px;padding:0 2px}
 .rgbsd-struck{text-decoration:line-through;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-ap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;align-items:start}
+.rgbsd-ap-list{padding:14px 8px 10px}
+.rgbsd-ap-list>.rgbsd-panel-top,.rgbsd-ap-list>.rgbsd-ap-batch,.rgbsd-ap-list>.rgbsd-pager{margin-left:8px;margin-right:8px}
+.rgbsd-ap-row{display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:10px;transition:background .18s ease}
+.rgbsd-ap-row:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-ap-row[data-on]{background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent)}
+.rgbsd-ap-row[data-on] b{color:var(--dsw-alias-state-business-primary)}
+.rgbsd-ap-ck{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:16px;height:16px;margin:0;border:1.5px solid color-mix(in srgb,var(--dsw-alias-label-tertiary) 75%,transparent);border-radius:5px;background:var(--dsw-alias-card-fill) center/12px no-repeat;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.rgbsd-ap-ck:hover:not(:disabled){border-color:var(--dsw-alias-state-business-primary)}
+.rgbsd-ap-ck:checked{border-color:var(--dsw-alias-state-business-primary);background-color:var(--dsw-alias-state-business-primary);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3l2.4 2.4 4.6-5.2'/%3E%3C/svg%3E")}
+.rgbsd-ap-ck:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:2px}
+.rgbsd-ap-ck:disabled{cursor:default;opacity:.4}
+.rgbsd-ap-rowb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rgbsd-ap-rowb:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:2px;border-radius:6px}
+.rgbsd-ap-r1,.rgbsd-ap-r2{display:flex;align-items:center;gap:8px;min-width:0}
+.rgbsd-ap-r1{font-size:13px}
+.rgbsd-ap-r2{font-size:12px;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-ap-r2>span{flex:none}
+.rgbsd-ap-r2>.rgbsd-grow{flex:1 1 0;min-width:0}
+.rgbsd-ap-batch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:10px;border-top:1px solid var(--dsw-alias-border-l1);font-size:12px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-ap-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:44px 12px;font-size:13px;color:var(--dsw-alias-label-tertiary);text-align:center}
+.rgbsd-ap-empty .rgbsd-ic{opacity:.6}
+.rgbsd-ap-main{padding:0;min-height:320px}
+.rgbsd-ap-up{display:none;margin:10px 0 0 10px}
+.rgbsd-ap-body{padding:16px 18px 0}
+.rgbsd-ap-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.rgbsd-ap-top>.rgbsd-grow{flex:1 1 240px;min-width:0}
+.rgbsd-ap-top p{margin:3px 0 0;font-size:13px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-ap-top p.rgbsd-ter{font-size:12px}
+.rgbsd-ap-no{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.rgbsd-ap-no .rgbsd-ter{font-size:13px;font-weight:400}
+.rgbsd-ap-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 12px}
+.rgbsd-ap-stat{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-base)}
+.rgbsd-ap-stat>span{font-size:11px;color:var(--dsw-alias-label-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgbsd-ap-stat>b{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgbsd-ap-stat>b:not(.rgbsd-warn){color:var(--dsw-alias-label-primary)}
+.rgbsd-ap-flag{display:flex;align-items:center;gap:6px;font-size:12px;margin:0 0 10px}
+.rgbsd-ap-tw{overflow-x:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;margin-bottom:12px}
+.rgbsd-apt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.rgbsd-apt th,.rgbsd-apt td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}
+.rgbsd-apt th{font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-bg-base)}
+.rgbsd-apt tr:last-child td{border-bottom:0}
+.rgbsd-apt .rgbsd-pt-l{text-align:left}
+.rgbsd-apt td.rgbsd-pt-l{white-space:normal;min-width:150px;overflow-wrap:anywhere}
+.rgbsd-apt td b{color:var(--dsw-alias-label-primary);font-weight:600}
+.rgbsd-apt td.rgbsd-warn{color:var(--dsw-alias-state-warn-primary)}
+.rgbsd-apt td.rgbsd-pt-l>span+span{margin-left:8px}
+.rgbsd-ap-kv{grid-template-columns:7.5em minmax(0,1fr);margin-bottom:0}
+.rgbsd-ap-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:10px;font-size:12px;line-height:1.7}
+.rgbsd-ap-h>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgbsd-ap-foot{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px -18px 0;padding:12px 18px;border-top:1px solid var(--dsw-alias-border-l1);border-radius:0 0 15px 15px;background:linear-gradient(var(--dsw-alias-card-fill),var(--dsw-alias-card-fill)),var(--dsw-alias-bg-base);font-size:12px}
+.rgbsd-ap-foot>.rgbsd-grow{flex:1 1 160px;min-width:0}
+.rgbsd-ap-flash{margin:0 0 12px}
+.rgbsd-ap-ok{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 45%,transparent)}
+.rgbsd-ap-ok>.rgbsd-ic{color:var(--dsw-alias-state-success-primary)}
+.rgbsd-code{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 18px;margin:14px -18px 0;padding:14px 18px;border-top:1px solid color-mix(in srgb,var(--dsw-alias-state-business-primary) 35%,transparent);border-radius:0 0 15px 15px;--rgbsd-tint:color-mix(in srgb,var(--dsw-alias-state-business-primary) 8%,transparent);background:linear-gradient(var(--rgbsd-tint),var(--rgbsd-tint)),linear-gradient(var(--dsw-alias-card-fill),var(--dsw-alias-card-fill)),var(--dsw-alias-bg-base)}
+.rgbsd-code-what{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12px}
+.rgbsd-code-what>b{font-size:14px;line-height:1.4;color:var(--dsw-alias-label-primary)}
+.rgbsd-page .rgbsd-code-note{height:32px;font-size:13px;margin-top:6px;max-width:360px}
+.rgbsd-page .rgbsd-code-reason{height:auto;min-height:56px;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.5;resize:vertical}
+.rgbsd-code-acts{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.rgbsd-code-enter{display:grid;grid-template-columns:auto auto;align-items:center;gap:8px 14px}
+.rgbsd-code-img{display:flex;align-items:center;justify-content:center;box-sizing:content-box;width:168px;height:66px;padding:6px 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-base);user-select:none;-webkit-user-select:none}
+.rgbsd-code-img img{display:block;max-width:100%;height:auto;pointer-events:none}
+.rgbsd-code-boxes{display:flex;gap:8px}
+.rgbsd-code-box{width:44px;height:52px;padding:0;border:1px solid var(--dsw-alias-border-l3);border-radius:10px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;caret-color:var(--dsw-alias-state-business-primary);transition:border-color .15s ease,box-shadow .15s ease}
+.rgbsd-code-box:focus{outline:0;border-color:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-state-business-primary) 22%,transparent)}
+.rgbsd-code-box:disabled{opacity:.55}
+.rgbsd-code-box[aria-invalid]{border-color:var(--dsw-alias-state-warn-primary)}
+.rgbsd-code-boxes[data-shake]{animation:rgbsd-shake .36s cubic-bezier(.36,.07,.19,.97)}
+@keyframes rgbsd-shake{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
+@media (prefers-reduced-motion:reduce){.rgbsd-code-boxes[data-shake]{animation:none}}
+.rgbsd-code-hint{grid-column:1/-1;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:18px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-code-hint .rgbsd-linkbtn{font-size:12px}
+.rgbsd-code-dead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;max-width:420px}
+.rgbsd-code-x{align-self:start}
+.rgbsd-kpi-flat{cursor:default}
+.rgbsd-kpi-flat .rgbsd-kpi-n{white-space:normal}
+.rgbsd-kpi-flat:hover,.rgbsd-kpi-flat:active{translate:none;box-shadow:none;border-color:var(--dsw-alias-border-l1)}
+.rgbsd-kpi-money{display:flex;flex-direction:column;justify-content:center;min-height:32px}
+.rgbsd-kpi .rgbsd-kpi-money b{font-size:16px;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rgbsd-bs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;align-items:stretch}
+.rgbsd-bs2>.rgbsd-panel{display:flex;flex-direction:column}
+.rgbsd-meters{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+.rgbsd-meter{margin:14px 0 0}
+.rgbsd-meter-t{display:flex;align-items:baseline;gap:8px;font-size:13px;margin-bottom:5px}
+.rgbsd-meter-t>span:first-child{flex:1;min-width:0;color:var(--dsw-alias-label-secondary)}
+.rgbsd-meter-t>b{font-weight:600;color:var(--dsw-alias-label-primary)}
+.rgbsd-meter-t>.rgbsd-ter{font-size:11px;min-width:64px;text-align:right}
+.rgbsd-meter-b{height:6px;border-radius:3px;background:var(--dsw-alias-interactive-bg-hover);overflow:hidden}
+.rgbsd-meter-b>i{display:block;height:100%;min-width:2px;border-radius:3px;background:var(--dsw-alias-state-business-primary);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.rgbsd-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:168px;margin-top:8px;border-bottom:1px solid var(--dsw-alias-border-l1);padding-bottom:20px;position:relative}
+.rgbsd-bar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;border-radius:6px;outline:0}
+.rgbsd-bar-v{flex:none;height:18px;font-size:11px;line-height:18px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.rgbsd-bar-f{flex:none;height:max(3px,calc((100% - 18px)*var(--p,0)));width:62%;max-width:24px;border-radius:4px 4px 0 0;background:var(--dsw-alias-state-business-primary);opacity:.82;transition:height .5s cubic-bezier(.22,1,.36,1),opacity .15s ease}
+.rgbsd-bar-x{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary)}
+.rgbsd-bar[data-now] .rgbsd-bar-x{color:var(--dsw-alias-label-primary);font-weight:600}
+.rgbsd-bar[data-tip]:hover,.rgbsd-bar[data-tip]:focus-visible{background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-bar[data-tip]:hover .rgbsd-bar-f,.rgbsd-bar[data-tip]:focus-visible .rgbsd-bar-f{opacity:1}
+.rgbsd-bar[data-tip]:hover::after,.rgbsd-bar[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:5;top:-6px;left:50%;translate:-50% -100%;padding:4px 8px;border-radius:7px;background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-base);font-size:11px;line-height:1.4;white-space:nowrap;pointer-events:none}
+.rgbsd-bar[data-tip]:nth-child(-n+2)::after{left:0;translate:0 -100%}
+.rgbsd-bar[data-tip]:nth-last-child(-n+2)::after{left:auto;right:0;translate:0 -100%}
+.rgbsd-page .rgbsd-pt-auto{max-height:none;min-height:0}
+.rgbsd-pt td.rgbsd-pt-money{font-size:12px;line-height:1.45;padding-top:6px;padding-bottom:6px}
+.rgbsd-new{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-business-primary)}
+.rgbsd-newrow{display:flex;align-items:center;gap:7px;min-width:0}
+.rgbsd-newrow>b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rgbsd-pt tr.rgbsd-pt-sub td,.rgbsd-pt tbody tr.rgbsd-pt-sub:hover td{height:auto;padding:10px 14px;text-align:left;white-space:normal;background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 6%,var(--dsw-alias-card-fill))}
+.rgbsd-bi-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.rgbsd-bi-form>b{flex:0 1 auto;color:var(--dsw-alias-label-primary)}
+.rgbsd-page .rgbsd-bi-who{width:150px;flex:none;height:32px;font-size:13px}
+.rgbsd-page .rgbsd-bi-note{flex:1 1 200px;width:auto;min-width:0;height:32px;font-size:13px}
+.rgbsd-bi-acts .rgbsd-btn+.rgbsd-btn{margin-left:6px}
+.rgbsd-btn-go,.rgbsd-btn-go:hover{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}
+.rgbsd-sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.rgbsd-sc-cell{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rgbsd-sc-cell>span{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rgbsd-sc-cell>b{font-size:18px;line-height:1.3;font-weight:700;color:var(--dsw-alias-label-primary)}
+.rgbsd-navn{display:inline-block;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--dsw-alias-state-business-primary);color:#fff;font-size:11px;line-height:18px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+@container (max-width:880px){
+.rgbsd-pt-cards,.rgbsd-pt-cards tbody{display:block}
+.rgbsd-pt-cards thead{display:none}
+.rgbsd-pt-cards tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;padding:11px 14px;border-bottom:1px solid var(--dsw-alias-border-l1)}
+.rgbsd-pt-cards tbody tr:last-child{border-bottom:0}
+.rgbsd-pt.rgbsd-pt-cards td{height:auto;padding:0;border:0;text-align:left;white-space:normal;min-width:0;max-width:none!important;font-size:12px}
+.rgbsd-pt.rgbsd-pt-cards td:first-child{flex-basis:100%;font-size:14px}
+.rgbsd-pt.rgbsd-pt-cards td.rgbsd-pt-two{flex-basis:100%;font-size:13px}
+.rgbsd-pt.rgbsd-pt-cards td[data-l]::before{content:attr(data-l) ' ';color:var(--dsw-alias-label-tertiary)}
+.rgbsd-pt.rgbsd-pt-cards td.rgbsd-bi-acts{flex-basis:100%;margin-top:6px}
+.rgbsd-pt.rgbsd-pt-cards td.rgbsd-pt-money{flex-basis:100%;padding:0}
+.rgbsd-pt.rgbsd-pt-cards td.rgbsd-pt-money>span{display:inline!important;margin-right:10px}
+.rgbsd-pt.rgbsd-pt-cards tr.rgbsd-pt-sub td,.rgbsd-pt.rgbsd-pt-cards tr.rgbsd-pt-foot td{flex-basis:100%}
+.rgbsd-pt.rgbsd-pt-cards tr.rgbsd-pt-sub{padding:10px 14px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 6%,var(--dsw-alias-card-fill))}
+.rgbsd-pt.rgbsd-pt-cards tr.rgbsd-pt-sub td{background:transparent;padding:0}
+.rgbsd-ap{grid-template-columns:minmax(0,1fr)}
+.rgbsd-ap[data-open]>.rgbsd-ap-list,.rgbsd-ap:not([data-open])>.rgbsd-ap-main{display:none}
+.rgbsd-ap-up{display:inline-flex}
+.rgbsd-bs2{grid-template-columns:minmax(0,1fr)}
+.rgbsd-code{grid-template-columns:minmax(0,1fr) auto}
+.rgbsd-code-x{grid-column:2;grid-row:1}
+.rgbsd-code-enter,.rgbsd-code-dead{grid-column:1/-1}
+}
+@container (max-width:560px){
+.rgbsd-ap-body{padding:14px 14px 0}
+.rgbsd-ap-foot,.rgbsd-code{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+.rgbsd-ap-stats{gap:6px}
+.rgbsd-ap-stat{padding:8px 9px}
+.rgbsd-ap-stat>b{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.rgbsd-ap-stat>span{white-space:normal;line-height:1.35}
+.rgbsd-code,.rgbsd-ap-foot{position:static}
+.rgbsd-code-what>span{display:none}
+.rgbsd-ap-tw{overflow:visible}
+.rgbsd-apt,.rgbsd-apt tbody{display:block}
+.rgbsd-apt thead{display:none}
+.rgbsd-apt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}
+.rgbsd-apt tr:last-child{border-bottom:0}
+.rgbsd-apt td{display:flex;justify-content:space-between;gap:8px;padding:0;border:0;white-space:normal;text-align:right}
+.rgbsd-apt td.rgbsd-pt-l{grid-column:1/-1;display:block;text-align:left;min-width:0;color:var(--dsw-alias-label-primary);font-weight:600}
+.rgbsd-apt td[data-l]::before{content:attr(data-l);flex:none;font-size:11px;line-height:19.5px;color:var(--dsw-alias-label-tertiary);font-weight:400}
+.rgbsd-ap-h{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin-bottom:6px}
+.rgbsd-code-enter{grid-template-columns:minmax(0,1fr);justify-items:start}
+.rgbsd-code-img{width:150px;height:59px}
+.rgbsd-code-box{width:42px;height:48px;font-size:22px}
+.rgbsd-bars{height:140px}
+.rgbsd-kpis>.rgbsd-kpi:last-child:nth-child(odd){grid-column:1/-1}
+.rgbsd-bar-x{font-size:10px}
+.rgbsd-page .rgbsd-bi-who{flex:1 1 100%;width:100%}
+}
 @media (max-width:520px){.rgbsd-page-in{padding:20px 14px 40px}.rgbsd-tile b{font-size:20px}.rgbsd-tile{padding:10px}}
 `;
 
@@ -1004,7 +1464,7 @@ canvas[data-home-whale]{display:none}
         : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       let data = null;
       try { data = await res.json(); } catch (e) { /* 非 JSON */ }
-      if (!res.ok) throw new Error((data && data.error && data.error.message) || `HTTP ${res.status}`);
+      if (!res.ok) { const err = new Error((data && data.error && data.error.message) || `HTTP ${res.status}`); err.code = (data && data.error && data.error.code) || ''; throw err; }
       return data;
     }
     function createStore(initial) {
@@ -1041,7 +1501,7 @@ canvas[data-home-whale]{display:none}
         });
 
         // 可选服务: 没有也不影响其余界面
-        const nav = { start: null, open: null };
+        const nav = { start: null, open: null, panel: null };
         try {
           ctx.inject(['uiWorkspace'], (c) => {
             c.effect(() => {
@@ -1052,7 +1512,8 @@ canvas[data-home-whale]{display:none}
           ctx.inject(['layout'], (c) => {
             c.effect(() => {
               nav.open = () => c.layout.selectPanel(PANEL);
-              return () => { nav.open = null; };
+              nav.panel = (id) => c.layout.selectPanel(id);
+              return () => { nav.open = null; nav.panel = null; };
             });
           });
         } catch (e) {
@@ -1284,6 +1745,7 @@ canvas[data-home-whale]{display:none}
         const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
         const DOC = 'M7 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM14 3.5V8h4.5';
         const ICONS = {
+          chart: 'M4.500 19.500V11M9.500 19.500V5M14.500 19.500v-6M19.500 19.500V8M3 19.500h18',
           desk: 'M6 7h12a2.500 2.500 0 0 1 2.500 2.500v7.500A2.500 2.500 0 0 1 18 19.500H6A2.500 2.500 0 0 1 3.500 17V9.500A2.500 2.500 0 0 1 6 7ZM8.500 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3.500 12.500h17',
           mail: 'M6 5.500h12a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 16V8A2.500 2.500 0 0 1 6 5.500ZM4.500 7.500l7.500 5.500 7.500-5.500',
           inbox: 'M3.500 13.500l2.300-7.300a2 2 0 0 1 1.900-1.400h8.600a2 2 0 0 1 1.900 1.400l2.300 7.300v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-4ZM3.500 13.500H8l1.200 2.500h5.600l1.200-2.500h4.500',
@@ -1878,6 +2340,7 @@ canvas[data-home-whale]{display:none}
                   h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12, flex: 'none' } }, i + 1),
                   h('span', { className: 'rgbsd-name rgbsd-wrap' }, name),
                   h('span', { className: `rgbsd-badge rgbsd-t-${x.existing_customer ? 'd' : 'c'}` }, t(x.existing_customer ? 'inq.old' : 'inq.new')),
+                  x.reminded && !x.replied ? h('span', { className: 'rgbsd-badge rgbsd-t-a', title: text(x.reminder_note) || undefined }, t('inq.bossed')) : null,
                   h('span', { className: 'rgbsd-grow' }),
                   h('span', { className: `rgbsd-num ${x.replied ? 'rgbsd-ter' : 'rgbsd-warn'}`, style: { fontSize: 12 } }, [ago(x.days, t), t(x.replied ? 'inq.replied' : 'inq.waiting')].filter(Boolean).join(' · '))),
                 h('div', { className: 'rgbsd-wrap rgbsd-clamp', style: { marginTop: 2 } }, text(x.subject)),
@@ -2199,6 +2662,7 @@ canvas[data-home-whale]{display:none}
               : state === 'done' ? null : h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('pend.redo')));
         }
 
+        const meNow = () => { const c = conn.get(); return (c.status === 'ready' && c.connected && c.me) || null; };
         function ApprovalsCard({ m, t, inputActions }) {
           const items = arr(m.items).slice(0, 20);
           return h('div', { className: 'rgbsd rgbsd-card' },
@@ -2221,8 +2685,8 @@ canvas[data-home-whale]{display:none}
                   x.has_placeholder ? h('span', { className: 'rgbsd-err' }, t('appr.ask')) : null),
                 h('div', { className: 'rgbsd-acts' },
                   h(Btn, { label: t('appr.view'), onClick: () => say(inputActions, sayT(t, 'appr.view.say', v)) }),
-                  h(Btn, { label: t('appr.approve'), onClick: () => say(inputActions, sayT(t, 'appr.approve.say', v)) }),
-                  h(Btn, { label: t('appr.reject'), ghost: true, onClick: () => say(inputActions, sayT(t, 'appr.reject.say', v)) })));
+                  canCode(meNow()) ? h(GoButton, { t, view: 'approvals', focus: { type: x.type, no: v.no }, label: t('dd.act.approve'), solid: true }) : h(Btn, { label: t('appr.approve'), onClick: () => say(inputActions, sayT(t, 'appr.approve.say', v)) }),
+                  canCode(meNow()) ? null : h(Btn, { label: t('appr.reject'), ghost: true, onClick: () => say(inputActions, sayT(t, 'appr.reject.say', v)) })));
             })) : h('div', { className: 'rgbsd-ter' }, t('appr.empty')));
         }
 
@@ -2255,12 +2719,16 @@ canvas[data-home-whale]{display:none}
           drafts: (m) => Array.isArray(m.drafts) && m.drafts.length,
           radar: (m) => Array.isArray(m.items) && Array.isArray(m.counts),
           lead: (m) => m.lead_id && m.name,
+          // v0.28
+          approve_go: (m) => m.no && m.type,
+          sales: (m) => m.kpis && typeof m.kpis === 'object',
+          aupdates: (m) => Array.isArray(m.items),
         };
         const validMeta = (m) => !!(m && typeof m === 'object' && VALID[m.kind] && VALID[m.kind](m));
         // 每张卡左上角按种类带一个统一图标(用户 12-17 图标统一 + 卡片版式): 办成的事绿色, 要人确认 / 挑选的橙色, 其余 RGBs 蓝。
         // 图标由这层包装画在卡片左上角, 卡片第一行(标题行)统一让出位置, 各卡片自己不用管。
-        const KIND_ICON = { receipt: 'done', file: 'file', quote_form: 'quote', followups: 'follow', customer: 'customer', choose: 'ask', today: 'follow', inquiries: 'inbox', review: 'mail', emails: 'mail', email: 'mail', draft: 'pen', drafts: 'pen', outreach: 'customer', radar: 'radar', lead: 'radar', prices: 'price', customers: 'customer', docs: 'quote', doc: 'quote', pending: 'approve', approvals: 'approve' };
-        const KIND_TONE = { receipt: 'ok', file: 'ok', choose: 'warn', pending: 'warn' };
+        const KIND_ICON = { receipt: 'done', file: 'file', quote_form: 'quote', followups: 'follow', customer: 'customer', choose: 'ask', today: 'follow', inquiries: 'inbox', review: 'mail', emails: 'mail', email: 'mail', draft: 'pen', drafts: 'pen', outreach: 'customer', radar: 'radar', lead: 'radar', prices: 'price', customers: 'customer', docs: 'quote', doc: 'quote', pending: 'approve', approvals: 'approve', approve_go: 'approve', sales: 'chart', aupdates: 'project' };
+        const KIND_TONE = { receipt: 'ok', file: 'ok', choose: 'warn', pending: 'warn', approve_go: 'warn' };
         function renderCard(m, t, inputActions) {
           const body = renderCardBody(m, t, inputActions);
           const icon = KIND_ICON[m.kind];
@@ -2292,6 +2760,9 @@ canvas[data-home-whale]{display:none}
           if (m.kind === 'doc') return h(DocCard, { m, t, inputActions });
           if (m.kind === 'pending') return h(PendingCard, { m, t });
           if (m.kind === 'approvals') return h(ApprovalsCard, { m, t, inputActions });
+          if (m.kind === 'approve_go') return h(ApproveGoCard, { m, t });
+          if (m.kind === 'sales') return h(SalesCard, { m, t });
+          if (m.kind === 'aupdates') return h(AUpdatesCard, { m, t });
           if (m.kind === 'undone') return h('div', { className: 'rgbsd rgbsd-line' }, h('span', { className: 'rgbsd-sec rgbsd-wrap' }, text(m.summary)));
           return h('div', { className: 'rgbsd rgbsd-line rgbsd-sec rgbsd-wrap' }, text(m.message));
         }
@@ -2315,6 +2786,9 @@ canvas[data-home-whale]{display:none}
           if (m.kind === 'followups') return t('card.followups', { total: m.total });
           if (m.kind === 'pending') return `${t('pend.wait')} · ${text(m.summary)}`;
           if (m.kind === 'approvals') return t('appr.title', { total: m.total || 0 });
+          if (m.kind === 'approve_go') return `${t('ap.card.title')} · ${text(m.no)} · ${text(m.customer)}`;
+          if (m.kind === 'sales') return t('sum.sales');
+          if (m.kind === 'aupdates') return t('bu.card.title', { total: m.total || 0, unread: m.unread || 0 });
           if (m.kind === 'customer') return m.name;
           if (m.kind === 'choose') return text(m.message);
           if (m.kind === 'today') return t('sum.today');
@@ -2647,7 +3121,7 @@ canvas[data-home-whale]{display:none}
           const items = arr(data.approvals && data.approvals.items);
           const rows = items.map((x) => {
             const v = { kind: t(x.type === 'pi' ? 'appr.pi' : 'appr.quote'), no: text(x.no) };
-            return h('button', { key: `${x.type}${x.no}`, type: 'button', className: 'rgbsd-item', onClick: () => go.doc(v.no, x.type === 'pi' ? 'pi' : 'quote', true) },
+            return h('button', { key: `${x.type}${x.no}`, type: 'button', className: 'rgbsd-item', onClick: () => go.approval(x) },
               h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } },
                 h('span', { className: 'rgbsd-badge rgbsd-t-d', style: { flex: 'none' } }, v.kind),
                 h('span', { className: 'rgbsd-name rgbsd-one' }, text(x.customer)),
@@ -2816,20 +3290,25 @@ canvas[data-home-whale]{display:none}
           // 点一行进的下一层页面(客户 / 单据 / 邮件), 一层压一层; 首页留在原地不卸掉, 退回来各栏翻到第几页都还在
           const [stack, setStack] = useState(PREVIEW.homeSub ? [PREVIEW.homeSub] : []);
           const push = (x) => setStack((l) => [...l, x]), pop = () => setStack((l) => l.slice(0, -1)), swap = (x) => setStack((l) => [...l.slice(0, -1), x]);
-          const go = { list: (list) => push({ kind: 'list', list }), customer: (id, name, focus) => push({ kind: 'customer', id, name, focus }), doc: (no, type, approve) => push({ kind: 'doc', no, type, approve }), mail: (id) => push({ kind: 'mail', id }) };
+          const go = { list: (list) => push({ kind: 'list', list }), customer: (id, name, focus) => push({ kind: 'customer', id, name, focus }), doc: (no, type, approve) => push({ kind: 'doc', no, type, approve }), mail: (id) => push({ kind: 'mail', id }),
+            // 侧栏里的独立页面(审批 / 销售数据 / A 级项目 / 新询盘): 能切过去就切过去, 切不了就当成首页的下一层
+            page: (view, focus) => { if (!openPage(view, focus)) push({ kind: 'page', view }); },
+            approval: (x) => (canCode(me) ? go.page('approvals', x ? { type: x.type === 'pi' ? 'pi' : 'quote', no: text(x.no) } : null) : x ? go.doc(text(x.no), x.type === 'pi' ? 'pi' : 'quote', true) : go.list('approvals')) };
           // 每一层都留着(下面的藏起来): 从清单点进客户再退回来, 清单的搜索词和翻到第几页都还在
           const layer = (x, i) => {
             const backLabel = i > 0 ? t('md.prev') : t('nav.home');
-            return x.kind === 'list' ? h(HomeList, { t, kind: x.list, seed: data || {}, backLabel, onBack: pop, go })
+            return x.kind === 'page' ? h(PageLayer, { backLabel, onBack: pop }, h(x.view === 'approvals' ? ApprovalsView : x.view === 'bsales' ? BossSalesView : x.view === 'aupdates' ? BossUpdatesView : BossInquiriesView, { t }))
+              : x.kind === 'list' ? h(HomeList, { t, kind: x.list, seed: data || {}, backLabel, onBack: pop, go })
               : x.kind === 'customer' ? h(CustomerDetail, { t, id: x.id, name: x.name, focus: x.focus, backLabel, onBack: pop })
                 : x.kind === 'doc' ? h(DocDetail, { t, no: x.no, type: x.type, approve: x.approve, backLabel, onBack: pop, onOpen: (d) => swap({ kind: 'doc', ...d }) })
                   : h(MailDetail, { t, id: x.id, backLabel, onBack: pop, onMail: (id) => swap({ kind: 'mail', id }), onCustomer: (id, name) => go.customer(id, name) });
           };
-          const sub = stack.length ? stack.map((x, i) => h('div', { key: `${i}:${x.kind}:${x.list || x.id || x.no}`, style: i < stack.length - 1 ? { display: 'none' } : undefined }, layer(x, i))) : null;
+          const sub = stack.length ? stack.map((x, i) => h('div', { key: `${i}:${x.kind}:${x.list || x.view || x.id || x.no}`, style: i < stack.length - 1 ? { display: 'none' } : undefined }, layer(x, i))) : null;
           if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
           if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
           const who2 = data.me || me;
           const sales = who2.role !== 'inquiry';
+          const boss = isBoss(who2), sd = (boss && data.sales_data && data.sales_data.kpis) || null;
           const c = who2.counts || {};
           const drafts = arr(data.quotes && data.quotes.items).filter((x) => /草稿|draft/i.test(text(x.status_label)) && !/作废|void/i.test(text(x.status_label)));
           const waiting = arr(data.inquiries && data.inquiries.items).filter((x) => !x.replied).length;
@@ -2845,13 +3324,19 @@ canvas[data-home-whale]{display:none}
               sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.customerDraft')) }, h(Icon, { name: 'customer', size: 15 }), t('starter.customer')) : null,
               h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, h(Icon, { name: 'quote', size: 15 }), t('home.say.quote'))),
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
-            h('div', { className: 'rgbsd-kpis' },
+            boss ? h('div', { className: 'rgbsd-kpis' },
+              kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve'),
+              kpi(t('home.kpi.a'), c.a_unread, t('home.kpi.a.note'), () => go.page('aupdates'), 'project'),
+              kpi(t('home.kpi.binq'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.binq.note'), () => go.page('binq'), 'inbox'),
+              kpi(t('home.kpi.open'), sd ? sd.open : 0, t('home.kpi.open.note'), () => go.page('bsales'), 'chart'),
+              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote'))
+            : h('div', { className: 'rgbsd-kpis' },
               sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => go.list('followups'), 'follow') : null,
               sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => go.list('inquiries'), 'inbox') : null,
               sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => go.list('review'), 'mail') : null,
-              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.list('approvals'), 'approve') : null,
+              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve') : null,
               kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote'),
-              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.list('approvals'), 'approve') : null),
+              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve') : null),
             // 左右两栏按行对齐(用户 12-17: 内容权重不变, 只理排版): 同一行两块等高、翻页条贴底; 哪一栏少一块, 它的最后一块就占满剩下的行, 两栏底边齐平
             (() => {
               const left = [
@@ -2863,9 +3348,11 @@ canvas[data-home-whale]{display:none}
                 sales && data.approvals ? h(ApprovalsPanel, { data, t, go }) : null,
                 data.quotes ? h(DocsPanel, { data, t, go }) : null,
                 sales ? h(ChangesPanel, { data, t }) : null].filter(Boolean);
+              // 总共奇数块时, 「办过的事」单独占一整行, 免得哪一栏底下空出一大块
+              const wide = (left.length + right.length) % 2 === 1 ? (sales ? right : left).pop() : null;
               const rows = Math.max(left.length, right.length);
               const cells = (list, side) => list.map((el, i) => h('div', { key: `${side}${i}`, className: `rgbsd-cell rgbsd-cell-${side}`, style: i === list.length - 1 && rows > list.length ? { '--rs': rows - list.length + 1 } : undefined }, el));
-              return h('div', { className: 'rgbsd-cols' }, cells(left, 'l'), cells(right, 'r'));
+              return h('div', { className: 'rgbsd-cols' }, cells(left, 'l'), cells(right, 'r'), wide ? h('div', { key: 'w', className: 'rgbsd-cell rgbsd-cell-w' }, wide) : null);
             })()));
         }
 
@@ -2917,8 +3404,7 @@ canvas[data-home-whale]{display:none}
               themeState.apply || PREVIEW.themeSwitch ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-theme', role: 'switch', 'aria-checked': themed, title: t('theme.tip'), onClick: () => setTheme(!themed) },
                 h('span', { className: 'rgbsd-sw', 'data-on': themed ? '' : undefined }), t('theme')) : null,
               c.status === 'ready' && c.connected ? h(React.Fragment, null,
-                h('span', { className: 'rgbsd-dot' }),
-                h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, `${who(c.me || {}, t)} · ${t('connected')}`),
+                h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, minWidth: 0 } }, h('span', { className: 'rgbsd-dot' }), h('span', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, `${who(c.me || {}, t)} · ${t('connected')}`)),
                 h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: disconnect }, t('disconnect'))) : null),
             upd && upd.newer ? h('div', { className: 'rgbsd-update', role: 'status' },
               phase === 'running' ? h(React.Fragment, null, h('span', { className: 'rgbsd-sync' }, h('i', null)), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('upd.running')))
@@ -2933,13 +3419,19 @@ canvas[data-home-whale]{display:none}
             c.status === 'ready' && c.connected && (c.me || {}).demo ? h('div', { className: 'rgbsd-update rgbsd-demo', role: 'status' },
               h(Icon, { name: 'warn', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('demo.bar')), h('span', { className: 'rgbsd-sec' }, ` ${t('demo.note')}`))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
-              : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} }) : h(Today, { t, me: c.me || {} }))
+              : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} })
+                : view === 'approvals' && canCode(c.me) ? h(ApprovalsView, { t }) : view === 'bsales' && isBoss(c.me) ? h(BossSalesView, { t }) : view === 'aupdates' && isBoss(c.me) ? h(BossUpdatesView, { t }) : view === 'binq' && isBoss(c.me) ? h(BossInquiriesView, { t })
+                  : h(Today, { t, me: c.me || {} }))
                 : c.unreachable ? h(Unreachable, { t }) : h(ConnectForm, { t, state: c }))));
         }
         const pageOf = (view) => (props) => h(Boundary, null, h(PageInner, { ...props, view }));
 
         // 整页清单共用的零件: 页头(标题 + 说明 + 右侧动作)、工具行(分段 + 搜索)、表格里可点的行
         const PageHead = ({ title, note, children }) => h('div', { className: 'rgbsd-ph' }, h('div', { className: 'rgbsd-grow' }, h('h1', null, title), note ? h('p', null, note) : null), children || null);
+        /** 清单上方那句「显示几条 / 共几条」: 全在这儿了就只写共几条; more = CRM 里还有没拿过来的 */
+        const shownNote = (t, shown, total, more) => (shown === total && !more ? t('hl.total', { total }) : `${t('hl.shown', { shown, total })}${more ? ` · ${t('hl.more')}` : ''}`);
+        /** 负责人的名字: CRM 有的给账号名(全小写), 显示时首字母大写, 和别处的写法一致 */
+        const nm = (s) => { const v = text(s); return /^[a-z][a-z0-9]*$/.test(v) ? v[0].toUpperCase() + v.slice(1) : v; };
         const clickRow = (key, onClick, cells) => h('tr', { key, className: 'rgbsd-click', tabIndex: 0, role: 'button', onClick, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } }, cells);
         const useAsk = (t) => { const [hint, setHint] = useState(''); return [hint, (prompt) => { if (!startChat(prompt)) { setHint(t('copied')); setTimeout(() => setHint(''), 4000); } }]; };
 
@@ -3005,7 +3497,7 @@ canvas[data-home-whale]{display:none}
                   h('span', { className: `rgbsd-badge rgbsd-t-${dead ? 'd' : warn ? 'b' : 'c'}`, style: { marginLeft: 8, verticalAlign: 3 } }, dead ? text(m.status_label) : [text(m.status_label), text(m.approval_label)].filter(Boolean).join(' · '))),
                 h('p', null, [t(isPi ? 'doc.pi' : 'doc.quote'), text(m.customer), text(m.title)].filter(Boolean).join(' · '))),
               // 从「等我审批」点进来的: 批准 / 退回要在对话里办(要点确认), 这里给入口
-              approve ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'appr.view.say', { kind: t(isPi ? 'appr.pi' : 'appr.quote'), no })) }, t('dd.act.approve')) : null,
+              approve ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => { if (!(canCode(meNow()) && openPage('approvals', { type: isPi ? 'pi' : 'quote', no }))) ask(sayT(t, 'appr.view.say', { kind: t(isPi ? 'appr.pi' : 'appr.quote'), no })); } }, t('dd.act.approve')) : null,
               h('button', { type: 'button', className: `rgbsd-btn rgbsd-btn-m ${approve ? '' : 'rgbsd-btn-solid'}`, disabled: !!busy, onClick: () => exportFile('pdf') }, busy === 'pdf' ? t('dd.exporting') : t('dd.pdf')),
               h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', disabled: !!busy, onClick: () => exportFile('xlsx') }, busy === 'xlsx' ? t('dd.exporting') : t('dd.xlsx')),
               !dead && m.can_edit !== false && m.latest !== false ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, isPi ? 'dd.say.revisePi' : 'dd.say.revise', { no })) }, t('dd.act.revise')) : null,
@@ -3137,13 +3629,13 @@ canvas[data-home-whale]{display:none}
               h('td', { key: 's', className: 'rgbsd-pt-l rgbsd-warn' }, text(x.reason)),
               h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]));
           } else if (kind === 'inquiries') {
-            head = [th(t('hl.col.from'), true), th(t('hl.col.subject'), true), th(t('hl.col.spec'), true), th(t('hl.col.when')), th(t('doc.status'), true, 76)];
+            head = [th(t('hl.col.from'), true), th(t('hl.col.subject'), true), th(t('hl.col.spec'), true), th(t('hl.col.when')), th(t('doc.status'), true, 132)];
             rows = items.filter((x) => (tab === 'all' || !x.replied) && has(x.company, x.from_name, x.from_addr, x.subject, x.summary, x.spec)).map((x) => clickRow(x.thread_key, () => go.mail(x.email_id), [
               h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, h('b', null, text(x.company || x.from_name || x.from_addr))),
               two('s', subj(x.subject), text(x.summary)),
               h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 220 } }, [text(x.spec), text(x.quantity)].filter(Boolean).join(' · ')),
               h('td', { key: 'd' }, t('inq.days', { n: x.days })),
-              h('td', { key: 'r', className: `rgbsd-pt-l ${x.replied ? 'rgbsd-ter' : 'rgbsd-warn'}` }, t(x.replied ? 'inq.replied' : 'hl.inq.todo'))]));
+              h('td', { key: 'r', className: `rgbsd-pt-l ${x.replied ? 'rgbsd-ter' : 'rgbsd-warn'}` }, t(x.replied ? 'inq.replied' : 'hl.inq.todo'), x.reminded && !x.replied ? h('span', { className: 'rgbsd-badge rgbsd-t-a', style: { marginLeft: 6 }, title: text(x.reminder_note) || undefined }, t('inq.bossed')) : null)]));
           } else if (kind === 'review') {
             head = [th(t('dp.customer'), true), th(t('hl.col.subject'), true), th(t('hl.col.guess'), true), th(t('hl.col.when'))];
             rows = items.filter((x) => has(x.customer, x.subject, x.summary)).map((x) => clickRow(x.thread_key, () => go.mail(x.email_id), [
@@ -3183,7 +3675,7 @@ canvas[data-home-whale]{display:none}
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-tb' },
               kind === 'inquiries' ? h(Seg, { value: tab, onPick: setTab, options: [{ value: 'wait', label: t('hl.inq.wait', { n: waitN }) }, { value: 'all', label: t('hl.inq.all', { n: items.length }) }] }) : null,
-              h('span', { className: 'rgbsd-tb-note rgbsd-num' }, `${t('hl.shown', { shown: rows.length, total })}${capped ? ` · ${t('hl.more')}` : ''}`),
+              h('span', { className: 'rgbsd-tb-note rgbsd-num' }, shownNote(t, rows.length, total, capped)),
               h('span', { className: 'rgbsd-grow' }),
               h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('hl.ph'), 'aria-label': t('hl.ph'), onChange: (e) => setQ(e.target.value) })),
             rows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
@@ -3471,6 +3963,521 @@ canvas[data-home-whale]{display:none}
                   h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]))))) : h(Blank, null, t('cp.none')))));
         }
 
+        // ---------- 审批面板 + 老板端(v0.28, 用户 12-21) ----------
+        // 审批: 材料在页面里看, 批准 / 退回要照着 CRM 发来的图输 4 位验证码(只有人看得到这张图, 助理看不到), 输完第四位就提交。
+        // 老板端(仅管理员): 销售数据 / A 级项目更新 / 新询盘(可催办、指派)。四页都是侧栏独立入口, 按账号权限出现。
+        const canCode = (me) => !!(me && (me.can || {}).approve && arr(me.features).includes('approve_code'));
+        const isBoss = (me) => !!(me && me.role === 'admin' && arr(me.features).includes('boss'));
+        const PAGE_ID = { approvals: `${PANEL}-approvals`, bsales: `${PANEL}-bsales`, aupdates: `${PANEL}-aupdates`, binq: `${PANEL}-binq` };
+        const pageFocus = createStore(PREVIEW.pageFocus || null); // { view, type, no, wish, note }: 从别处点进某一页时, 要它开到哪一份
+        /** 打开侧栏里的某一页(可带「开到哪一份」)。打不开(没有布局服务 / 这一页没登记)返回 false, 调用方自己退一步。 */
+        function openPage(view, focus) {
+          pageFocus.set(focus ? { view, ...focus } : null);
+          if (!nav.panel) return false;
+          try { nav.panel(PAGE_ID[view]); return true; } catch (e) { return false; }
+        }
+        const apKey = (x) => `${x && x.type === 'pi' ? 'pi' : 'quote'}:${text(x && x.no)}`;
+        const usd0 = (v) => (v == null ? '' : `$${Math.round(Number(v)).toLocaleString('en-US')}`); // 清单里的金额: 取整到元, 位数齐
+        const money2 = (v) => (v == null ? '—' : `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+        const curLines = (rows) => arr(rows).map((r) => `${text(r.currency)} ${Number(r.total || 0).toLocaleString('en-US')}`);
+        /** 从首页点进来、而侧栏那一页打不开时的退路: 同一页当成首页的下一层显示, 左上带返回。 */
+        function PageLayer({ backLabel, onBack, children }) { useBack(onBack); return h('div', null, h(BackBtn, { label: backLabel, onBack }), children); }
+
+        /**
+         * 验证码确认条: 就地展开, 不弹窗。要一张验证码图 → 四个格子, 输完第四位自动提交 → 对了才执行。
+         * 输错清空重输(CRM 记次数, 3 次作废); 过期 / 作废就换一张。Esc = 取消。批准时可以顺手写一句意见(可不填)。
+         */
+        function CodeStrip({ t, items, decision, note, title, sub, onDone, onCancel }) {
+          const pv = PREVIEW.code || null;
+          const [phase, setPhase] = useState(pv ? pv.phase || 'ready' : 'loading'); // loading | ready | checking | dead
+          const [ch, setCh] = useState(pv);
+          const [digits, setDigits] = useState(pv && pv.digits ? pv.digits : ['', '', '', '']);
+          const [msg, setMsg] = useState(pv ? pv.msg || '' : '');
+          const [left, setLeft] = useState(pv ? pv.left || 112 : 0);
+          const [opinion, setOpinion] = useState(text(decision === 'approved' ? note : ''));
+          const [shake, setShake] = useState(0);
+          const boxes = React.useRef([]), until = React.useRef(0), seq = React.useRef(0);
+          const focusBox = (i) => setTimeout(() => { const el = boxes.current[i]; if (el) { try { el.focus(); el.select(); } catch (e) { /* 已卸载 */ } } }, 0);
+          const request = useCallback(() => {
+            const mine = ++seq.current;
+            setPhase('loading'); setMsg(''); setDigits(['', '', '', '']);
+            api('/approval/challenge', { items, decision, note: decision === 'rejected' ? note : undefined }).then((r) => {
+              if (mine !== seq.current) return;
+              until.current = Date.now() + (Number(r.expires_in) || 120) * 1000;
+              setCh(r); setLeft(Number(r.expires_in) || 120); setPhase('ready');
+            }, (e) => { if (mine === seq.current) { setPhase('dead'); setMsg(e.message); } });
+          }, []);
+          useEffect(() => { if (!pv) request(); return () => { seq.current++; }; }, []);
+          // 图出来 / 输错清空之后, 光标回到第一格(等这一轮画完再放, 那时格子才可输入)
+          useEffect(() => { if (phase === 'ready' && !pv) focusBox(0); }, [phase, shake]);
+          useEffect(() => {
+            if (phase !== 'ready' || pv) return undefined;
+            const id = setInterval(() => { const s = Math.max(0, Math.ceil((until.current - Date.now()) / 1000)); setLeft(s); if (s <= 0) { setPhase('dead'); setMsg(t('ap.code.expired')); } }, 500);
+            return () => clearInterval(id);
+          }, [phase]);
+          useBack(onCancel, true);
+          const root = React.useRef(null);
+          useEffect(() => { const el = root.current; if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 老内核 */ } } }, [phase === 'loading']);
+          const submit = (code) => {
+            setPhase('checking'); setMsg('');
+            api('/approval/confirm', { challenge_id: ch.challenge_id, code, note: decision === 'approved' ? opinion.trim() : undefined }).then(onDone, (e) => {
+              if (e.code === 'code_wrong' || e.code === 'code_format') { setDigits(['', '', '', '']); setMsg(e.message); setShake((n) => n + 1); setPhase('ready'); }
+              else { setPhase('dead'); setMsg(e.message); }
+            });
+          };
+          const put = (i, raw) => {
+            let d = String(raw).replace(/\D/g, '');
+            // 格子里已有一位又敲了一位: 取新敲的那一位
+            if (digits[i] && d.length === 2) d = d[0] === digits[i] ? d[1] : d[0];
+            const next = digits.slice();
+            if (!d) { next[i] = ''; setDigits(next); return; }
+            d.split('').slice(0, 4 - i).forEach((c, k) => { next[i + k] = c; }); // 一次进来几位(粘贴): 从这一格往后依次填
+            setDigits(next);
+            if (next.every(Boolean)) submit(next.join('')); else focusBox(Math.min(3, i + d.length));
+          };
+          const onKey = (i, e) => {
+            if (e.key === 'Backspace' && !digits[i] && i > 0) { e.preventDefault(); const next = digits.slice(); next[i - 1] = ''; setDigits(next); focusBox(i - 1); }
+            else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); focusBox(i - 1); }
+            else if (e.key === 'ArrowRight' && i < 3) { e.preventDefault(); focusBox(i + 1); }
+          };
+          const busy = phase === 'checking', loading = phase === 'loading';
+          const clock = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+          return h('div', { ref: root, className: 'rgbsd-code rgbsd-enter', 'data-tone': decision === 'rejected' ? 'reject' : 'approve', role: 'group', 'aria-label': title },
+            h('div', { className: 'rgbsd-code-what' },
+              h('b', { className: 'rgbsd-wrap' }, title),
+              sub ? h('span', { className: 'rgbsd-sec rgbsd-wrap' }, sub) : null,
+              decision === 'approved' && phase !== 'dead' ? h('input', { className: 'rgbsd-input rgbsd-code-note', value: opinion, maxLength: 500, disabled: busy, placeholder: t('ap.opinion.ph'), 'aria-label': t('ap.opinion.ph'), onChange: (e) => setOpinion(e.target.value) }) : null),
+            phase === 'dead'
+              ? h('div', { className: 'rgbsd-code-dead', role: 'alert' },
+                h('span', { className: 'rgbsd-wrap rgbsd-warn' }, msg),
+                h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: request }, t('ap.code.again')))
+              : h('div', { className: 'rgbsd-code-enter' },
+                h('div', { className: 'rgbsd-code-img' }, ch && ch.image && !loading
+                  ? h('img', { src: ch.image, width: ch.image_width || 168, height: ch.image_height || 66, alt: t('ap.code.alt'), draggable: false })
+                  : h('span', { className: 'rgbsd-sync' }, h('i', { 'aria-hidden': true }), t('ap.code.loading'))),
+                h('div', { key: shake, className: 'rgbsd-code-boxes', 'data-shake': shake ? '' : undefined }, digits.map((d, i) => h('input', {
+                  key: i, ref: (el) => { boxes.current[i] = el; }, className: 'rgbsd-code-box', value: d, disabled: busy || loading, inputMode: 'numeric', autoComplete: 'off', maxLength: 4,
+                  'aria-label': t('ap.code.box', { n: i + 1 }), 'aria-invalid': msg ? true : undefined,
+                  onChange: (e) => put(i, e.target.value), onKeyDown: (e) => onKey(i, e), onFocus: (e) => { try { e.target.select(); } catch (er) { /* 忽略 */ } },
+                  onPaste: (e) => { const s = (e.clipboardData && e.clipboardData.getData('text')) || ''; if (/\d/.test(s)) { e.preventDefault(); put(i, s.replace(/\D/g, '').slice(0, 4)); } },
+                }))),
+                h('div', { className: 'rgbsd-code-hint', role: 'status' },
+                  busy ? h('span', { className: 'rgbsd-sync' }, h('i', { 'aria-hidden': true }), t('ap.code.checking'))
+                    : h(React.Fragment, null,
+                      h('span', { className: msg ? 'rgbsd-warn' : '' }, msg || t('ap.code.hint')),
+                      loading ? null : h('span', { className: 'rgbsd-num' }, t('ap.code.left', { t: clock })),
+                      loading ? null : h('button', { type: 'button', className: 'rgbsd-linkbtn', onClick: request }, t('ap.code.swap'))))),
+            h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-code-x', disabled: busy, onClick: onCancel }, t('ap.cancel')));
+        }
+
+        /** 一份单据的审批材料: 三个数(合计 / 让价 / 低于指导价几行) → 逐行对比 → 备注与条款 → 同项目以往报价。foot(m) = 底部的动作区, 由外面给。 */
+        function ApprovalMaterial({ t, doc, decided, onFull, foot }) {
+          const key = `apm:${apKey(doc)}`;
+          const [m, setM] = useState((PREVIEW.apMaterial && PREVIEW.apMaterial[text(doc.no)]) || snap[key] || null);
+          const [error, setError] = useState('');
+          const load = useCallback(() => { setError(''); fresh(key, () => api('/approval/material', { type: doc.type, no: doc.no }), setM, (e) => setError(e.message)); }, [key]);
+          useEffect(() => { if (!PREVIEW.apMaterial) load(); }, [load]);
+          if (!m) return h('div', { className: 'rgbsd-ap-body' }, h('h2', { className: 'rgbsd-ap-no rgbsd-num' }, text(doc.no)),
+            error ? h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')))
+              : h('div', { className: 'rgbsd-ter' }, t('loading')));
+          const gl = text(m.guide_label) === '指导价' ? t('ap.guide') : text(m.guide_label) === '报价单价' ? t('ap.guideq') : text(m.guide_label); // CRM 给的是中文叫法, 英文界面换成英文
+          const isPi = m.type === 'pi', below = arr(m.below), worst = below.reduce((a, x) => (x.pct != null && x.pct < a ? x.pct : a), 0);
+          const stat = (label, value, note, warn) => h('div', { className: 'rgbsd-ap-stat' }, h('span', null, label), h('b', { className: `rgbsd-num ${warn ? 'rgbsd-warn' : ''}` }, value), note ? h('span', { className: 'rgbsd-num' }, note) : null);
+          const state = !m.pending ? (decided ? `${t(decided.decision === 'approved' ? 'ap.done.ok' : 'ap.done.back')} · ${[text(decided.decided_by), day(decided.decided_at)].filter(Boolean).join(' · ')}`
+            : m.approval === 'approved' ? t('ap.state.approved') : m.approval === 'rejected' ? t('ap.state.rejected') : t('ap.state.gone')) : '';
+          return h('div', { className: 'rgbsd-ap-body' },
+            h('div', { className: 'rgbsd-ap-top' },
+              h('div', { className: 'rgbsd-grow' },
+                h('h2', { className: 'rgbsd-ap-no rgbsd-num rgbsd-wrap' }, text(m.no), m.version > 1 ? h('span', { className: 'rgbsd-ter' }, ` V${m.version}`) : null,
+                  h('span', { className: 'rgbsd-badge rgbsd-t-d' }, t(isPi ? 'appr.pi' : 'appr.quote')),
+                  !m.pending ? h('span', { className: `rgbsd-badge rgbsd-t-${m.approval === 'approved' ? 'ok' : m.approval === 'rejected' ? 'b' : 'd'}` }, t(m.approval === 'approved' ? 'ap.done.ok' : m.approval === 'rejected' ? 'ap.done.back' : 'ap.state.goneShort')) : null),
+                h('p', { className: 'rgbsd-wrap' }, h('b', null, text(m.customer)), [text(m.project), text(m.title)].filter(Boolean).map((x) => ` · ${x}`).join('')),
+                h('p', { className: 'rgbsd-ter rgbsd-wrap' }, t('ap.by', { who: text(m.created_by), date: day(m.created_at) }))),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => onFull({ no: text(m.no), type: m.type }) }, h(Icon, { name: isPi ? 'pi' : 'quote', size: 14 }), t('ap.full'))),
+            h('div', { className: 'rgbsd-ap-stats' },
+              stat(t('doc.total'), money2(m.total_usd), m.gap_usd ? t('ap.total.base', { base: gl, v: money2(Number(m.total_usd) + Number(m.gap_usd)) }) : ''),
+              stat(t('ap.gap', { base: gl }), m.gap_usd ? money2(m.gap_usd) : '—', m.gap_usd && m.gap_pct != null ? t('ap.gap.pct', { n: m.gap_pct, base: gl }) : t('ap.gap.none'), !!m.gap_usd),
+              isPi && m.discount_usd ? stat(t('doc.discount'), money2(m.discount_usd), text(m.discount_note), true)
+                : stat(t('ap.lines', { base: gl }), t('ap.lines.n', { n: m.below_total || 0 }), worst < 0 ? t('ap.lines.worst', { n: Math.abs(worst) }) : '', !!m.below_total)),
+            m.block_reason ? h('div', { className: 'rgbsd-banner rgbsd-wrap', role: 'alert', style: { margin: '0 0 12px' } }, text(m.block_reason)) : null,
+            m.warranty_over ? h('div', { className: 'rgbsd-ap-flag rgbsd-warn' }, h(Icon, { name: 'warn', size: 14 }), t('ap.warranty', { w: text(m.warranty) })) : null,
+            below.length ? h('div', { className: 'rgbsd-ap-tw' }, h('table', { className: 'rgbsd-apt' },
+              h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l' }, t('ap.col.item')), h('th', null, t('ap.col.qty')), h('th', null, gl), h('th', null, t('ap.col.price')), h('th', null, t('ap.col.diff')), h('th', null, t('ap.col.gap')))),
+              h('tbody', null, below.map((x, i) => h('tr', { key: i },
+                h('td', { className: 'rgbsd-pt-l' }, text(x.label)),
+                h('td', { 'data-l': t('ap.col.qty') }, `${Number(x.qty).toLocaleString('en-US')} ${text(x.unit)}`),
+                h('td', { className: 'rgbsd-ter', 'data-l': gl }, money2(x.guide)),
+                h('td', { 'data-l': t('ap.col.price') }, h('b', null, money2(x.price))),
+                h('td', { className: 'rgbsd-warn', 'data-l': t('ap.col.diff') }, x.pct != null ? `${x.pct}%` : '—'),
+                h('td', { className: 'rgbsd-warn', 'data-l': t('ap.col.gap') }, x.gap != null ? `−${money2(x.gap)}` : '—')))))) : null,
+            h('dl', { className: 'rgbsd-cd-kv rgbsd-ap-kv' },
+              [h('dt', { key: 'n-t' }, t('ap.note')), h('dd', { key: 'n-d', className: m.note ? 'rgbsd-wrap' : 'rgbsd-ter' }, text(m.note) || t('ap.note.none'))],
+              arr(m.terms).length ? [h('dt', { key: 't-t' }, t('doc.terms')), h('dd', { key: 't-d' }, arr(m.terms).map(text).join(' · '))] : null,
+              m.approval_note && !m.pending ? [h('dt', { key: 'a-t' }, t('ap.opinion')), h('dd', { key: 'a-d', className: 'rgbsd-wrap' }, text(m.approval_note))] : null,
+              arr(m.history).length ? [h('dt', { key: 'h-t' }, t('ap.history', { of: ({ 客户: t('ap.of.customer'), 项目: t('ap.of.project') })[text(m.history_of)] || text(m.history_of) })), h('dd', { key: 'h-d' }, arr(m.history).map((x, i) => h('div', { key: i, className: 'rgbsd-ap-h' },
+                h('span', { className: 'rgbsd-num' }, text(x.no)), h('span', { className: 'rgbsd-num' }, money2(x.total_usd)), h('span', { className: x.below ? 'rgbsd-warn' : 'rgbsd-ter' }, [text(x.status), x.below ? t('appr.below') : ''].filter(Boolean).join(' · ')), h('span', { className: 'rgbsd-ter rgbsd-num' }, day(x.date)))))] : null),
+            !m.pending ? h('div', { className: 'rgbsd-ap-foot' }, h('span', { className: 'rgbsd-sec rgbsd-wrap rgbsd-grow' }, state), webUrl(m.url) ? h(OpenLink, { url: m.url, t }) : null) : foot(m));
+        }
+
+        /** 审批面板: 左边清单(待审批 / 已处理), 右边摆着选中那一份的材料, 底部就地批准 / 退回。窄屏先看清单, 点一份进材料。 */
+        function ApprovalsView({ t }) {
+          const pf = useStore(pageFocus);
+          const [data, setData] = useState(PREVIEW.approvalsPage || snap.approvals || null);
+          const [error, setError] = useState('');
+          const [tab, setTab] = useState(PREVIEW.apTab || 'wait');
+          const [sel, setSel] = useState(PREVIEW.apSel || null);       // 右边摆着的那一份 { type, no }
+          const [open, setOpen] = useState(!!PREVIEW.apOpen);          // 窄屏: 是不是进到了材料那一层
+          const [picked, setPicked] = useState(PREVIEW.apPicked || {}); // 勾了要一起批的
+          const [act, setAct] = useState(PREVIEW.apAct || null);       // null | { mode: 'approved' | 'reason' | 'rejected', batch, note }
+          const [flash, setFlash] = useState(PREVIEW.apFlash || null);
+          const [full, setFull] = useState(PREVIEW.apFull || null);    // 整份单据
+          const load = useCallback(() => { setError(''); fresh('approvals', () => api('/approvals'), setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.approvalsPage) load(); }, [load]);
+          const wait = arr(data && data.pending && data.pending.items), done = arr(data && data.recent && data.recent.items);
+          const list = tab === 'done' ? done : wait;
+          // 从别处带着「开到哪一份」进来(首页的待审批、对话里的卡片)
+          useEffect(() => {
+            if (!pf || pf.view !== 'approvals') return;
+            if (pf.no) { setTab('wait'); setSel({ type: pf.type === 'pi' ? 'pi' : 'quote', no: text(pf.no) }); setOpen(true); setAct(pf.wish === 'rejected' ? { mode: 'reason', note: text(pf.note) } : pf.wish === 'approved' ? { mode: 'approved', note: text(pf.note) } : null); }
+            pageFocus.set(null);
+          }, [pf]);
+          // 没选中哪一份时, 右边先摆第一份(只是摆出来看; 窄屏不因此跳进材料)
+          useEffect(() => { if (!sel && list[0] && !(pf && pf.view === 'approvals')) setSel({ type: list[0].type, no: text(list[0].no) }); }, [data, tab]);
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          const pickedList = wait.filter((x) => picked[apKey(x)]);
+          const pickedSum = pickedList.reduce((a, x) => a + Number(x.total_usd || 0), 0);
+          const batch = !!(act && act.batch);
+          const flags = (x) => [x.has_placeholder ? h('span', { key: 'a', className: 'rgbsd-err' }, t('appr.ask')) : null,
+            x.discount_usd ? h('span', { key: 'd', className: 'rgbsd-warn rgbsd-num' }, t('appr.discount', { n: x.discount_usd })) : x.below_guide ? h('span', { key: 'b', className: 'rgbsd-warn' }, t('appr.below')) : null];
+          const pick = (x) => { setSel({ type: x.type, no: text(x.no) }); setOpen(true); setAct(null); };
+          const finish = (r) => {
+            const ok = new Set(arr(r.done).map(apKey));
+            const rest = wait.filter((x) => !ok.has(apKey(x)));
+            ok.forEach((k) => { delete snap[`apm:${k}`]; });
+            const next = { ...data, pending: { ...(data.pending || {}), items: rest, total: rest.length } };
+            snap.approvals = next; setData(next);
+            setFlash(r); setAct(null); setPicked({}); setOpen(false);
+            setSel(rest[0] ? { type: rest[0].type, no: text(rest[0].no) } : null);
+            if (!PREVIEW.approvalsPage) { load(); loadConn(true); }
+          };
+          const strip = (items, decision, note, title, sub) => h(CodeStrip, { key: `${decision}:${items.map(apKey).join(',')}:${note || ''}`, t, items, decision, note, title, sub, onDone: finish, onCancel: () => setAct(null) });
+          const foot = (m) => {
+            const item = { type: m.type, no: text(m.no) }, name = `${t(m.type === 'pi' ? 'appr.pi' : 'appr.quote')} ${text(m.no)}`;
+            if (act && !act.batch && act.mode === 'approved' && m.can_approve) return strip([item], 'approved', act.note, t('ap.do.approve', { name }), t('ap.do.approve.sub', { total: money2(m.total_usd) }));
+            if (act && !act.batch && act.mode === 'rejected') return strip([item], 'rejected', act.note, t('ap.do.reject', { name }), t('ap.do.reject.sub', { note: text(act.note) }));
+            if (act && !act.batch && act.mode === 'reason') return h(RejectReason, { t, name, note: act.note, onNext: (note) => setAct({ mode: 'rejected', note }), onCancel: () => setAct(null) });
+            return h('div', { className: 'rgbsd-ap-foot' },
+              h('span', { className: 'rgbsd-ter rgbsd-wrap rgbsd-grow' }, t('ap.foot.note')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => setAct({ mode: 'reason', note: '' }) }, t('appr.reject')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: !m.can_approve, title: m.can_approve ? undefined : text(m.block_reason), onClick: () => setAct({ mode: 'approved' }) }, h(Icon, { name: 'approve', size: 15 }), t('appr.approve')));
+          };
+          const row = (x) => {
+            const k = apKey(x), on = !batch && sel && apKey(sel) === k;
+            return h('div', { key: k, className: 'rgbsd-ap-row', 'data-on': on ? '' : undefined },
+              tab === 'wait' ? h('input', { type: 'checkbox', className: 'rgbsd-ap-ck', checked: !!picked[k], disabled: !!x.has_placeholder, title: x.has_placeholder ? t('ap.ck.no') : t('ap.ck'), 'aria-label': `${t('ap.ck')} ${text(x.no)}`, onChange: (e) => { setPicked((p) => { const n = { ...p }; if (e.target.checked) n[k] = true; else delete n[k]; return n; }); if (batch) setAct(null); } }) : null,
+              h('button', { type: 'button', className: 'rgbsd-ap-rowb', 'aria-current': on ? 'true' : undefined, onClick: () => pick(x) },
+                h('span', { className: 'rgbsd-ap-r1' },
+                  h('span', { className: 'rgbsd-badge rgbsd-t-d' }, t(x.type === 'pi' ? 'appr.pi' : 'appr.quote')),
+                  h('b', { className: 'rgbsd-one rgbsd-grow' }, text(x.customer)),
+                  h('span', { className: 'rgbsd-num', style: { fontWeight: 600, flex: 'none' } }, usd0(x.total_usd))),
+                h('span', { className: 'rgbsd-ap-r2' },
+                  h('span', { className: 'rgbsd-one rgbsd-grow rgbsd-num' }, [text(x.no), text(x.created_by)].filter(Boolean).join(' · ')),
+                  tab === 'done' ? h('span', { className: `rgbsd-badge rgbsd-t-${x.decision === 'approved' ? 'ok' : 'b'}` }, t(x.decision === 'approved' ? 'ap.done.ok' : 'ap.done.back')) : flags(x),
+                  h('span', { className: 'rgbsd-ter rgbsd-num', style: { flex: 'none' } }, day(tab === 'done' ? x.decided_at : x.created_at)))));
+          };
+          const decided = tab === 'done' && sel ? done.find((x) => apKey(x) === apKey(sel)) : null;
+          return h(React.Fragment, null,
+            full ? h(DocDetail, { key: `${full.type}:${full.no}`, t, no: full.no, type: full.type, backLabel: t('nav.approvals'), onBack: () => setFull(null), onOpen: setFull }) : null,
+            h('div', { className: 'rgbsd-enter', style: full ? { display: 'none' } : undefined },
+              h(PageHead, { title: t('nav.approvals'), note: t('ap.note.page') },
+                webUrl(data.pending && data.pending.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: data.pending.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+              flash ? h('div', { className: `rgbsd-update rgbsd-ap-flash ${arr(flash.failed).length ? '' : 'rgbsd-ap-ok'}`, role: 'status' },
+                h(Icon, { name: arr(flash.failed).length ? 'warn' : 'done', size: 16 }),
+                h('span', { className: 'rgbsd-wrap rgbsd-grow' },
+                  arr(flash.done).length ? h('b', null, t(flash.decision === 'rejected' ? 'ap.flash.back' : 'ap.flash.ok', { n: arr(flash.done).length })) : null,
+                  arr(flash.done).length ? h('span', { className: 'rgbsd-sec rgbsd-num' }, ` ${arr(flash.done).map((x) => text(x.no)).join('、')}`) : null,
+                  arr(flash.failed).map((x, i) => h('span', { key: i, className: 'rgbsd-warn', style: { display: 'block' } }, t('ap.flash.fail', { no: text(x.no), reason: text(x.reason) })))),
+                h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => setFlash(null) }, t('ap.flash.x'))) : null,
+              h('div', { className: 'rgbsd-ap', 'data-open': open ? '' : undefined },
+                h('section', { className: 'rgbsd-panel rgbsd-ap-list' },
+                  h('div', { className: 'rgbsd-panel-top' },
+                    h(Seg, { value: tab, onPick: (v) => { setTab(v); setSel(null); setAct(null); setOpen(false); }, options: [{ value: 'wait', label: t('ap.tab.wait', { n: wait.length }) }, { value: 'done', label: t('ap.tab.done') }] })),
+                  list.length ? h(Paged, { key: tab, className: 'rgbsd-ap-rows', size: 7 }, list.map(row))
+                    : h('div', { className: 'rgbsd-ap-empty' }, h(Icon, { name: tab === 'done' ? 'history' : 'done', size: 22 }), h('span', null, t(tab === 'done' ? 'ap.empty.done' : 'appr.empty'))),
+                  tab === 'wait' && pickedList.length ? h('div', { className: 'rgbsd-ap-batch' },
+                    h('span', { className: 'rgbsd-grow rgbsd-num' }, t('ap.batch.n', { n: pickedList.length, total: money2(pickedSum) })),
+                    h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => { setPicked({}); if (batch) setAct(null); } }, t('ap.batch.clear')),
+                    h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => { setAct({ mode: 'approved', batch: true }); setOpen(true); } }, t('ap.batch.go'))) : null),
+                h('section', { className: 'rgbsd-panel rgbsd-ap-main' },
+                  h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-back rgbsd-ap-up', onClick: () => { setOpen(false); setAct(null); } }, h('span', { 'aria-hidden': true }, '‹'), t('ap.up')),
+                  batch ? h('div', { className: 'rgbsd-ap-body' },
+                    h('h2', { className: 'rgbsd-ap-no' }, t('ap.batch.title', { n: pickedList.length })),
+                    h('p', { className: 'rgbsd-ter', style: { margin: '2px 0 10px', fontSize: 12 } }, t('ap.batch.note')),
+                    h('div', { className: 'rgbsd-ap-tw' }, h('table', { className: 'rgbsd-apt' },
+                      h('tbody', null, pickedList.map((x) => h('tr', { key: apKey(x) },
+                        h('td', { className: 'rgbsd-pt-l' }, h('b', null, text(x.customer)), h('span', { className: 'rgbsd-ter rgbsd-num', style: { display: 'block', fontSize: 12 } }, [t(x.type === 'pi' ? 'appr.pi' : 'appr.quote'), text(x.no), text(x.created_by)].join(' · '))),
+                        h('td', { className: 'rgbsd-pt-l' }, flags(x)),
+                        h('td', null, h('b', null, money2(x.total_usd)))))))),
+                    strip(pickedList.map((x) => ({ type: x.type, no: text(x.no) })), 'approved', '', t('ap.batch.do', { n: pickedList.length }), t('ap.do.approve.sub', { total: money2(pickedSum) })))
+                    : sel ? h(ApprovalMaterial, { key: apKey(sel), t, doc: sel, decided, onFull: setFull, foot })
+                      : h('div', { className: 'rgbsd-ap-empty' }, h(Icon, { name: 'approve', size: 22 }), h('span', null, t(tab === 'done' ? 'ap.empty.done' : 'appr.empty')))))));
+        }
+        /** 退回: 先写原因(业务会看到), 再去输验证码。 */
+        function RejectReason({ t, name, note, onNext, onCancel }) {
+          const [v, setV] = useState(text(note));
+          useBack(onCancel, true);
+          const ok = v.trim().length > 0;
+          return h('div', { className: 'rgbsd-code rgbsd-enter', 'data-tone': 'reject' },
+            h('div', { className: 'rgbsd-code-what', style: { gridColumn: '1 / -1' } },
+              h('b', { className: 'rgbsd-wrap' }, t('ap.do.reject', { name })),
+              h('textarea', { className: 'rgbsd-input rgbsd-code-reason', value: v, maxLength: 500, autoFocus: true, rows: 2, placeholder: t('ap.reason.ph'), 'aria-label': t('ap.reason.ph'), onChange: (e) => setV(e.target.value), onKeyDown: (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && ok) onNext(v.trim()); } })),
+            h('div', { className: 'rgbsd-code-acts' },
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: onCancel }, t('ap.cancel')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: !ok, onClick: () => onNext(v.trim()) }, t('ap.reason.next'))));
+        }
+
+        // ---------- 老板端: 销售数据 ----------
+        /** 每月询盘: 一个系列的柱图。只在最高的那个月和当月上面标数字, 其余鼠标停留 / 键盘聚焦时看; 还没到的月份留空。 */
+        function MonthBars({ t, trend }) {
+          const years = arr(trend.years);
+          const [year, setYear] = useState(text(trend.year));
+          const vals = arr((trend.by_year || {})[year]).length ? (trend.by_year || {})[year] : new Array(12).fill(0);
+          const max = Math.max(1, ...vals), total = vals.reduce((a, n) => a + n, 0);
+          const cur = year === text(trend.year) ? Number(trend.month) : 12;
+          const peak = vals.indexOf(Math.max(...vals));
+          return h(Panel, { title: t('bs.trend'), icon: 'inbox', count: t('bs.trend.total', { n: total }), extra: years.length > 1 ? h(Seg, { value: year, onPick: setYear, options: years.map((y) => ({ value: y, label: y })) }) : null },
+            h('div', { className: 'rgbsd-bars', role: 'list', 'aria-label': t('bs.trend') }, vals.map((n, i) => {
+              const future = i + 1 > cur, label = t('bs.trend.tip', { m: i + 1, n });
+              return h('div', { key: i, className: 'rgbsd-bar', role: 'listitem', tabIndex: future ? -1 : 0, 'aria-label': future ? t('bs.trend.future', { m: i + 1 }) : label, 'data-tip': future ? undefined : label, 'data-now': i + 1 === cur && year === text(trend.year) ? '' : undefined },
+                h('span', { className: 'rgbsd-bar-v rgbsd-num' }, !future && n > 0 && (i === peak || i + 1 === cur) ? n : ''),
+                h('i', { className: 'rgbsd-bar-f', style: future || !n ? { height: 0 } : { '--p': (n / max).toFixed(4) } }),
+                h('span', { className: 'rgbsd-bar-x rgbsd-num' }, i + 1));
+            })),
+            h('div', { className: 'rgbsd-ter', style: { fontSize: 11, marginTop: 6 } }, `${t('bs.trend.note')}${trend.no_date ? t('bs.trend.nodate', { n: trend.no_date }) : ''}`));
+        }
+        function BossSalesView({ t }) {
+          const [data, setData] = useState(PREVIEW.bossSales || snap.bsales || null);
+          const [error, setError] = useState('');
+          const load = useCallback(() => { setError(''); fresh('bsales', () => api('/boss/sales'), setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.bossSales) load(); }, [load]);
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          const k = data.kpis || {}, wk = data.week || {};
+          const week = (n, key) => (n > 0 ? t(key, { n }) : t('bs.week.none'));
+          const tile = (label, icon, value, note, small) => h('div', { className: 'rgbsd-kpi rgbsd-kpi-flat' },
+            h('span', { className: 'rgbsd-kpi-l' }, label, h(Icon, { name: icon, size: 16 })),
+            small ? h('div', { className: 'rgbsd-kpi-money rgbsd-num' }, arr(value).length ? arr(value).map((x, i) => h('b', { key: i }, x)) : h('b', { className: 'rgbsd-zero' }, '—')) : h('b', { className: value ? '' : 'rgbsd-zero' }, value || 0),
+            h('span', { className: 'rgbsd-kpi-n' }, note));
+          const meter = (label, n, d) => { const p = d > 0 ? Math.round((n / d) * 100) : 0; return h('div', { className: 'rgbsd-meter' },
+            h('div', { className: 'rgbsd-meter-t' }, h('span', null, label), h('b', { className: 'rgbsd-num' }, `${p}%`), h('span', { className: 'rgbsd-ter rgbsd-num' }, `${n} / ${d}`)),
+            h('div', { className: 'rgbsd-meter-b', role: 'img', 'aria-label': `${label} ${p}%` }, h('i', { style: { width: `${p}%` } }))); };
+          const regions = arr(data.regions);
+          const money = (rows) => (arr(rows).length ? curLines(rows).map((x, i) => h('span', { key: i, style: { display: 'block' } }, x)) : h('span', { className: 'rgbsd-pt-na' }, '—'));
+          return h('div', { className: 'rgbsd-enter' },
+            h(PageHead, { title: t('nav.bsales'), note: t('bs.note', { date: text(data.as_of) }) },
+              webUrl(data.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: data.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            h('div', { className: 'rgbsd-kpis' },
+              tile(t('bs.open'), 'project', k.open, week(wk.open, 'bs.week.new')),
+              tile(t('bs.a'), 'follow', k.a, week(wk.a, 'bs.week.new')),
+              tile(t('bs.won'), 'done', k.won, `${t('bs.rate', { n: k.win_rate == null ? '—' : k.win_rate })} · ${week(wk.won, 'bs.week.won')}`),
+              tile(t('bs.pipe'), 'price', curLines(data.pipeline), t('bs.pipe.note'), true),
+              tile(t('bs.wonAmt'), 'pi', curLines(data.won_amount), t('bs.cur.note'), true)),
+            h('div', { className: 'rgbsd-bs2' },
+              h(Panel, { title: t('bs.funnel'), icon: 'approve', count: t('bs.funnel.total', { n: k.total || 0 }) },
+                h('div', { className: 'rgbsd-meters' }, meter(t('bs.quoted'), k.quoted || 0, k.total || 0), meter(t('bs.drawing'), k.has_drawing || 0, k.total || 0), meter(t('bs.wonRate'), k.won || 0, k.total || 0)),
+                h('div', { className: 'rgbsd-ter', style: { fontSize: 11, marginTop: 8 } }, t('bs.funnel.note', { paused: k.paused || 0, lost: k.lost || 0 }))),
+              data.trend ? h(MonthBars, { t, trend: data.trend }) : null),
+            h('div', { className: 'rgbsd-panel-top', style: { margin: '18px 2px 8px' } }, h(Icon, { name: 'customer', size: 16, className: 'rgbsd-panel-ic' }), h('h2', { className: 'rgbsd-panel-h' }, t('bs.regions')), h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('bs.cur.note'))),
+            h('div', { className: 'rgbsd-pt-wrap rgbsd-pt-auto' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat rgbsd-pt-cards' },
+              h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l' }, t('bs.col.region')), h('th', null, t('bs.col.total')), h('th', null, t('bs.open')), h('th', null, t('bs.quoted')), h('th', null, t('bs.col.todo')), h('th', null, t('bs.drawing')), h('th', null, t('bs.won')), h('th', null, t('bs.col.lost')), h('th', null, t('bs.col.rate')), h('th', null, t('bs.pipe')), h('th', null, t('bs.wonAmt')))),
+              h('tbody', null, regions.map((r) => h('tr', { key: r.region, style: r.total ? undefined : { opacity: .5 } },
+                h('td', { className: 'rgbsd-pt-l' }, h('b', null, text(r.region))),
+                h('td', { className: 'rgbsd-pt-main', 'data-l': t('bs.col.total') }, r.total), h('td', { 'data-l': t('bs.open') }, r.open), h('td', { 'data-l': t('bs.quoted') }, r.quoted), h('td', { 'data-l': t('bs.col.todo') }, r.pending_quote), h('td', { 'data-l': t('bs.drawing') }, r.has_drawing),
+                h('td', { className: r.won ? 'rgbsd-pt-main' : '', 'data-l': t('bs.won') }, r.won), h('td', { 'data-l': t('bs.col.lost') }, r.lost),
+                h('td', { 'data-l': t('bs.col.rate') }, r.win_rate == null ? h('span', { className: 'rgbsd-pt-na' }, '—') : `${r.win_rate}%`),
+                h('td', { className: 'rgbsd-pt-money', 'data-l': t('bs.pipe') }, money(r.pipeline)), h('td', { className: 'rgbsd-pt-money', 'data-l': t('bs.wonAmt') }, money(r.won_amount))))))));
+        }
+
+        // ---------- 老板端: A 级项目更新 ----------
+        function BossUpdatesView({ t }) {
+          const [data, setData] = useState(PREVIEW.bossUpdates || snap.aupdates || null);
+          const [error, setError] = useState('');
+          const [tab, setTab] = useState(PREVIEW.buTab || '');
+          const [q, setQ] = useState('');
+          const [sel, setSel] = useState(PREVIEW.buSel || null);
+          const load = useCallback(() => { setError(''); fresh('aupdates', () => api('/boss/updates'), setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.bossUpdates) load(); }, [load]);
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          const items = arr(data.items), unread = items.filter((x) => x.unread), stale = items.filter((x) => x.stale);
+          const cur = tab || (unread.length ? 'unread' : 'all'); // 有新进展就先看新进展, 没有就看全部
+          const word = q.trim().toLowerCase();
+          const has = (...parts) => !word || word.split(/\s+/).every((w) => parts.join(' ').toLowerCase().includes(w));
+          const rows = (cur === 'unread' ? unread : cur === 'stale' ? stale : items).filter((x) => has(x.customer, x.project, x.owner, x.region, x.last_note));
+          const open = (x) => {
+            setSel({ id: x.customer_id, name: x.customer, focus: x.project_id });
+            if (!x.unread || PREVIEW.bossUpdates) return;
+            // 点开 = 看过: 与 CRM 网页点开项目一样, 红点一起消
+            api('/boss/seen', { project_id: x.project_id }).then(() => {
+              const next = { ...data, unread: Math.max(0, (data.unread || 0) - 1), items: items.map((y) => (y.project_id === x.project_id ? { ...y, unread: false } : y)) };
+              snap.aupdates = next; setData(next); loadConn(true);
+            }, () => {});
+          };
+          return h(React.Fragment, null, sel ? h(CustomerDetail, { key: `${sel.id}:${sel.focus}`, t, id: sel.id, name: sel.name, focus: sel.focus, backLabel: t('nav.aupdates'), onBack: () => setSel(null) }) : null, h('div', { className: 'rgbsd-enter', style: sel ? { display: 'none' } : undefined },
+            h(PageHead, { title: t('nav.aupdates'), note: t('bu.note') },
+              webUrl(data.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: data.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            h('div', { className: 'rgbsd-tb' },
+              h(Seg, { value: cur, onPick: setTab, options: [{ value: 'unread', label: t('bu.tab.unread', { n: unread.length }) }, { value: 'stale', label: t('bu.tab.stale', { n: stale.length }) }, { value: 'all', label: t('bu.tab.all', { n: items.length }) }] }),
+              h('span', { className: 'rgbsd-grow' }),
+              h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('bu.ph'), 'aria-label': t('bu.ph'), onChange: (e) => setQ(e.target.value) })),
+            rows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat rgbsd-pt-cards' },
+              h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('cp.project')), h('th', { className: 'rgbsd-pt-l' }, t('bu.col.owner')), h('th', { className: 'rgbsd-pt-l' }, t('bu.col.last')), h('th', null, t('bu.col.gap')), h('th', null, t('bu.col.amount')), h('th', null, t('bu.col.prob')))),
+              h(Paged, { as: 'tbody', key: `${cur}|${word}`, size: 10 }, rows.map((x) => clickRow(x.project_id, () => open(x), [
+                h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 220 } }, h('span', { className: 'rgbsd-newrow' }, h('b', null, text(x.customer)), x.unread ? h('span', { className: 'rgbsd-new', role: 'img', title: t('bu.unread'), 'aria-label': t('bu.unread') }) : null)),
+                h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 220 } }, text(x.project)),
+                h('td', { key: 'o', className: 'rgbsd-pt-l', 'data-l': t('bu.col.owner') }, [text(x.owner) || t('bi.unowned'), text(x.region)].filter(Boolean).join(' · ')),
+                h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-two' }, x.last_date ? h(React.Fragment, null, h('b', { className: 'rgbsd-num', style: { fontWeight: 600 } }, day(x.last_date)), h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, text(x.last_note))) : h('span', { className: 'rgbsd-ter' }, t('bu.nolog'))),
+                h('td', { key: 'g', className: x.stale ? 'rgbsd-warn' : '', 'data-l': t('bu.col.gap') }, x.days_since == null ? '—' : t('inq.days', { n: x.days_since })),
+                h('td', { key: 'a', 'data-l': t('bu.col.amount') }, x.amount ? `${text(x.currency)} ${Number(x.amount).toLocaleString('en-US')}` : h('span', { className: 'rgbsd-pt-na' }, '—')),
+                h('td', { key: 'w', 'data-l': t('bu.col.prob') }, x.win_prob == null ? h('span', { className: 'rgbsd-pt-na' }, '—') : `${x.win_prob}%`)]))))) : h(Blank, null, t(cur === 'unread' ? 'bu.none.unread' : 'hl.none'))));
+        }
+
+        // ---------- 老板端: 新询盘(催办 / 指派) ----------
+        function BossInquiriesView({ t }) {
+          const [data, setData] = useState(PREVIEW.bossInq || snap.binq || null);
+          const [error, setError] = useState('');
+          const [tab, setTab] = useState(PREVIEW.biTab || 'wait');
+          const [q, setQ] = useState('');
+          const [mail, setMail] = useState(null);
+          const [cust, setCust] = useState(null);
+          const [ex, setEx] = useState(PREVIEW.biEx || null); // 展开着的那一行 { key, mode: 'remind' | 'assign', note, who, pending, busy, err }
+          const [flash, setFlash] = useState(PREVIEW.biFlash || '');
+          const load = useCallback(() => { setError(''); fresh('binq', () => api('/boss/inquiries'), setData, (e) => setError(e.message)); }, []);
+          useEffect(() => { if (!PREVIEW.bossInq) load(); }, [load]);
+          if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
+          if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
+          const items = arr(data.items), people = arr(data.assignable);
+          const wait = items.filter((x) => !x.replied), unowned = items.filter((x) => x.unowned);
+          const word = q.trim().toLowerCase();
+          const has = (...parts) => !word || word.split(/\s+/).every((w) => parts.join(' ').toLowerCase().includes(w));
+          const rows = (tab === 'unowned' ? unowned : tab === 'all' ? items : wait).filter((x) => has(x.company, x.from_name, x.from_addr, x.subject, x.summary, x.spec, x.owner));
+          // 这一档在 CRM 里一共几条 / 这里拿到了几条: 拿全了就只写「共 N 条」
+          const tabHave = tab === 'unowned' ? unowned.length : tab === 'all' ? items.length : wait.length;
+          const tabTotal = Math.max(tabHave, tab === 'wait' ? Number(data.unreplied) || 0 : tab === 'all' ? Number(data.total) || 0 : 0);
+          const fail = (e) => setEx((s) => (s ? { ...s, busy: false, err: e.message } : s));
+          const after = (message) => { setEx(null); setFlash(message); load(); loadConn(true); };
+          const remind = (x) => { setEx((s) => ({ ...s, busy: true, err: '' })); api('/boss/remind', { thread_key: x.thread_key, note: text(ex.note).trim() }).then((r) => after(text(r.summary)), fail); };
+          const prepare = (x) => { setEx((s) => ({ ...s, busy: true, err: '' })); api('/boss/assign', { thread_key: x.thread_key, assignee: ex.who, note: text(ex.note).trim() }).then((p) => setEx((s) => (s ? { ...s, busy: false, pending: p } : s)), fail); };
+          const commit = () => { setEx((s) => ({ ...s, busy: true, err: '' })); api('/pending/commit', { pending_id: ex.pending.pending_id }).then((r) => after(text(r.summary)), fail); };
+          const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
+          const toggle = (x, mode) => setEx(ex && ex.key === x.thread_key && ex.mode === mode ? null : { key: x.thread_key, mode, note: '', who: '' });
+          const sub = (x) => {
+            if (!ex || ex.key !== x.thread_key) return null;
+            const name = text(x.company || x.from_name || x.from_addr);
+            const line = ex.pending && arr(ex.pending.lines).find((l) => l.from && l.to);
+            return h('tr', { key: 'sub', className: 'rgbsd-pt-sub' }, h('td', { colSpan: 7 },
+              h('div', { className: 'rgbsd-bi-form' },
+                h('b', { className: 'rgbsd-wrap' }, ex.mode === 'remind' ? t(x.reminded ? 'bi.remind.again' : 'bi.remind.title', { who: nm(x.owner), name }) : t('bi.assign.title', { name })),
+                ex.pending ? h('span', { className: 'rgbsd-sec rgbsd-wrap', style: { flexBasis: '100%' } }, [line ? `${text(line.label)}：${text(line.from)} → ${text(line.to)}` : text(ex.pending.summary), text(ex.pending.consequence)].filter(Boolean).join('。'))
+                  : h(React.Fragment, null,
+                    ex.mode === 'assign' ? h('select', { className: 'rgbsd-input rgbsd-bi-who', value: ex.who, 'aria-label': t('bi.assign.who'), disabled: ex.busy, autoFocus: true, onChange: (e) => setEx({ ...ex, who: e.target.value, err: '' }) },
+                      h('option', { value: '' }, t('bi.assign.who')), people.map((p) => h('option', { key: p.username, value: p.username }, text(p.name)))) : null,
+                    h('input', { className: 'rgbsd-input rgbsd-bi-note', value: ex.note, maxLength: 300, disabled: ex.busy, autoFocus: ex.mode === 'remind', placeholder: t('bi.note.ph'), 'aria-label': t('bi.note.ph'), onChange: (e) => setEx({ ...ex, note: e.target.value }), onKeyDown: (e) => { if (e.key === 'Enter' && ex.mode === 'remind') remind(x); else if (e.key === 'Escape') { e.preventDefault(); setEx(null); } } })),
+                ex.err ? h('span', { className: 'rgbsd-err rgbsd-wrap', role: 'alert', style: { flexBasis: '100%' } }, ex.err) : null,
+                h('span', { className: 'rgbsd-grow' }),
+                h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', disabled: ex.busy, onClick: () => setEx(null) }, t('ap.cancel')),
+                ex.mode === 'remind' ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: ex.busy, onClick: () => remind(x) }, t(ex.busy ? 'bi.sending' : 'bi.remind.go'))
+                  : ex.pending ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: ex.busy, onClick: commit }, text(ex.pending.confirm_label) || t('bi.assign.confirm'))
+                    : h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: ex.busy || !ex.who, onClick: () => prepare(x) }, t('bi.assign.next')))));
+          };
+          const layer = mail ? h(MailDetail, { key: `m${mail}`, t, id: mail, backLabel: t('nav.binq'), onBack: () => setMail(null), onMail: setMail, onCustomer: (id, name) => { setCust({ id, name }); } }) : null;
+          return h(React.Fragment, null,
+            cust ? h(CustomerDetail, { key: `c${cust.id}`, t, id: cust.id, name: cust.name, backLabel: t('md.prev'), onBack: () => setCust(null) }) : null,
+            h('div', { style: cust ? { display: 'none' } : undefined }, layer),
+            h('div', { className: 'rgbsd-enter', style: mail || cust ? { display: 'none' } : undefined },
+              h(PageHead, { title: t('nav.binq'), note: t('bi.note') },
+                webUrl(data.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: data.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+              flash ? h('div', { className: 'rgbsd-update rgbsd-ap-flash rgbsd-ap-ok', role: 'status' }, h(Icon, { name: 'done', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, flash), h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => setFlash('') }, t('ap.flash.x'))) : null,
+              h('div', { className: 'rgbsd-tb' },
+                h(Seg, { value: tab, onPick: (v) => { setTab(v); setEx(null); }, options: [{ value: 'wait', label: t('hl.inq.wait', { n: wait.length }) }, { value: 'unowned', label: t('bi.tab.unowned', { n: unowned.length }) }, { value: 'all', label: t('hl.inq.all', { n: items.length }) }] }),
+                h('span', { className: 'rgbsd-tb-note rgbsd-num' }, shownNote(t, rows.length, tabTotal, tabTotal > tabHave)),
+                h('span', { className: 'rgbsd-grow' }),
+                h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('hl.ph'), 'aria-label': t('hl.ph'), onChange: (e) => setQ(e.target.value) })),
+              rows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat rgbsd-pt-cards' },
+                h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l' }, t('hl.col.from')), h('th', { className: 'rgbsd-pt-l' }, t('hl.col.subject')), h('th', { className: 'rgbsd-pt-l' }, t('bi.col.owner')), h('th', null, t('hl.col.when')), h('th', { className: 'rgbsd-pt-l' }, t('doc.status')), h('th', { className: 'rgbsd-pt-l', colSpan: 2 }, t('bi.col.act')))),
+                h(Paged, { as: 'tbody', key: `${tab}|${word}`, size: 10 }, rows.map((x) => h(React.Fragment, { key: x.thread_key },
+                  clickRow('row', () => setMail(x.email_id), [
+                    h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, h('b', null, text(x.company || x.from_name || x.from_addr))),
+                    h('td', { key: 's', className: 'rgbsd-pt-l rgbsd-pt-two' }, h('b', { style: { fontWeight: 600 } }, subj(x.subject)), h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, [text(x.spec), text(x.summary)].filter(Boolean).join(' · '))),
+                    h('td', { key: 'o', className: `rgbsd-pt-l ${x.unowned ? 'rgbsd-warn' : ''}`, 'data-l': t('bi.col.owner') }, x.unowned ? t('bi.unowned') : nm(x.owner)),
+                    h('td', { key: 'd', 'data-l': t('hl.col.when') }, t('inq.days', { n: x.days })),
+                    h('td', { key: 'r', className: 'rgbsd-pt-l' }, h('span', { className: x.replied ? 'rgbsd-ter' : 'rgbsd-warn' }, t(x.replied ? 'inq.replied' : 'hl.inq.todo')), x.reminded ? h('span', { className: 'rgbsd-badge rgbsd-t-c', style: { marginLeft: 6 }, title: text(x.reminder_note) || undefined }, t('bi.reminded')) : null),
+                    h('td', { key: 'a', className: 'rgbsd-pt-l rgbsd-bi-acts', colSpan: 2 },
+                      h('button', { type: 'button', className: 'rgbsd-btn', disabled: !!x.unowned, title: x.unowned ? t('bi.remind.no') : undefined, onClick: stop(() => toggle(x, 'remind')), onKeyDown: (e) => e.stopPropagation() }, t(x.reminded ? 'bi.remind.more' : 'bi.remind')),
+                      h('button', { type: 'button', className: 'rgbsd-btn', onClick: stop(() => toggle(x, 'assign')), onKeyDown: (e) => e.stopPropagation() }, t('bi.assign')))]),
+                  sub(x)))))) : h(Blank, null, t('hl.none'))));
+        }
+
+        // ---------- 对话里的三张新卡: 审批材料(带「去审批」入口) / 销售数据 / A 级项目更新 ----------
+        function GoButton({ t, view, focus, label, solid }) {
+          const [miss, setMiss] = useState(false);
+          return h(React.Fragment, null,
+            h('button', { type: 'button', className: `rgbsd-btn ${solid ? 'rgbsd-btn-go' : ''}`, onClick: () => { if (!openPage(view, focus)) setMiss(true); } }, label),
+            miss ? h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('go.miss', { page: t(`nav.${view}`) })) : null);
+        }
+        function ApproveGoCard({ m, t }) {
+          const kind = t(m.type === 'pi' ? 'appr.pi' : 'appr.quote');
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' }, h('span', { className: 'rgbsd-title' }, t('ap.card.title')), h('span', { className: 'rgbsd-grow' })),
+            h('div', { className: 'rgbsd-row' },
+              h('span', { className: 'rgbsd-badge rgbsd-t-d' }, kind),
+              h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-num' }, text(m.no)),
+              h('span', { className: 'rgbsd-sec rgbsd-wrap rgbsd-grow', style: { flexBasis: 120 } }, text(m.customer)),
+              h('span', { className: 'rgbsd-num', style: { flex: 'none', fontWeight: 600 } }, usd(m.total_usd))),
+            h('div', { className: 'rgbsd-row rgbsd-ter', style: { fontSize: 12, marginTop: 2 } },
+              h('span', { className: 'rgbsd-wrap' }, [text(m.title), text(m.created_by)].filter(Boolean).join(' · ')),
+              m.below_total ? h('span', { className: 'rgbsd-warn rgbsd-num' }, t('ap.card.below', { n: m.below_total, gap: usd(m.gap_usd), pct: m.gap_pct == null ? '' : m.gap_pct })) : null,
+              m.discount_usd ? h('span', { className: 'rgbsd-warn rgbsd-num' }, t('appr.discount', { n: m.discount_usd })) : null),
+            m.block ? h('div', { className: 'rgbsd-err rgbsd-wrap', style: { fontSize: 12, marginTop: 4 } }, text(m.block)) : null,
+            h('div', { className: 'rgbsd-acts' }, m.pending
+              ? h(GoButton, { t, view: 'approvals', focus: { type: m.type, no: text(m.no), wish: m.wish, note: text(m.note) }, label: t(m.wish === 'approved' ? 'ap.card.go.ok' : m.wish === 'rejected' ? 'ap.card.go.back' : 'dd.act.approve'), solid: true })
+              : h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('ap.state.gone'))));
+        }
+        function SalesCard({ m, t }) {
+          const k = m.kpis || {}, wk = m.week || {};
+          const cell = (label, value, note) => h('div', { className: 'rgbsd-sc-cell' }, h('span', null, label), h('b', { className: 'rgbsd-num' }, value), note ? h('span', { className: 'rgbsd-num' }, note) : null);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' }, h('span', { className: 'rgbsd-title' }, t('nav.bsales')), h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12 } }, text(m.as_of)), h('span', { className: 'rgbsd-grow' }), h(OpenLink, { url: m.url, t })),
+            h('div', { className: 'rgbsd-sc' },
+              cell(t('bs.open'), k.open || 0, wk.open ? t('bs.week.new', { n: wk.open }) : ''),
+              cell(t('bs.a'), k.a || 0, wk.a ? t('bs.week.new', { n: wk.a }) : ''),
+              cell(t('bs.won'), k.won || 0, wk.won ? t('bs.week.won', { n: wk.won }) : ''),
+              cell(t('bs.col.rate'), k.win_rate == null ? '—' : `${k.win_rate}%`, '')),
+            h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-num', style: { fontSize: 12, marginTop: 6 } }, `${t('bs.pipe')} ${curLines(m.pipeline).join(' + ') || '—'} · ${t('bs.wonAmt')} ${curLines(m.won_amount).join(' + ') || '—'}`),
+            h('div', { className: 'rgbsd-acts' }, h(GoButton, { t, view: 'bsales', label: t('bs.card.go') })));
+        }
+        function AUpdatesCard({ m, t }) {
+          const items = arr(m.items);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' }, h('span', { className: 'rgbsd-title' }, t('bu.card.title', { total: m.total || 0, unread: m.unread || 0 })), h('span', { className: 'rgbsd-grow' })),
+            items.length ? h(Paged, { size: 3 }, items.map((x) => h('div', { key: x.project_id, className: 'rgbsd-static' },
+              h('div', { className: 'rgbsd-row' },
+                h('span', { className: 'rgbsd-name rgbsd-wrap' }, text(x.customer)),
+                x.unread ? h('span', { className: 'rgbsd-new', role: 'img', title: t('bu.unread'), 'aria-label': t('bu.unread') }) : null,
+                h('span', { className: 'rgbsd-sec rgbsd-wrap rgbsd-grow', style: { flexBasis: 120 } }, text(x.project)),
+                h('span', { className: `rgbsd-num ${x.stale ? 'rgbsd-warn' : 'rgbsd-ter'}`, style: { flex: 'none', fontSize: 12 } }, x.days_since == null ? '' : t('inq.days', { n: x.days_since }))),
+              h('div', { className: 'rgbsd-ter rgbsd-wrap', style: { fontSize: 12, marginTop: 2 } }, [[text(x.owner), text(x.region)].filter(Boolean).join(' · '), x.last_date ? `${day(x.last_date)} ${text(x.last_note)}` : t('bu.nolog')].filter(Boolean).join(' ｜ '))))) : h('div', { className: 'rgbsd-ter' }, t('hl.none')),
+            h('div', { className: 'rgbsd-acts' }, h(GoButton, { t, view: 'aupdates', label: t('bu.card.go') })));
+        }
+
+        /** 侧栏入口后面的数字: 待审批几份 / A 级项目几个有新进展 / 新询盘几条没回。没有就不出现。 */
+        function NavCount({ view }) {
+          const c = useStore(conn);
+          const n = ((c.status === 'ready' && c.connected && c.me && c.me.counts) || {})[{ approvals: 'approvals', aupdates: 'a_unread', binq: 'new_inquiries' }[view]] || 0;
+          return n ? h('span', { className: 'rgbsd-navn' }, n > 99 ? '99+' : n) : null;
+        }
+
         /** 侧栏会话列表里的小标记: 这段对话在办哪个客户的事(鼠标停留显示名字)。没办过客户的事就不出现。 */
         function SessionMark({ sessionId, t }) {
           const name = useStore(tags)[sessionId];
@@ -3517,7 +4524,7 @@ canvas[data-home-whale]{display:none}
           const me = c.me || {}, n = (me.counts || {}).approvals || 0, url = webUrl(me.crm_url);
           return h('div', { className: 'rgbsd-foot', 'data-rail': rail },
             url ? h('a', { className: 'rgbsd-foot-b rgbsd-foot-main', href: url, target: '_blank', rel: 'noreferrer', title: t('foot.crm'), 'aria-label': t('foot.crm') }, h(Icon, { name: 'external', size: 18 }), label(t('foot.crm'))) : null,
-            (me.can || {}).approve ? h('button', { type: 'button', className: 'rgbsd-foot-b', title: t('foot.appr.tip', { n }), 'aria-label': t('foot.appr.tip', { n }), onClick: () => startChat(sayT(t, 'home.say.approvals')) },
+            (me.can || {}).approve ? h('button', { type: 'button', className: 'rgbsd-foot-b', title: t(canCode(me) ? 'foot.appr.go' : 'foot.appr.tip', { n }), 'aria-label': t(canCode(me) ? 'foot.appr.go' : 'foot.appr.tip', { n }), onClick: () => { if (!(canCode(me) && openPage('approvals'))) startChat(sayT(t, 'home.say.approvals')); } },
               h(Icon, { name: 'approve', size: 18 }), label(t('foot.appr')), n ? h('span', { className: 'rgbsd-foot-n' }, n > 99 ? '99+' : n) : null) : null);
         }
         const FootAction = (props) => h(Boundary, null, h(FootInner, props));
@@ -3566,6 +4573,36 @@ canvas[data-home-whale]{display:none}
         PAGES.forEach(([id, view, icon], i) => {
           reg('main', { key: id }, pageOf(view));
           reg('sidebar.panellist', { id, order: 5 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
+        });
+        // v0.28: 审批 / 销售数据 / A 级项目 / 新询盘 四个入口按账号权限出现(审批人才有审批, 管理员才有后三个)。
+        // 权限要连上 CRM 才知道, 所以跟着连接状态登记 / 撤掉; 上次的结果记在本机, 下次一开就先摆出来, 不用等。
+        const SEEN_KEY = 'rgbsd.pages';
+        const lastPages = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { return []; } };
+        const allowedPage = { approvals: canCode, bsales: isBoss, aupdates: isBoss, binq: isBoss };
+        const pageOn = (view) => { const c = conn.get(); return c.status === 'ready' && !c.unreachable ? !!(c.connected && allowedPage[view](c.me)) : lastPages().includes(view); };
+        try { conn.subscribe(() => { const c = conn.get(); if (c.status !== 'ready' || c.unreachable) return; try { localStorage.setItem(SEEN_KEY, JSON.stringify(Object.keys(allowedPage).filter((v) => c.connected && allowedPage[v](c.me)))); } catch (e) { /* 存不了就每次等连接 */ } }); } catch (e) { /* 忽略 */ }
+        const regWhen = (slot, view, options, component) => {
+          try {
+            ctx.slots.inject(slot, () => {
+              let off = null;
+              const sync = () => {
+                const on = pageOn(view);
+                if (on && !off) { try { off = ctx.slots.register({ name: slot, locale: NS, ...options }, component) || (() => {}); } catch (e) { try { console.warn('[rgbs-sales-desk] slot registration failed:', slot, view, e); } catch (e2) { /* 无 console */ } } }
+                else if (!on && off) { try { off(); } catch (e) { /* 已撤 */ } off = null; }
+              };
+              sync();
+              const un = conn.subscribe(sync);
+              return () => { un(); if (off) { try { off(); } catch (e) { /* 已撤 */ } off = null; } };
+            });
+          } catch (e) {
+            try { console.warn('[rgbs-sales-desk] slot registration failed:', slot, view, e); } catch (e2) { /* 无 console */ }
+          }
+        };
+        [['approvals', 'approve'], ['bsales', 'chart'], ['aupdates', 'project'], ['binq', 'inbox']].forEach(([view, icon], i) => {
+          const id = PAGE_ID[view];
+          regWhen('main', view, { key: id }, pageOf(view));
+          regWhen('sidebar.panellist', view, { id, order: 9 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
+          if (view !== 'bsales') regWhen('sidebar.panellist.trailing', view, { id }, () => h(Boundary, null, h(NavCount, { view })));
         });
         reg('sidebar.session.row.leading', { id: 'rgbs-desk-mark' }, SessionMarkSafe);
         // chain 槽: select 返回非空就由我们来写这句提示; 优先级取小, 排在自带提示之前

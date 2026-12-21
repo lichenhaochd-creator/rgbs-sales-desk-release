@@ -189,7 +189,8 @@ export function apply(ctx) {
       const me = await meNow();
       const soft = (p) => p.then((r) => r, () => null);
       const sales = me.role !== 'inquiry';
-      const [followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals] = await Promise.all([
+      const boss = me.role === 'admin' && (me.features || []).includes('boss');
+      const [followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals, sales_data] = await Promise.all([
         sales ? soft(crm.followUps({ state: 'due', limit: 30 })) : null,
         sales ? soft(crm.followUps({ state: 'all', limit: 50 })) : null,
         sales ? soft(crm.inquiries({ limit: 20 })) : null,
@@ -200,9 +201,31 @@ export function apply(ctx) {
         sales ? soft(crm.searchCustomers('')) : null,
         soft(crm.changes({ days: 7 })),
         (me.can || {}).approve ? soft(crm.approvals()) : null,
+        boss ? soft(crm.bossSales()) : null,
       ]);
-      return { me, followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals };
+      return { me, followups, projects, inquiries, emails, review, quotes, pis, customers, changes, approvals, sales_data };
     },
+    // ---------- 审批面板(v0.28, 用户 12-21): 材料在页面里看; 批准 / 退回要照着 CRM 发来的图输 4 位验证码 ----------
+    // 这几条路由只给审批面板用: 验证码图只回给页面(浏览器), 不经过助理的工具, 助理看不到。
+    'GET /approvals': async () => {
+      const soft = (p) => p.then((r) => r, () => null);
+      const [pending, recent] = await Promise.all([crm.approvals(), soft(crm.approvalsRecent())]);
+      return { pending, recent };
+    },
+    'POST /approval/material': async (body) => crm.approvalMaterial({ type: body.type === 'pi' ? 'pi' : 'quote', no: String(body.no || '').slice(0, 40) }),
+    'POST /approval/challenge': async (body) => crm.approvalChallenge({
+      items: (Array.isArray(body.items) ? body.items : []).slice(0, 20).map((x) => ({ type: x && x.type === 'pi' ? 'pi' : 'quote', no: String((x && x.no) || '').slice(0, 40) })),
+      decision: body.decision === 'rejected' ? 'rejected' : 'approved', note: String(body.note || '').slice(0, 500) || undefined,
+    }),
+    'POST /approval/confirm': async (body) => crm.approvalConfirm({ challenge_id: Number(body.challenge_id), code: String(body.code || '').replace(/\D/g, '').slice(0, 4), note: String(body.note || '').slice(0, 500) || undefined }),
+    // ---------- 老板端(v0.28, 仅管理员; CRM 那边各接口自己把关) ----------
+    'GET /boss/sales': async () => crm.bossSales(),
+    'GET /boss/updates': async () => crm.bossUpdates({ limit: 300 }),
+    'POST /boss/seen': async (body) => crm.bossSeen({ project_id: Number(body.project_id) }),
+    'GET /boss/inquiries': async () => crm.inquiries({ limit: 100 }),
+    'POST /boss/remind': async (body) => crm.remindInquiry({ thread_key: String(body.thread_key || '').slice(0, 500), note: String(body.note || '').slice(0, 300) || undefined }),
+    // 指派新询盘: 先出确认单(不动数据), 页面上再点一次「确认指派」才提交(走原有的 /pending/commit)
+    'POST /boss/assign': async (body) => crm.prepare({ kind: 'assign_inquiry', thread_key: String(body.thread_key || '').slice(0, 500), assignee: String(body.assignee || '').slice(0, 80), note: String(body.note || '').slice(0, 500) || undefined }),
     'GET /price-table': async () => crm.priceTable(),
     // 报价与 PI 页: 最近 30 份(CRM 一次最多给 30); 带搜索词时由 CRM 去找, 能找到更早的
     'POST /docs': async (body) => {
@@ -329,7 +352,7 @@ export function apply(ctx) {
 }
 
 /** 用 POST 但只是查 / 算的路由(不改 CRM 里的东西)。 */
-const READ_POSTS = new Set(['/docs', '/pending/state', '/quote/options', '/file/open', '/update/run']);
+const READ_POSTS = new Set(['/docs', '/pending/state', '/quote/options', '/file/open', '/update/run', '/approval/material', '/approval/challenge', '/boss/assign']);
 const message = (e) => (e instanceof CrmError ? e.message : String((e && e.message) || e));
 
 async function handle(req, res, method, run) {
