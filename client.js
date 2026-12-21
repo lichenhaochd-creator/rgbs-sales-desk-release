@@ -44,8 +44,16 @@ window.__ModuleLoader__.load({
       'foot.crm': '打开 CRM', 'foot.appr': '待审批', 'foot.appr.tip': '有 {n} 份单据等你审批，点一下让助理列出来', 'foot.connect': '连接 CRM',
       'at.customers': '客户', 'at.projects': '项目', 'at.models': '型号', 'at.open': '在跟 {n} 个项目', 'slash.title': 'RGBs 业务台', 'st.log': '记跟进', 'st.log.d': '刚联系了（客户名），情况是：', 'st.today': '今天该跟谁', 'st.today.d': '今天该跟谁？',
       'nav.home': '工作台', 'nav.prices': '价格表', 'nav.docs': '报价与 PI', 'nav.customers': '客户',
-      'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行让助理调出明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
-      'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行让助理调出情况。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
+      'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行看这份单据的明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
+      'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行看这个客户的资料、项目和往来。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
+      'hl.shown': '显示 {shown} 条 · 共 {total} 条', 'hl.more': '其余的到 CRM 里看', 'hl.ph': '在这张清单里搜', 'hl.inq.wait': '未回复 {n}', 'hl.inq.all': '全部 {n}', 'hl.col.from': '来信方', 'hl.col.subject': '主题与摘要', 'hl.col.spec': '规格', 'hl.col.when': '来信', 'hl.inq.todo': '未回复', 'hl.col.type': '类型', 'hl.col.flag': '要看的点', 'hl.col.by': '建单人', 'hl.review.go': '让助理逐封确认', 'hl.none': '没有符合的', 'hl.drafts.note': '只在最近 30 份报价单里找；更早的到「报价与 PI」页搜', 'hl.col.guess': '可能的项目',
+      'md.prev': '返回', 'md.mail': '邮件', 'md.cc': '抄送', 'md.customer': '看这个客户', 'md.noBody': '（这封邮件没有正文）', 'dd.act.approve': '去审批',
+      'dd.back': '报价与 PI', 'dd.lines': '屏体与明细', 'dd.terms': '条款与状态', 'dd.buyer': '买方', 'dd.buyer.note': '印在单据上的', 'dd.company': '公司', 'dd.email': '邮箱', 'dd.phone': '电话', 'dd.approval': '审批', 'dd.lead': '交期', 'dd.warranty': '质保', 'dd.by': '建单', 'dd.version': '版本', 'dd.ver': 'V{v} · 共 {n} 版', 'dd.old': '不是最新版', 'dd.order': '整单', 'dd.warrantyOver': '质保超标准',
+      'dd.pdf': '导出 PDF', 'dd.xlsx': '导出 Excel', 'dd.exporting': '正在导出…', 'dd.act.revise': '让助理改', 'dd.act.pi': '转成 PI', 'dd.say.revise': '改一下报价 {no}', 'dd.say.revisePi': '改一下 PI {no}', 'dd.say.pi': '把报价 {no} 转成 PI',
+      'cd.back': '客户列表', 'cd.act.follow': '记跟进', 'cd.act.quote': '起草报价', 'cd.act.edit': '改资料', 'cd.say.follow': '给 {name} 记一条跟进（customer_id={id}）', 'cd.say.quote': '给 {name} 起草一份报价（customer_id={id}）', 'cd.say.edit': '改一下 {name} 的资料（customer_id={id}）',
+      'cd.info': '客户资料', 'cd.otherMail': '其他邮箱', 'cd.notes': '备注', 'cd.owner': '负责人', 'cd.projects': '项目', 'cd.tab.open': '在跟 {n}', 'cd.tab.closed': '已结束 {n}', 'cd.noClosed': '没有已结束的项目', 'cd.pick.tip': '点一下，下面的往来只看这个项目；再点一下看全部',
+      'cd.timeline': '往来', 'cd.f.all': '全部', 'cd.f.follow': '跟进', 'cd.f.mail': '邮件', 'cd.only': '只看', 'cd.only.clear': '看全部项目', 'cd.capped': '只列最近 {n} 条，更早的到 CRM 里看', 'cd.none': '没有符合的往来',
+      'cd.mail.open': '展开原文', 'cd.mail.close': '收起原文', 'cd.docs': '报价与 PI', 'cd.noQuotes': '还没有给这个客户出过报价单', 'cd.noPis': '还没有给这个客户出过 PI',
       'ph.sales': '说说要办的事；打 @ 选客户、项目或型号，打 / 看常用事项', 'ph.inquiry': '说说要办的事；打 @ 选型号，打 / 看常用事项', 'ph.off': '先连接 CRM，再让助理帮你办事',
       'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的蓝色配色（浅色、深色各一套，跟着 DSH 的外观设置走）；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
@@ -376,8 +384,16 @@ window.__ModuleLoader__.load({
       'foot.crm': 'Open CRM', 'foot.appr': 'Approvals', 'foot.appr.tip': '{n} documents are waiting for your approval — click to have the assistant list them', 'foot.connect': 'Connect CRM',
       'at.customers': 'Customers', 'at.projects': 'Projects', 'at.models': 'Models', 'at.open': '{n} open projects', 'slash.title': 'RGBs Sales Desk', 'st.log': 'Log a follow-up', 'st.log.d': 'I just contacted (customer). What happened: ', 'st.today': 'Who to follow up today', 'st.today.d': 'Who should I follow up today?',
       'nav.home': 'Today', 'nav.prices': 'Price list', 'nav.docs': 'Quotes & PIs', 'nav.customers': 'Customers',
-      'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to have the assistant pull up the details.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
-      'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to have the assistant pull up the details.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
+      'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to see the document.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
+      'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to see the customer\'s profile, projects and history.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
+      'hl.shown': '{shown} shown · {total} in total', 'hl.more': 'see the CRM for the rest', 'hl.ph': 'Search this list', 'hl.inq.wait': 'Not replied {n}', 'hl.inq.all': 'All {n}', 'hl.col.from': 'From', 'hl.col.subject': 'Subject & summary', 'hl.col.spec': 'Spec', 'hl.col.when': 'Received', 'hl.inq.todo': 'Not replied', 'hl.col.type': 'Type', 'hl.col.flag': 'Check', 'hl.col.by': 'Created by', 'hl.review.go': 'Go through them with the assistant', 'hl.none': 'Nothing matches', 'hl.drafts.note': 'Only the latest 30 quotes are searched; use the Quotes & PIs page for older ones', 'hl.col.guess': 'Likely project',
+      'md.prev': 'Back', 'md.mail': 'Email', 'md.cc': 'Cc', 'md.customer': 'View customer', 'md.noBody': '(this email has no body)', 'dd.act.approve': 'Review for approval',
+      'dd.back': 'Quotes & PIs', 'dd.lines': 'Screens & items', 'dd.terms': 'Terms & status', 'dd.buyer': 'Buyer', 'dd.buyer.note': 'as printed on the document', 'dd.company': 'Company', 'dd.email': 'Email', 'dd.phone': 'Phone', 'dd.approval': 'Approval', 'dd.lead': 'Lead time', 'dd.warranty': 'Warranty', 'dd.by': 'Created', 'dd.version': 'Version', 'dd.ver': 'V{v} · {n} versions', 'dd.old': 'not the latest', 'dd.order': 'Whole order', 'dd.warrantyOver': 'Warranty above standard',
+      'dd.pdf': 'Export PDF', 'dd.xlsx': 'Export Excel', 'dd.exporting': 'Exporting…', 'dd.act.revise': 'Ask assistant to edit', 'dd.act.pi': 'Convert to PI', 'dd.say.revise': 'Revise quote {no}', 'dd.say.revisePi': 'Revise PI {no}', 'dd.say.pi': 'Convert quote {no} to a PI',
+      'cd.back': 'Customers', 'cd.act.follow': 'Log follow-up', 'cd.act.quote': 'Draft quote', 'cd.act.edit': 'Edit profile', 'cd.say.follow': 'Log a follow-up for {name} (customer_id={id})', 'cd.say.quote': 'Draft a quote for {name} (customer_id={id})', 'cd.say.edit': 'Update the profile of {name} (customer_id={id})',
+      'cd.info': 'Profile', 'cd.otherMail': 'Other emails', 'cd.notes': 'Notes', 'cd.owner': 'Owner', 'cd.projects': 'Projects', 'cd.tab.open': 'Open {n}', 'cd.tab.closed': 'Closed {n}', 'cd.noClosed': 'No closed projects', 'cd.pick.tip': 'Click to show only this project in the history below; click again for all',
+      'cd.timeline': 'History', 'cd.f.all': 'All', 'cd.f.follow': 'Follow-ups', 'cd.f.mail': 'Emails', 'cd.only': 'Only', 'cd.only.clear': 'Show all projects', 'cd.capped': 'Latest {n} shown; see the CRM for older ones', 'cd.none': 'Nothing matches',
+      'cd.mail.open': 'Show email', 'cd.mail.close': 'Hide email', 'cd.docs': 'Quotes & PIs', 'cd.noQuotes': 'No quotes for this customer yet', 'cd.noPis': 'No PIs for this customer yet',
       'ph.sales': 'Say what you need; type @ for a customer, project or model, / for common tasks', 'ph.inquiry': 'Say what you need; type @ for a model, / for common tasks', 'ph.off': 'Connect the CRM first, then ask the assistant',
       'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs blue look (light and dark, following the app appearance). Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
@@ -933,6 +949,36 @@ canvas[data-home-whale]{display:none}
 .rgbsd-card .rgbsd-acts{flex-direction:row-reverse;justify-content:flex-start;align-items:center}
 .rgbsd-card .rgbsd-acts>:not(button):not(a){margin-right:auto}
 .rgbsd-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow-y:auto;padding:10px 12px;border-radius:var(--dsw-radius-sm,8px);background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);margin-top:8px}
+.rgbsd-back{margin:14px 0 -16px -10px;gap:4px}
+.rgbsd-dd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@container (max-width:880px){.rgbsd-dd{grid-template-columns:minmax(0,1fr)}}
+.rgbsd-dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--dsw-alias-border-l1);font-size:13px;line-height:1.5}
+.rgbsd-dl>span:first-child{min-width:0;overflow-wrap:anywhere}
+.rgbsd-dl-g{padding:12px 0 4px;border-top:1px solid var(--dsw-alias-border-l1);font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary)}
+.rgbsd-dl-g+.rgbsd-dl{border-top:0}
+.rgbsd-dl-total{font-size:15px;font-weight:600;border-top:1px solid var(--dsw-alias-border-l3)}
+.rgbsd-linkbtn{border:0;background:transparent;padding:0;font:inherit;color:var(--dsw-alias-link,var(--dsw-alias-state-business-primary));cursor:pointer;text-align:left}
+.rgbsd-linkbtn:hover{text-decoration:underline}
+.rgbsd-pt td.rgbsd-pt-two{white-space:normal;min-width:260px;max-width:420px;line-height:1.45;padding-top:8px;padding-bottom:8px}
+.rgbsd-pt td.rgbsd-pt-two>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rgbsd-cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:start}
+.rgbsd-cd-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@container (max-width:880px){.rgbsd-cd{grid-template-columns:minmax(0,1fr)}}
+.rgbsd-cd-kv{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 12px;margin:2px 0 4px;font-size:13px;line-height:1.5}
+.rgbsd-cd-kv>dt{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:19.5px}
+.rgbsd-cd-kv>dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.rgbsd-cd-person+.rgbsd-cd-person{margin-top:6px}
+.rgbsd-ev{display:grid;grid-template-columns:44px 56px minmax(0,1fr);gap:0 10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--dsw-alias-border-l1);font-size:13px;line-height:1.5}
+.rgbsd-ev:first-child{border-top:0}
+.rgbsd-ev>div{min-width:0;overflow-wrap:anywhere}
+.rgbsd-ev .rgbsd-body{max-height:320px;font-size:13px}
+.rgbsd-ev .rgbsd-acts{margin-left:-10px}
+@container (max-width:560px){.rgbsd-ev{grid-template-columns:auto minmax(0,1fr)}.rgbsd-ev>div{grid-column:1/-1;margin-top:2px}}
+.rgbsd-page .rgbsd-item[data-on]{background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:24px;padding:0 4px 0 10px;border-radius:12px;font-size:12px;background:var(--dsw-alias-interactive-bg-hover)}
+.rgbsd-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgbsd-chip>button{flex:none;border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;font:inherit;font-size:14px;line-height:1;width:20px;height:20px;border-radius:10px}
+.rgbsd-chip>button:hover{color:var(--dsw-alias-label-primary)}
 .rgbsd-todo{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 12%,transparent);border-radius:4px;padding:0 2px}
 .rgbsd-struck{text-decoration:line-through;color:var(--dsw-alias-label-tertiary)}
 @media (max-width:520px){.rgbsd-page-in{padding:20px 14px 40px}.rgbsd-tile b{font-size:20px}.rgbsd-tile{padding:10px}}
@@ -1908,6 +1954,8 @@ canvas[data-home-whale]{display:none}
               h(Btn, { label: t('mail.more', { n: Math.min(rest, 10) }), onClick: () => say(inputActions, sayT(t, 'mail.more.say', { n: offset + items.length + 1 })) })) : null);
         }
 
+        // 邮件正文里夹着的 HTML 空格记号(&nbsp; 等)换回普通字符再显示
+        const plain = (v) => text(v).replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#39;/g, "'");
         function EmailCard({ m, t, inputActions }) {
           const thread = arr(m.thread);
           return h('div', { className: 'rgbsd rgbsd-card' },
@@ -1918,7 +1966,7 @@ canvas[data-home-whale]{display:none}
             h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, [day(m.sent_at), `${t('mail.from')}：${text(m.from)}`, [m.customer ? `${m.customer}${m.filed === false ? `（${t('mail.unfiled')}）` : ''}` : '', m.project].filter(Boolean).join(' › ')].filter(Boolean).join(' · ')),
             m.to ? h('div', { className: 'rgbsd-ter rgbsd-wrap rgbsd-clamp', style: { fontSize: 12 } }, `${t('mail.to')}：${text(m.to)}`) : null,
             m.summary ? h('div', { className: 'rgbsd-wrap', style: { marginTop: 6 } }, `${t('ev.summary')}：${m.summary}`) : null,
-            h('div', { className: 'rgbsd-body' }, text(m.body)),
+            h('div', { className: 'rgbsd-body' }, plain(m.body)),
             m.truncated ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 4 } }, t('mail.truncated')) : null,
             thread.length ? h(React.Fragment, null,
               h('div', { className: 'rgbsd-label' }, t('mail.thread')),
@@ -2562,7 +2610,7 @@ canvas[data-home-whale]{display:none}
         }
         const Blank = ({ children }) => h('div', { className: 'rgbsd-ter', style: { padding: '8px 0' } }, children);
 
-        function MailPanel({ data, t, ask }) {
+        function MailPanel({ data, t, ask, go }) {
           const inq = arr(data.inquiries && data.inquiries.items), waiting = inq.filter((x) => !x.replied);
           const recent = arr(data.emails && data.emails.items), review = arr(data.review && data.review.items);
           const [tab, setTab] = useState(waiting.length ? 'wait' : 'recent');
@@ -2573,7 +2621,7 @@ canvas[data-home-whale]{display:none}
               h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12, flex: 'none' } }, day(date))),
             h('div', { className: 'rgbsd-one', style: { fontSize: 13 } }, subj(subject)),
             summary ? h('div', { className: 'rgbsd-sec rgbsd-one', style: { fontSize: 12 } }, text(summary)) : null);
-          const open = (x) => () => ask(sayT(t, 'mail.open.say', { date: day(x.sent_at), subject: subj(x.subject).slice(0, 40), id: x.email_id }));
+          const open = (x) => () => (x.email_id ? go.mail(x.email_id) : ask(sayT(t, 'mail.open.say', { date: day(x.sent_at), subject: subj(x.subject).slice(0, 40), id: x.email_id })));
           const list = tab === 'wait' ? waiting.map((x) => row(x.thread_key, text(x.company || x.from_name || x.from_addr), h('span', { className: 'rgbsd-warn', style: { fontSize: 12, flex: 'none' } }, t('inq.days', { n: x.days })), x.subject, x.summary, x.sent_at, open(x)))
             : tab === 'recent' ? recent.map((x) => row(x.email_id, text(x.customer || x.party || x.from), x.filed === false ? h('span', { className: 'rgbsd-badge rgbsd-t-d' }, t('mail.unfiled')) : null, x.subject, x.summary, x.sent_at, open(x)))
               : review.map((x) => row(x.thread_key, text(x.customer), null, x.subject, x.summary, x.sent_at, () => ask(sayT(t, 'starter.review'))));
@@ -2582,11 +2630,11 @@ canvas[data-home-whale]{display:none}
         }
 
         /** 等我审批(询价组 / 管理员): 首页直接列出概要, 点一行让助理调出明细, 批准 / 退回在对话里办(要点确认)。 */
-        function ApprovalsPanel({ data, t, ask }) {
+        function ApprovalsPanel({ data, t, go }) {
           const items = arr(data.approvals && data.approvals.items);
           const rows = items.map((x) => {
             const v = { kind: t(x.type === 'pi' ? 'appr.pi' : 'appr.quote'), no: text(x.no) };
-            return h('button', { key: `${x.type}${x.no}`, type: 'button', className: 'rgbsd-item', onClick: () => ask(sayT(t, 'appr.view.say', v)) },
+            return h('button', { key: `${x.type}${x.no}`, type: 'button', className: 'rgbsd-item', onClick: () => go.doc(v.no, x.type === 'pi' ? 'pi' : 'quote', true) },
               h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } },
                 h('span', { className: 'rgbsd-badge rgbsd-t-d', style: { flex: 'none' } }, v.kind),
                 h('span', { className: 'rgbsd-name rgbsd-one' }, text(x.customer)),
@@ -2603,7 +2651,7 @@ canvas[data-home-whale]{display:none}
             rows.length ? h(Paged, { className: 'rgbsd-list', size: 5 }, rows) : h(Blank, null, t('appr.empty')));
         }
 
-        function DocsPanel({ data, t, ask }) {
+        function DocsPanel({ data, t, go }) {
           const quotes = arr(data.quotes && data.quotes.items).filter((x) => !/作废|void/i.test(text(x.status_label)));
           const todo = quotes.filter((x) => /草稿|draft/i.test(text(x.status_label)));
           const pis = arr(data.pis && data.pis.items).filter((x) => !/作废|void/i.test(text(x.status_label)));
@@ -2613,7 +2661,7 @@ canvas[data-home-whale]{display:none}
           const rows = src.map((x) => {
             const no = x.pi_no || x.quote_no;
             const warn = /待审批|已退回|pending|rejected/i.test(text(x.approval_label)) || x.has_placeholder;
-            return h('button', { key: `${no}-${x.version}`, type: 'button', className: 'rgbsd-item', onClick: () => ask(sayT(t, 'doc.view', { no })) },
+            return h('button', { key: `${no}-${x.version}`, type: 'button', className: 'rgbsd-item', onClick: () => go.doc(text(no), x.pi_no ? 'pi' : 'quote') },
               h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } },
                 h('span', { className: 'rgbsd-name rgbsd-one' }, text(x.customer)),
                 h('span', { className: 'rgbsd-ter rgbsd-num rgbsd-one rgbsd-grow', style: { fontSize: 12 } }, `${text(no)}${x.version > 1 ? ` V${x.version}` : ''}`),
@@ -2627,15 +2675,15 @@ canvas[data-home-whale]{display:none}
             rows.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 5 }, rows) : h(Blank, null, t(`home.docs.none.${tab}`)));
         }
 
-        function WorkPanel({ data, t, ask }) {
+        function WorkPanel({ data, t, ask, go }) {
           const due = arr(data.followups && data.followups.items), all = arr(data.projects && data.projects.items), customers = arr(data.customers && data.customers.items);
           const [tab, setTab] = useState(due.length ? 'due' : 'customers');
           const tabs = [{ value: 'due', label: t('home.work.due', { n: (data.followups && data.followups.total) || due.length }) }, { value: 'projects', label: t('home.work.projects') }, { value: 'customers', label: t('home.work.customers') }];
-          const pick = (x) => ask(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id }));
+          const pick = (x) => (x.customer_id ? go.customer(x.customer_id, x.customer, x.project_id) : ask(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id })));
           const projects = [...all].sort((x, y) => (y.days_since || 0) - (x.days_since || 0));
           return h(Panel, { title: t('home.work'), icon: 'customer', tabs, tab, onTab: setTab },
             tab === 'customers'
-              ? (customers.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 6 }, customers.map((c) => h('button', { key: c.customer_id, type: 'button', className: 'rgbsd-item', onClick: () => ask(sayT(t, 'cust.view', { name: c.name, id: c.customer_id })) },
+              ? (customers.length ? h(Paged, { key: tab, className: 'rgbsd-list', size: 6 }, customers.map((c) => h('button', { key: c.customer_id, type: 'button', className: 'rgbsd-item', onClick: () => go.customer(c.customer_id, c.name) },
                 h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } },
                   h('span', { className: levelClass(c.level) }, c.level),
                   h('span', { className: 'rgbsd-name rgbsd-one rgbsd-grow' }, text(c.name)),
@@ -2752,6 +2800,19 @@ canvas[data-home-whale]{display:none}
           }, []);
           useEffect(() => { load(); }, [load]);
           const ask = (prompt) => { if (!startChat(prompt)) { setHint(t('copied')); setTimeout(() => setHint(''), 4000); } };
+          // 点一行进的下一层页面(客户 / 单据 / 邮件), 一层压一层; 首页留在原地不卸掉, 退回来各栏翻到第几页都还在
+          const [stack, setStack] = useState(PREVIEW.homeSub ? [PREVIEW.homeSub] : []);
+          const push = (x) => setStack((l) => [...l, x]), pop = () => setStack((l) => l.slice(0, -1)), swap = (x) => setStack((l) => [...l.slice(0, -1), x]);
+          const go = { list: (list) => push({ kind: 'list', list }), customer: (id, name, focus) => push({ kind: 'customer', id, name, focus }), doc: (no, type, approve) => push({ kind: 'doc', no, type, approve }), mail: (id) => push({ kind: 'mail', id }) };
+          // 每一层都留着(下面的藏起来): 从清单点进客户再退回来, 清单的搜索词和翻到第几页都还在
+          const layer = (x, i) => {
+            const backLabel = i > 0 ? t('md.prev') : t('nav.home');
+            return x.kind === 'list' ? h(HomeList, { t, kind: x.list, seed: data || {}, backLabel, onBack: pop, go })
+              : x.kind === 'customer' ? h(CustomerDetail, { t, id: x.id, name: x.name, focus: x.focus, backLabel, onBack: pop })
+                : x.kind === 'doc' ? h(DocDetail, { t, no: x.no, type: x.type, approve: x.approve, backLabel, onBack: pop, onOpen: (d) => swap({ kind: 'doc', ...d }) })
+                  : h(MailDetail, { t, id: x.id, backLabel, onBack: pop, onMail: (id) => swap({ kind: 'mail', id }), onCustomer: (id, name) => go.customer(id, name) });
+          };
+          const sub = stack.length ? stack.map((x, i) => h('div', { key: `${i}:${x.kind}:${x.list || x.id || x.no}`, style: i < stack.length - 1 ? { display: 'none' } : undefined }, layer(x, i))) : null;
           if (error) return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')));
           if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
           const who2 = data.me || me;
@@ -2762,7 +2823,7 @@ canvas[data-home-whale]{display:none}
           const now = new Date();
           const kpi = (label, n, note, onClick, icon) => h('button', { type: 'button', className: 'rgbsd-kpi', onClick },
             h('span', { className: 'rgbsd-kpi-l' }, label, icon ? h(Icon, { name: icon, size: 16 }) : null), h('b', { className: n ? '' : 'rgbsd-zero' }, n || 0), h('span', { className: 'rgbsd-kpi-n' }, note));
-          return h('div', { className: 'rgbsd-enter' },
+          return h(React.Fragment, null, sub, h('div', { className: 'rgbsd-enter', style: sub ? { display: 'none' } : undefined },
             h('div', { className: 'rgbsd-ph' },
               h('div', { className: 'rgbsd-grow' },
                 h('h1', null, t('home.title')),
@@ -2772,27 +2833,27 @@ canvas[data-home-whale]{display:none}
               h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, h(Icon, { name: 'quote', size: 15 }), t('home.say.quote'))),
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-kpis' },
-              sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => ask(sayT(t, 'starter.today')), 'follow') : null,
-              sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => ask(sayT(t, 'starter.inquiries')), 'inbox') : null,
-              sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => ask(sayT(t, 'starter.review')), 'mail') : null,
-              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals')), 'approve') : null,
-              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => ask(sayT(t, 'home.say.drafts')), 'quote'),
-              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => ask(sayT(t, 'home.say.approvals')), 'approve') : null),
+              sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => go.list('followups'), 'follow') : null,
+              sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => go.list('inquiries'), 'inbox') : null,
+              sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => go.list('review'), 'mail') : null,
+              !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.list('approvals'), 'approve') : null,
+              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote'),
+              sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.list('approvals'), 'approve') : null),
             // 左右两栏按行对齐(用户 12-17: 内容权重不变, 只理排版): 同一行两块等高、翻页条贴底; 哪一栏少一块, 它的最后一块就占满剩下的行, 两栏底边齐平
             (() => {
               const left = [
-                data.emails || data.inquiries ? h(MailPanel, { data, t, ask }) : null,
-                data.followups || data.customers ? h(WorkPanel, { data, t, ask }) : null,
-                !sales && data.approvals ? h(ApprovalsPanel, { data, t, ask }) : null,
+                data.emails || data.inquiries ? h(MailPanel, { data, t, ask, go }) : null,
+                data.followups || data.customers ? h(WorkPanel, { data, t, ask, go }) : null,
+                !sales && data.approvals ? h(ApprovalsPanel, { data, t, go }) : null,
                 sales ? null : h(ChangesPanel, { data, t })].filter(Boolean);
               const right = [
-                sales && data.approvals ? h(ApprovalsPanel, { data, t, ask }) : null,
-                data.quotes ? h(DocsPanel, { data, t, ask }) : null,
+                sales && data.approvals ? h(ApprovalsPanel, { data, t, go }) : null,
+                data.quotes ? h(DocsPanel, { data, t, go }) : null,
                 sales ? h(ChangesPanel, { data, t }) : null].filter(Boolean);
               const rows = Math.max(left.length, right.length);
               const cells = (list, side) => list.map((el, i) => h('div', { key: `${side}${i}`, className: `rgbsd-cell rgbsd-cell-${side}`, style: i === list.length - 1 && rows > list.length ? { '--rs': rows - list.length + 1 } : undefined }, el));
               return h('div', { className: 'rgbsd-cols' }, cells(left, 'l'), cells(right, 'r'));
-            })());
+            })()));
         }
 
         // 侧栏拆成四个独立入口(用户 12-17): 工作台 / 价格表 / 报价与 PI / 客户, 各是一页; 页头(标志、主题开关、连接状态)四页共用
@@ -2869,13 +2930,261 @@ canvas[data-home-whale]{display:none}
         const clickRow = (key, onClick, cells) => h('tr', { key, className: 'rgbsd-click', tabIndex: 0, role: 'button', onClick, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } }, cells);
         const useAsk = (t) => { const [hint, setHint] = useState(''); return [hint, (prompt) => { if (!startChat(prompt)) { setHint(t('copied')); setTimeout(() => setHint(''), 4000); } }]; };
 
+        // 页内「下一层」页面(客户详情、单据详情)共用: 进来回到页顶, 退回时回到原来的位置; Esc 只退最上面那一层
+        const backStack = [];
+        function useBack(onBack) {
+          const ref = React.useRef(onBack); ref.current = onBack;
+          useEffect(() => {
+            const el = document.querySelector('.rgbsd-page'), y = el ? el.scrollTop : 0;
+            if (el) el.scrollTop = 0;
+            const me = {};
+            backStack.push(me);
+            const esc = (e) => { if (e.key === 'Escape' && !e.defaultPrevented && backStack[backStack.length - 1] === me) ref.current(); };
+            window.addEventListener('keydown', esc);
+            return () => { window.removeEventListener('keydown', esc); backStack.splice(backStack.indexOf(me), 1); if (el) setTimeout(() => { el.scrollTop = y; }, 0); };
+          }, []);
+        }
+        const BackBtn = ({ label, onBack }) => h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost rgbsd-back', onClick: onBack }, h('span', { 'aria-hidden': true }, '‹'), label);
+
+        /**
+         * 单据详情页(v0.25): 一份报价单或 PI 的屏体、逐行价格、合计、条款、审批与状态、印在单据上的买方, 都在页面里看。
+         * 导出 PDF / Excel 直接在这里办(只是取文件, 不改 CRM); 要改单据、转 PI 才交给助理。onOpen: 点「来自报价 / 已转 PI」跳到那一份。
+         */
+        function DocDetail({ t, no, type, backLabel, onBack, onOpen, approve }) {
+          const isPi = type === 'pi';
+          const money = (v) => (v == null ? '' : `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`); // 单据上的钱一律两位小数
+          const key = `doc:${type}:${no}`;
+          const [m, setM] = useState((PREVIEW.docDetail && PREVIEW.docDetail[no]) || snap[key] || null);
+          const [error, setError] = useState('');
+          const [file, setFile] = useState(PREVIEW.docFile || null); // null | { busy: 'pdf' | 'xlsx' } | { error } | 文件信息
+          const [hint, ask] = useAsk(t);
+          const load = useCallback(() => { setError(''); fresh(key, () => api('/doc', { no, type }), setM, (e) => setError(e.message)); }, [key]);
+          useEffect(() => { if (!PREVIEW.docDetail) load(); }, [load]);
+          useBack(onBack);
+          const back = h(BackBtn, { label: backLabel || t('dd.back'), onBack });
+          if (!m) return h('div', { className: 'rgbsd-enter' }, back,
+            h(PageHead, { title: text(no) }),
+            error ? h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')))
+              : h('div', { className: 'rgbsd-ter' }, t('loading')));
+          const dead = /作废|void/i.test(text(m.status_label)) || m.status === 'void';
+          const warn = !dead && (/待审批|已退回|pending|rejected/i.test(text(m.approval_label)) || m.has_placeholder);
+          const screens = arr(m.screens), lines = arr(m.lines).filter((l) => l.amount || l.ask), buyer = m.buyer || null;
+          const grouped = screens.length > 1;
+          const exportFile = (format) => { setFile({ busy: format }); api('/doc/file', { no, type, format }).then(setFile, (e) => setFile({ error: e.message })); };
+          const openFile = (reveal) => api('/file/open', { path: file.path, reveal }).then(() => {}, (e) => setFile({ ...file, note: e.message }));
+          const busy = file && file.busy;
+          const dd = (label, value) => (value ? [h('dt', { key: `${label}-t` }, label), h('dd', { key: `${label}-d` }, value)] : null);
+          const link = (n, ty) => (onOpen ? h('button', { key: n, type: 'button', className: 'rgbsd-linkbtn rgbsd-num', style: { marginRight: 10 }, onClick: () => onOpen({ no: n, type: ty }) }, n) : h('span', { key: n, className: 'rgbsd-num', style: { marginRight: 10 } }, n));
+          const rows = [];
+          let last;
+          lines.forEach((l, i) => {
+            if (grouped && l.screen !== last) { last = l.screen; rows.push(h('div', { key: `g${i}`, className: 'rgbsd-dl-g' }, l.screen != null && screens[l.screen] ? text(screens[l.screen].name || screens[l.screen].model) : t('dd.order'))); }
+            rows.push(h('div', { key: i, className: 'rgbsd-dl' },
+              h('span', null, text(l.label), l.below ? h('span', { className: 'rgbsd-warn', style: { fontSize: 12, marginLeft: 6 } }, t('doc.below')) : null,
+                l.qty && l.unit_price ? h('span', { className: 'rgbsd-ter rgbsd-num', style: { display: 'block', fontSize: 12 } }, `${Number(l.qty).toLocaleString('en-US')} ${text(l.unit)} × ${money(l.unit_price)}`) : null),
+              h('span', { className: 'rgbsd-num' }, l.ask ? h('span', { className: 'rgbsd-warn' }, t('price.ask')) : money(l.amount))));
+          });
+          return h('div', { className: 'rgbsd-enter' }, back,
+            h('div', { className: 'rgbsd-ph' },
+              h('div', { className: 'rgbsd-grow' },
+                h('h1', { className: 'rgbsd-wrap rgbsd-num', style: dead ? { opacity: .6 } : undefined }, text(isPi ? m.pi_no : m.quote_no),
+                  m.version > 1 ? h('span', { className: 'rgbsd-ter', style: { marginLeft: 8, fontSize: 14, fontWeight: 400 } }, `V${m.version}`) : null,
+                  h('span', { className: `rgbsd-badge rgbsd-t-${dead ? 'd' : warn ? 'b' : 'c'}`, style: { marginLeft: 8, verticalAlign: 3 } }, dead ? text(m.status_label) : [text(m.status_label), text(m.approval_label)].filter(Boolean).join(' · '))),
+                h('p', null, [t(isPi ? 'doc.pi' : 'doc.quote'), text(m.customer), text(m.title)].filter(Boolean).join(' · '))),
+              // 从「等我审批」点进来的: 批准 / 退回要在对话里办(要点确认), 这里给入口
+              approve ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'appr.view.say', { kind: t(isPi ? 'appr.pi' : 'appr.quote'), no })) }, t('dd.act.approve')) : null,
+              h('button', { type: 'button', className: `rgbsd-btn rgbsd-btn-m ${approve ? '' : 'rgbsd-btn-solid'}`, disabled: !!busy, onClick: () => exportFile('pdf') }, busy === 'pdf' ? t('dd.exporting') : t('dd.pdf')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', disabled: !!busy, onClick: () => exportFile('xlsx') }, busy === 'xlsx' ? t('dd.exporting') : t('dd.xlsx')),
+              !dead && m.can_edit !== false && m.latest !== false ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, isPi ? 'dd.say.revisePi' : 'dd.say.revise', { no })) }, t('dd.act.revise')) : null,
+              !dead && !isPi && m.latest !== false ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'dd.say.pi', { no })) }, t('dd.act.pi')) : null,
+              webUrl(m.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: m.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            file && file.error ? h('div', { className: 'rgbsd-banner rgbsd-wrap', role: 'alert', style: { margin: '0 0 12px' } }, file.error) : null,
+            file && file.path ? h('div', { className: 'rgbsd-update', role: 'status', style: { margin: '0 0 12px' } },
+              h('span', { className: 'rgbsd-wrap rgbsd-grow', style: { flexBasis: 240 } }, h('b', null, t(/\.xlsx$/i.test(text(file.file)) ? 'file.saved.xlsx' : 'file.saved')), ` ${text(file.file)}`,
+                h('span', { className: 'rgbsd-sec' }, ` · ${[text(file.status), t('file.where')].filter(Boolean).join(' · ')}`),
+                file.note ? h('span', { className: 'rgbsd-warn' }, ` ${file.note}`) : null),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => openFile(true) }, t('file.reveal')),
+              h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => openFile(false) }, t('file.open'))) : null,
+            h('div', { className: 'rgbsd-dd' },
+              h(Panel, { title: t('dd.lines'), icon: 'quote' },
+                h('div', { style: { margin: '2px 0 10px' } }, screens.map((x, i) => h('div', { key: i, className: 'rgbsd-wrap', style: { marginBottom: 2 } },
+                  h('span', { className: 'rgbsd-name' }, text(x.model)),
+                  h('span', { className: 'rgbsd-sec rgbsd-num' }, ` ${x.columns || ''}×${x.rows || ''} · ${x.width_mm}×${x.height_mm} mm · ${x.area_sqm}㎡${x.resolution ? ` · ${x.resolution}` : ''}${x.sets > 1 ? ` · ${t('doc.sets', { n: x.sets })}` : ''}`)))),
+                rows,
+                m.discount_usd ? h('div', { className: 'rgbsd-dl' }, h('span', null, t('doc.discount'), m.discount_note ? h('span', { className: 'rgbsd-ter', style: { display: 'block', fontSize: 12 } }, text(m.discount_note)) : null), h('span', { className: 'rgbsd-num' }, `−${money(m.discount_usd)}`)) : null,
+                h('div', { className: 'rgbsd-dl rgbsd-dl-total' }, h('span', null, t('doc.total')), h('span', { className: 'rgbsd-num' }, money(m.total_usd)))),
+              h('div', { className: 'rgbsd-cd-col' },
+                h(Panel, { title: t('dd.terms'), icon: 'approve' },
+                  h('dl', { className: 'rgbsd-cd-kv' },
+                    dd(t('dp.customer'), text(m.customer)),
+                    dd(t('cp.project'), text(m.project)),
+                    dd(t('doc.status'), h('span', { className: warn ? 'rgbsd-warn' : '' }, [text(m.status_label), m.below_guide ? t('doc.below') : '', m.has_placeholder ? t('doc.placeholder') : '', m.warranty_over ? t('dd.warrantyOver') : ''].filter(Boolean).join(' · '))),
+                    dd(t('dd.approval'), [text(m.approval_label), text(m.approval_note)].filter(Boolean).join(' · ')),
+                    dd(t('doc.terms'), text(m.price_term)),
+                    isPi ? dd(t('doc.pay'), text(m.pay_term)) : dd(t('doc.valid'), text(m.valid_until)),
+                    isPi ? dd(t('doc.deposit'), m.deposit_pct != null ? `${m.deposit_pct}%` : '') : null,
+                    isPi ? dd(t('doc.bank'), text(m.bank)) : null,
+                    dd(t('dd.lead'), text(m.lead_time)),
+                    dd(t('dd.warranty'), text(m.warranty)),
+                    isPi ? dd(t('doc.from'), m.quote_no ? link(text(m.quote_no), 'quote') : '') : dd(t('doc.pisOf'), arr(m.pis).length ? arr(m.pis).map((p) => link(text(p.pi_no), 'pi')) : ''),
+                    dd(t('dd.version'), m.versions > 1 || m.version > 1 ? `${m.versions ? t('dd.ver', { v: m.version, n: m.versions }) : `V${m.version}`}${m.latest === false ? ` · ${t('dd.old')}` : ''}` : ''),
+                    dd(t('dd.by'), [text(m.created_by), day(m.created_at)].filter(Boolean).join(' · ')))),
+                buyer ? h(Panel, { title: t('dd.buyer'), icon: 'customer', extra: h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('dd.buyer.note')) },
+                  h('dl', { className: 'rgbsd-cd-kv' },
+                    dd(t('dd.company'), text(buyer.company)),
+                    [h('dt', { key: 'a-t' }, t('card.address')), h('dd', { key: 'a-d', className: buyer.address ? '' : 'rgbsd-ter' }, text(buyer.address) || t('card.noAddress'))],
+                    [h('dt', { key: 'c-t' }, t('card.contact')), h('dd', { key: 'c-d', className: buyer.contact ? '' : 'rgbsd-ter' }, text(buyer.contact) || t('card.noContact'))],
+                    dd(t('dd.email'), text(buyer.email)),
+                    dd(t('dd.phone'), text(buyer.phone)))) : null)));
+        }
+
+        /**
+         * 邮件页(v0.25): 工作台「邮件」栏点一封, 在页面里看原文、摘要、同一会话的其它邮件(点了换成那一封)。
+         * 起草回复才交给助理。onCustomer: 这封邮件已归到某个客户时, 可以接着去看客户详情。
+         */
+        function MailDetail({ t, id, backLabel, onBack, onMail, onCustomer }) {
+          const key = `mail:${id}`;
+          const [m, setM] = useState((PREVIEW.mailDetail && PREVIEW.mailDetail[id]) || snap[key] || null);
+          const [error, setError] = useState('');
+          const [hint, ask] = useAsk(t);
+          const load = useCallback(() => { setError(''); fresh(key, () => api('/mail', { id }), setM, (e) => setError(e.message)); }, [key]);
+          useEffect(() => { if (!PREVIEW.mailDetail) load(); }, [load]);
+          useBack(onBack);
+          const back = h(BackBtn, { label: backLabel || t('nav.home'), onBack });
+          if (!m) return h('div', { className: 'rgbsd-enter' }, back,
+            h(PageHead, { title: t('md.mail') }),
+            error ? h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')))
+              : h('div', { className: 'rgbsd-ter' }, t('loading')));
+          const thread = arr(m.thread);
+          const dd = (label, value) => (value ? [h('dt', { key: `${label}-t` }, label), h('dd', { key: `${label}-d` }, value)] : null);
+          const main = h(Panel, { title: t('md.mail'), icon: 'mail' },
+            h('dl', { className: 'rgbsd-cd-kv' },
+              dd(t('mail.from'), text(m.from)), dd(t('mail.to'), text(m.to).replace(/\s*,\s*/g, ', ')), dd(t('md.cc'), text(m.cc).replace(/\s*,\s*/g, ', ')), dd(t('ev.summary'), text(m.summary))),
+            h('div', { className: 'rgbsd-body', style: { maxHeight: 'none' } }, plain(m.body) || h('span', { className: 'rgbsd-ter' }, t('md.noBody'))),
+            m.truncated ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 4 } }, t('mail.truncated')) : null);
+          return h('div', { className: 'rgbsd-enter' }, back,
+            h('div', { className: 'rgbsd-ph' },
+              h('div', { className: 'rgbsd-grow' },
+                h('h1', { className: 'rgbsd-wrap' }, subj(m.subject), h('span', { style: { marginLeft: 8, verticalAlign: 3 } }, dirBadge(m.direction, t))),
+                h('p', null, [day(m.sent_at), [m.customer ? `${m.customer}${m.filed === false ? `（${t('mail.unfiled')}）` : ''}` : '', m.project].filter(Boolean).join(' › ')].filter(Boolean).join(' · '))),
+              m.direction === 'out' ? null : h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'mail.reply.say', { id: m.email_id })) }, t('inq.reply')),
+              m.customer_id && onCustomer ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => onCustomer(m.customer_id, m.customer) }, t('md.customer')) : null,
+              webUrl(m.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: m.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            thread.length ? h('div', { className: 'rgbsd-dd' }, main,
+              h(Panel, { title: t('mail.thread'), icon: 'inbox', count: thread.length },
+                h(Paged, { className: 'rgbsd-list', size: 8 }, thread.map((x) => h('button', { key: x.email_id, type: 'button', className: 'rgbsd-item', onClick: () => onMail && onMail(x.email_id) },
+                  h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap' } }, dirBadge(x.direction, t),
+                    h('span', { className: 'rgbsd-one rgbsd-grow' }, subj(x.subject)),
+                    h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12, flex: 'none' } }, day(x.sent_at))),
+                  x.from ? h('div', { className: 'rgbsd-ter rgbsd-one', style: { fontSize: 12, marginTop: 2 } }, text(x.from)) : null))))) : main);
+        }
+
+        /**
+         * 工作台首页顶上几个数字各自的清单页(v0.26, 用户 12-21「首页顶上那几个数字也做清单吧」): 该跟进 / 新询盘 / 待确认邮件 / 未发出报价 / 等我审批。
+         * 先用首页已经取到的那几条垫着, 同时向 CRM 要全的; 本页内搜索; 点一行进客户 / 邮件 / 单据的页面。seed = 首页数据。
+         */
+        const HL = {
+          followups: { title: 'count.followups', note: 'home.kpi.followups', icon: 'follow' },
+          inquiries: { title: 'count.inquiries', note: 'home.kpi.inq', icon: 'inbox' },
+          review: { title: 'count.review', note: 'home.kpi.review', icon: 'mail' },
+          drafts: { title: 'home.kpi.drafts', note: 'home.kpi.drafts.note', icon: 'quote' },
+          approvals: { title: 'home.kpi.approve', note: 'home.kpi.approve.note', icon: 'approve' },
+        };
+        function HomeList({ t, kind, seed, backLabel, onBack, go }) {
+          const key = `list:${kind}`;
+          const first = kind === 'followups' ? seed.followups : kind === 'inquiries' ? seed.inquiries : kind === 'review' ? seed.review : kind === 'approvals' ? seed.approvals : seed.quotes;
+          const [data, setData] = useState((PREVIEW.homeList && PREVIEW.homeList[kind]) || snap[key] || first || null);
+          const [error, setError] = useState('');
+          const [q, setQ] = useState('');
+          const [tab, setTab] = useState('wait');
+          const [hint, ask] = useAsk(t);
+          const load = useCallback(() => { setError(''); const had = !!data; if (had && snap[key] === undefined) snap[key] = data; fresh(key, () => api('/list', { kind }), setData, (e) => setError(e.message)); }, [key]);
+          useEffect(() => { if (!PREVIEW.homeList) load(); }, [load]);
+          useBack(onBack);
+          const meta = HL[kind];
+          const back = h(BackBtn, { label: backLabel || t('nav.home'), onBack });
+          if (!data) return h('div', { className: 'rgbsd-enter' }, back, h(PageHead, { title: t(meta.title), note: t(meta.note) }),
+            error ? h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry'))) : h('div', { className: 'rgbsd-ter' }, t('loading')));
+          const word = q.trim().toLowerCase();
+          const has = (...parts) => !word || word.split(/\s+/).every((w) => parts.join(' ').toLowerCase().includes(w));
+          let items = arr(data.items);
+          if (kind === 'drafts') items = items.filter((x) => /草稿|draft/i.test(text(x.status_label)) && !/作废|void/i.test(text(x.status_label)));
+          const waitN = kind === 'inquiries' ? items.filter((x) => !x.replied).length : 0;
+          const th = (label, left, width) => h('th', { className: left ? 'rgbsd-pt-l' : '', style: width ? { width } : undefined }, label);
+          const two = (k, main, sub) => h('td', { key: k, className: 'rgbsd-pt-l rgbsd-pt-two' }, h('b', { style: { fontWeight: 600 } }, main), sub ? h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, sub) : null);
+          let head, rows;
+          if (kind === 'followups') {
+            head = [th(t('cp.level'), true, 56), th(t('dp.customer'), true), th(t('cp.project'), true), th(t('cp.state'), true), th(t('cp.last'), true)];
+            rows = items.filter((x) => has(x.customer, x.project, x.last_note)).map((x) => clickRow(x.project_id, () => go.customer(x.customer_id, x.customer, x.project_id), [
+              h('td', { key: 'l', className: 'rgbsd-pt-l' }, h('span', { className: levelClass(x.priority) }, x.priority)),
+              h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, h('b', null, text(x.customer))),
+              h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 300 } }, text(x.project)),
+              h('td', { key: 's', className: 'rgbsd-pt-l rgbsd-warn' }, text(x.reason)),
+              h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]));
+          } else if (kind === 'inquiries') {
+            head = [th(t('hl.col.from'), true), th(t('hl.col.subject'), true), th(t('hl.col.spec'), true), th(t('hl.col.when')), th(t('doc.status'), true, 76)];
+            rows = items.filter((x) => (tab === 'all' || !x.replied) && has(x.company, x.from_name, x.from_addr, x.subject, x.summary, x.spec)).map((x) => clickRow(x.thread_key, () => go.mail(x.email_id), [
+              h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, h('b', null, text(x.company || x.from_name || x.from_addr))),
+              two('s', subj(x.subject), text(x.summary)),
+              h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 220 } }, [text(x.spec), text(x.quantity)].filter(Boolean).join(' · ')),
+              h('td', { key: 'd' }, t('inq.days', { n: x.days })),
+              h('td', { key: 'r', className: `rgbsd-pt-l ${x.replied ? 'rgbsd-ter' : 'rgbsd-warn'}` }, t(x.replied ? 'inq.replied' : 'hl.inq.todo'))]));
+          } else if (kind === 'review') {
+            head = [th(t('dp.customer'), true), th(t('hl.col.subject'), true), th(t('hl.col.guess'), true), th(t('hl.col.when'))];
+            rows = items.filter((x) => has(x.customer, x.subject, x.summary)).map((x) => clickRow(x.thread_key, () => go.mail(x.email_id), [
+              h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, h('b', null, text(x.customer))),
+              two('s', subj(x.subject), text(x.summary)),
+              h('td', { key: 'g', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 240 } }, text(((arr(x.candidates).find((c) => c.likely) || arr(x.candidates)[0]) || {}).project) || '—'),
+              h('td', { key: 'd' }, t('inq.days', { n: x.days }))]));
+          } else if (kind === 'approvals') {
+            head = [th(t('hl.col.type'), true, 64), th(t('dp.no'), true), th(t('dp.customer'), true), th(t('dp.what'), true), th(t('dp.amount')), th(t('hl.col.flag'), true), th(t('hl.col.by'), true), th(t('dp.date'))];
+            rows = items.filter((x) => has(x.no, x.customer, x.title, x.created_by)).map((x) => clickRow(`${x.type}${x.no}`, () => go.doc(text(x.no), x.type === 'pi' ? 'pi' : 'quote', true), [
+              h('td', { key: 't', className: 'rgbsd-pt-l' }, h('span', { className: 'rgbsd-badge rgbsd-t-d' }, t(x.type === 'pi' ? 'appr.pi' : 'appr.quote'))),
+              h('td', { key: 'n', className: 'rgbsd-pt-l' }, h('b', null, text(x.no))),
+              h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, text(x.customer)),
+              h('td', { key: 'w', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, text(x.title)),
+              h('td', { key: 'a', className: 'rgbsd-pt-main' }, usd(x.total_usd)),
+              h('td', { key: 'f', className: 'rgbsd-pt-l rgbsd-warn' }, [x.has_placeholder ? t('appr.ask') : '', x.discount_usd ? t('appr.discount', { n: x.discount_usd }) : x.below_guide ? t('appr.below') : ''].filter(Boolean).join(' · ')),
+              h('td', { key: 'b', className: 'rgbsd-pt-l' }, text(x.created_by)),
+              h('td', { key: 'd' }, day(x.created_at))]));
+          } else {
+            head = [th(t('dp.no'), true), th(t('dp.customer'), true), th(t('dp.what'), true), th(t('dp.amount')), th(t('doc.status'), true), th(t('dp.date'))];
+            rows = items.filter((x) => has(x.quote_no, x.customer, x.title)).map((x) => clickRow(`${x.quote_no}-${x.version}`, () => go.doc(text(x.quote_no), 'quote'), [
+              h('td', { key: 'n', className: 'rgbsd-pt-l' }, h('b', null, text(x.quote_no)), x.version > 1 ? h('span', { className: 'rgbsd-ter', style: { marginLeft: 6 } }, `V${x.version}`) : null),
+              h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, text(x.customer)),
+              h('td', { key: 't', className: 'rgbsd-pt-l rgbsd-pt-clip' }, text(x.title)),
+              h('td', { key: 'a', className: 'rgbsd-pt-main' }, usd(x.total_usd)),
+              h('td', { key: 's', className: `rgbsd-pt-l ${/待审批|已退回|pending|rejected/i.test(text(x.approval_label)) || x.has_placeholder ? 'rgbsd-warn' : ''}` }, [text(x.status_label), text(x.approval_label)].filter(Boolean).join(' · ')),
+              h('td', { key: 'd' }, day(x.created_at))]));
+          }
+          // 「共多少」: 未发出报价只在取到的 30 份里数; 新询盘的「未回复」一档按 CRM 给的未回复总数; 其余按 CRM 给的总数
+          const onWait = kind === 'inquiries' && tab === 'wait';
+          const total = kind === 'drafts' ? items.length : onWait ? (data.unreplied != null ? data.unreplied : waitN) : (data.total || items.length);
+          const capped = kind !== 'drafts' && total > (onWait ? waitN : items.length);
+          return h('div', { className: 'rgbsd-enter' }, back,
+            h(PageHead, { title: t(meta.title), note: kind === 'drafts' ? `${t(meta.note)}。${t('hl.drafts.note')}` : t(meta.note) },
+              kind === 'review' && items.length ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'starter.review')) }, t('hl.review.go')) : null,
+              webUrl(data.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: data.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            h('div', { className: 'rgbsd-tb' },
+              kind === 'inquiries' ? h(Seg, { value: tab, onPick: setTab, options: [{ value: 'wait', label: t('hl.inq.wait', { n: waitN }) }, { value: 'all', label: t('hl.inq.all', { n: items.length }) }] }) : null,
+              h('span', { className: 'rgbsd-tb-note rgbsd-num' }, `${t('hl.shown', { shown: rows.length, total })}${capped ? ` · ${t('hl.more')}` : ''}`),
+              h('span', { className: 'rgbsd-grow' }),
+              h('input', { className: 'rgbsd-input rgbsd-pt-search', value: q, placeholder: t('hl.ph'), 'aria-label': t('hl.ph'), onChange: (e) => setQ(e.target.value) })),
+            rows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
+              h('thead', null, h('tr', null, head)),
+              h(Paged, { as: 'tbody', key: `${tab}|${word}`, size: 12 }, rows))) : h(Blank, null, t('hl.none')));
+        }
+
         /** 报价与 PI 页: 最近 30 份报价单和 PI(CRM 一次最多给 30 份), 搜索交给 CRM 找(能找到更早的); 点一行让助理调出明细。 */
         function DocsView({ t }) {
           const [data, setData] = useState(PREVIEW.docs || snap.docs || null);
           const [error, setError] = useState('');
           const [tab, setTab] = useState(PREVIEW.docsTab || 'quotes');
           const [q, setQ] = useState('');
-          const [hint, ask] = useAsk(t);
+          const [sel, setSel] = useState(PREVIEW.docSel || null); // { no, type }: 打开着的那份单据
           const [tick, setTick] = useState(0);
           const seq = React.useRef(0);
           useEffect(() => {
@@ -2893,9 +3202,8 @@ canvas[data-home-whale]{display:none}
           const quotes = arr(data.quotes && data.quotes.items), pis = arr(data.pis && data.pis.items), todo = quotes.filter((x) => !dead(x) && /草稿|draft/i.test(text(x.status_label)));
           const rows = tab === 'todo' ? todo : tab === 'pis' ? pis : quotes;
           const src = tab === 'pis' ? data.pis : data.quotes;
-          return h('div', { className: 'rgbsd-enter' },
+          return h(React.Fragment, null, sel ? h(DocDetail, { key: `${sel.type}:${sel.no}`, t, no: sel.no, type: sel.type, onBack: () => setSel(null), onOpen: setSel }) : null, h('div', { className: 'rgbsd-enter', style: sel ? { display: 'none' } : undefined },
             h(PageHead, { title: t('dp.title'), note: t('dp.note') }),
-            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-tb' },
               h(Seg, { value: tab, onPick: setTab, options: [{ value: 'quotes', label: t('dp.tab.quotes', { n: quotes.length }) }, { value: 'todo', label: t('dp.tab.todo', { n: todo.length }) }, { value: 'pis', label: t('dp.tab.pis', { n: pis.length }) }] }),
               h('span', { className: 'rgbsd-tb-note rgbsd-num' }, t('dp.shown', { shown: rows.length, total: (src && src.total) || rows.length })),
@@ -2906,23 +3214,142 @@ canvas[data-home-whale]{display:none}
               h(Paged, { as: 'tbody', key: `${tab}|${q}`, size: 12 }, rows.map((x) => {
                 const no = text(x.pi_no || x.quote_no);
                 const warn = !dead(x) && (/待审批|已退回|pending|rejected/i.test(text(x.approval_label)) || x.has_placeholder);
-                return clickRow(`${no}-${x.version}`, () => ask(sayT(t, 'doc.view', { no })), [
+                return clickRow(`${no}-${x.version}`, () => setSel({ no, type: x.pi_no ? 'pi' : 'quote' }), [
                   h('td', { key: 'n', className: 'rgbsd-pt-l', style: dead(x) ? { opacity: .55 } : undefined }, h('b', null, no), x.version > 1 ? h('span', { className: 'rgbsd-ter', style: { marginLeft: 6 } }, `V${x.version}`) : null),
                   h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 200 } }, text(x.customer)),
                   h('td', { key: 't', className: 'rgbsd-pt-l rgbsd-pt-clip' }, text(x.title || x.pay_term)),
                   h('td', { key: 'a', className: dead(x) ? '' : 'rgbsd-pt-main' }, usd(x.total_usd)),
                   h('td', { key: 's', className: `rgbsd-pt-l ${warn ? 'rgbsd-warn' : ''}` }, dead(x) ? text(x.status_label) : [text(x.status_label), text(x.approval_label)].filter(Boolean).join(' · ')),
                   h('td', { key: 'd' }, day(x.created_at))]);
-              })))) : h(Blank, null, t('dp.none')));
+              })))) : h(Blank, null, t('dp.none'))));
         }
 
-        /** 客户页: 名下客户与在跟项目两张清单, 本页内搜索; 点一行让助理调出情况。询价组没有这两样, 说明一句。 */
+        /**
+         * 客户详情页(v0.24, 用户 12-21: 点客户应该进详情页, 不是跳去对话): 资料 / 项目 / 往来 / 报价与 PI 都在页面里看,
+         * 邮件原文就地展开。只看不改; 要办事(记跟进、起草报价、改资料)才交给助理, 话里带上这个客户。
+         * focus = 从「在跟项目」那一行点进来时的项目, 往来先只看它。旧版 CRM 给的是精简的那份(往来 5 条), 照样能显示。
+         */
+        function CustomerDetail({ t, id, name, focus, onBack, backLabel }) {
+          const key = `cust:${id}`;
+          const [data, setData] = useState(PREVIEW.customerDetail || snap[key] || null);
+          const [error, setError] = useState('');
+          const [kind, setKind] = useState('all');
+          const [proj, setProj] = useState(focus || null);
+          const [ptab, setPtab] = useState('open');
+          const [dtab, setDtab] = useState(PREVIEW.detailDocs || 'quotes');
+          const [mails, setMails] = useState(PREVIEW.detailMails || {}); // email_id → 'loading' | { error } | 邮件; 没有这一项 = 收起
+          const [hint, ask] = useAsk(t);
+          const load = useCallback(() => { setError(''); fresh(key, () => api('/customer', { id }), setData, (e) => setError(e.message)); }, [id]);
+          useEffect(() => { if (!PREVIEW.customerDetail) load(); }, [load]);
+          const [doc, setDoc] = useState(PREVIEW.detailDoc || null); // { no, type }: 从这个客户点开的那份单据
+          useBack(onBack);
+          const back = h(BackBtn, { label: backLabel || t('cd.back'), onBack });
+          const c = data && data.customer;
+          if (!c) return h('div', { className: 'rgbsd-enter' }, back,
+            h(PageHead, { title: text(name) }),
+            error ? h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert' }, h('span', { className: 'rgbsd-wrap rgbsd-grow' }, error), h('button', { type: 'button', className: 'rgbsd-btn', onClick: load }, t('retry')))
+              : h('div', { className: 'rgbsd-ter' }, t('loading')));
+          const who = { name: c.name, id: c.customer_id };
+          const open = arr(c.open_projects), closed = arr(c.closed_projects), all = [...open, ...closed];
+          const picked = proj != null ? all.find((x) => x.project_id === proj) : null;
+          const people = arr(c.contacts), contact = c.contact || {};
+          // 客户邮箱里已经挂在某位联系人名下的不再重复列, 剩下的叫「其他邮箱」
+          const known = new Set(people.map((x) => text(x.email).trim().toLowerCase()).filter(Boolean));
+          const mailList = text(contact.emails).split(',').map((x) => x.trim()).filter((x) => x && !known.has(x.toLowerCase()));
+          const recent = arr(c.recent);
+          const events = recent.filter((e) => (kind === 'all' || (kind === 'mail' ? e.type === 'email' : e.type !== 'email'))
+            && (!picked || (e.project_id != null ? e.project_id === picked.project_id : e.project === picked.project)));
+          const toggleMail = (mid) => {
+            if (mails[mid]) { setMails((m) => { const n = { ...m }; delete n[mid]; return n; }); return; }
+            setMails((m) => ({ ...m, [mid]: 'loading' }));
+            api('/mail', { id: mid }).then((r) => setMails((m) => (m[mid] ? { ...m, [mid]: r } : m)), (e) => setMails((m) => (m[mid] ? { ...m, [mid]: { error: e.message } } : m)));
+          };
+          const quotes = arr(data.quotes && data.quotes.items), pis = arr(data.pis && data.pis.items), docs = dtab === 'pis' ? pis : quotes;
+          const dead = (x) => /作废|void/i.test(text(x.status_label));
+          const dd = (label, value, empty) => [h('dt', { key: `${label}-t` }, label), h('dd', { key: `${label}-d`, className: value ? '' : 'rgbsd-ter' }, value || empty)];
+          const act = (label, sayKey, solid) => h('button', { type: 'button', className: `rgbsd-btn rgbsd-btn-m ${solid ? 'rgbsd-btn-solid' : ''}`, onClick: () => ask(sayT(t, sayKey, who)) }, label);
+          return h(React.Fragment, null, doc ? h(DocDetail, { key: `${doc.type}:${doc.no}`, t, no: doc.no, type: doc.type, backLabel: text(c.name), onBack: () => setDoc(null), onOpen: setDoc }) : null, h('div', { className: 'rgbsd-enter', style: doc ? { display: 'none' } : undefined }, back,
+            h('div', { className: 'rgbsd-ph' },
+              h('div', { className: 'rgbsd-grow' },
+                h('h1', { className: 'rgbsd-wrap' }, text(c.name), h('span', { className: levelClass(c.level), style: { marginLeft: 8, verticalAlign: 3 } }, t('card.level', { level: c.level }))),
+                h('p', null, [c.country, c.region, c.owner ? `${t('cd.owner')} ${c.owner}` : ''].filter(Boolean).join(' · '))),
+              act(t('cd.act.follow'), 'cd.say.follow', true), act(t('cd.act.quote'), 'cd.say.quote'), act(t('cd.act.edit'), 'cd.say.edit'),
+              webUrl(c.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: c.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
+            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
+            h('div', { className: 'rgbsd-cd' },
+              h('div', { className: 'rgbsd-cd-col' },
+                h(Panel, { title: t('cd.info'), icon: 'customer' },
+                  h('dl', { className: 'rgbsd-cd-kv' },
+                    dd(t('card.address'), text(c.address), t('card.noAddress')),
+                    dd(t('card.contact'), people.length ? people.map((x, i) => h('div', { key: x.contact_id || i, className: 'rgbsd-cd-person' },
+                      h('div', null, h('span', { className: 'rgbsd-name' }, text(x.name) || t('card.noName')),
+                        x.title ? h('span', { className: 'rgbsd-sec', style: { marginLeft: 6 } }, text(x.title)) : null,
+                        x.primary && people.length > 1 ? h('span', { className: 'rgbsd-badge rgbsd-t-c', style: { marginLeft: 6, verticalAlign: 1 } }, t('card.primary')) : null),
+                      x.email || x.phone ? h('div', { className: 'rgbsd-sec rgbsd-num', style: { fontSize: 12 } }, [text(x.email), text(x.phone)].filter(Boolean).join(' · ')) : null))
+                      : (Array.isArray(c.contacts) ? '' : [contact.name, contact.phone].filter(Boolean).join(' · ')), t('card.noContact')),
+                    known.size && !mailList.length ? null : dd(t(known.size ? 'cd.otherMail' : 'card.custMail'), mailList.length ? mailList.map((x) => h('div', { key: x }, x)) : '', '—'),
+                    dd(t('cd.notes'), c.notes ? h('span', { style: { whiteSpace: 'pre-wrap' } }, text(c.notes)) : '', '—'))),
+                h(Panel, { title: t('cd.docs'), icon: 'quote', tabs: [{ value: 'quotes', label: t('dp.tab.quotes', { n: quotes.length }) }, { value: 'pis', label: t('dp.tab.pis', { n: pis.length }) }], tab: dtab, onTab: setDtab },
+                  docs.length ? h(Paged, { key: dtab, className: 'rgbsd-list', size: 5 }, docs.map((x) => {
+                    const no = text(x.pi_no || x.quote_no);
+                    const warn = !dead(x) && (/待审批|已退回|pending|rejected/i.test(text(x.approval_label)) || x.has_placeholder);
+                    return h('button', { key: `${no}-${x.version}`, type: 'button', className: 'rgbsd-item', style: dead(x) ? { opacity: .55 } : undefined, onClick: () => setDoc({ no, type: dtab === 'pis' ? 'pi' : 'quote' }) },
+                      h('div', { className: 'rgbsd-row', style: { flexWrap: 'nowrap', alignItems: 'baseline' } },
+                        h('span', { className: 'rgbsd-name rgbsd-num', style: { flex: 'none' } }, no, x.version > 1 ? h('span', { className: 'rgbsd-ter', style: { marginLeft: 6, fontWeight: 400 } }, `V${x.version}`) : null),
+                        h('span', { className: 'rgbsd-grow' }),
+                        h('span', { className: 'rgbsd-num', style: { flex: 'none', fontWeight: 600 } }, usd(x.total_usd))),
+                      h('div', { className: 'rgbsd-row rgbsd-sec', style: { fontSize: 12, marginTop: 2, flexWrap: 'nowrap', alignItems: 'baseline' } },
+                        h('span', { style: { minWidth: 0, flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, text(x.title || x.pay_term)),
+                        h('span', { className: warn ? 'rgbsd-warn' : 'rgbsd-ter', style: { flex: 'none' } }, dead(x) ? text(x.status_label) : [text(x.status_label), text(x.approval_label)].filter(Boolean).join(' · ')),
+                        h('span', { className: 'rgbsd-ter rgbsd-num', style: { flex: 'none' } }, day(x.created_at))));
+                  })) : h(Blank, null, t(dtab === 'pis' ? 'cd.noPis' : 'cd.noQuotes')))),
+              h('div', { className: 'rgbsd-cd-col' },
+                h(Panel, { title: t('cd.projects'), icon: 'project', tabs: closed.length ? [{ value: 'open', label: t('cd.tab.open', { n: c.open_total || open.length }) }, { value: 'closed', label: t('cd.tab.closed', { n: closed.length }) }] : null, tab: ptab, onTab: setPtab, count: closed.length ? null : open.length || null },
+                  ptab === 'closed'
+                    ? h(Paged, { key: 'closed', className: 'rgbsd-list', size: 5 }, closed.map((x) => h('button', { key: x.project_id, type: 'button', className: 'rgbsd-item', title: t('cd.pick.tip'), 'data-on': proj === x.project_id ? '' : undefined, 'aria-pressed': proj === x.project_id, onClick: () => setProj(proj === x.project_id ? null : x.project_id) },
+                      h('div', { className: 'rgbsd-row' }, h('span', { className: statusClass(x.status) }, x.status), h('span', { className: 'rgbsd-wrap rgbsd-grow', style: { flexBasis: 160 } }, text(x.project))))))
+                    : open.length ? h(Paged, { key: 'open', className: 'rgbsd-list', size: 5 }, open.map((x) => h('button', { key: x.project_id, type: 'button', className: 'rgbsd-item', title: t('cd.pick.tip'), 'data-on': proj === x.project_id ? '' : undefined, 'aria-pressed': proj === x.project_id, onClick: () => setProj(proj === x.project_id ? null : x.project_id) },
+                      h('div', { className: 'rgbsd-row' },
+                        h('span', { className: statusClass(x.status) }, x.status),
+                        h('span', { className: levelClass(x.priority) }, x.priority),
+                        h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-grow', style: { flexBasis: 160 } }, text(x.project)),
+                        x.expected_amount ? h('span', { className: 'rgbsd-num rgbsd-sec', style: { fontSize: 12 } }, `${text(x.currency)} ${Number(x.expected_amount).toLocaleString('en-US')}`) : null),
+                      h('div', { className: 'rgbsd-row rgbsd-ter rgbsd-num', style: { fontSize: 12, marginTop: 2 } },
+                        x.days_since != null ? h('span', null, t('card.days', { n: x.days_since })) : null,
+                        x.next_follow_at ? h('span', null, t('card.scheduled', { date: day(x.next_follow_at) })) : null,
+                        x.paused ? h('span', null, t('card.paused')) : null,
+                        x.win_prob != null ? h('span', null, `${x.win_prob}%`) : null)))) : h(Blank, null, t('card.noProjects'))),
+                h(Panel, { title: t('cd.timeline'), icon: 'follow', count: events.length || null, tabs: [{ value: 'all', label: t('cd.f.all') }, { value: 'follow', label: t('cd.f.follow') }, { value: 'mail', label: t('cd.f.mail') }], tab: kind, onTab: setKind },
+                  picked ? h('div', { style: { margin: '2px 0 4px' } }, h('span', { className: 'rgbsd-chip' }, h('span', null, `${t('cd.only')} · ${text(picked.project)}`), h('button', { type: 'button', title: t('cd.only.clear'), 'aria-label': t('cd.only.clear'), onClick: () => setProj(null) }, '×'))) : null,
+                  events.length ? h(Paged, { key: `${kind}|${proj}`, size: 8 }, events.map((e, i) => {
+                    const mail = e.type === 'email' && e.email_id ? mails[e.email_id] : null;
+                    return h('div', { key: `${e.at}-${i}`, className: 'rgbsd-ev' },
+                      h('span', { className: 'rgbsd-ter rgbsd-num', style: { fontSize: 12 } }, day(e.at)),
+                      h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, e.type === 'email' ? t(e.direction === '发出' ? 'ev.email.out' : 'ev.email.in') : t(e.type === 'followup' ? 'ev.followup' : 'ev.annotation')),
+                      h('div', null,
+                        h('div', { style: e.type === 'email' ? { fontWeight: 600 } : { whiteSpace: 'pre-wrap' } }, e.type === 'email' ? subj(e.text) : text(e.text)),
+                        e.ai_summary ? h('div', { className: 'rgbsd-sec', style: { fontSize: 12, marginTop: 2 } }, `${t('ev.summary')}：${e.ai_summary}`) : null,
+                        !picked && all.length > 1 && e.project ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 2 } }, `${t('cp.project')}：${text(e.project)}`) : null,
+                        mail && mail !== 'loading' && !mail.error ? h(React.Fragment, null,
+                          h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, `${t('mail.from')}：${text(mail.from)}`),
+                          mail.to ? h('div', { className: 'rgbsd-ter rgbsd-clamp', style: { fontSize: 12 } }, `${t('mail.to')}：${text(mail.to)}`) : null,
+                          h('div', { className: 'rgbsd-body' }, plain(mail.body)),
+                          mail.truncated ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 4 } }, t('mail.truncated')) : null) : null,
+                        mail && mail.error ? h('div', { className: 'rgbsd-warn', style: { fontSize: 12, marginTop: 4 } }, mail.error) : null,
+                        e.type === 'email' && e.email_id ? h('div', { className: 'rgbsd-acts' },
+                          h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', disabled: mail === 'loading', 'aria-expanded': !!mail && mail !== 'loading', onClick: () => toggleMail(e.email_id) }, mail === 'loading' ? t('loading') : mail && !mail.error ? t('cd.mail.close') : t('cd.mail.open')),
+                          e.direction !== '发出' && mail && mail !== 'loading' && !mail.error ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: () => ask(sayT(t, 'mail.reply.say', { id: e.email_id })) }, t('inq.reply')) : null) : null));
+                  })) : h(Blank, null, recent.length ? t('cd.none') : t('card.noRecent')),
+                  recent.length >= 40 ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('cd.capped', { n: recent.length })) : null)))));
+        }
+
+        /** 客户页: 名下客户与在跟项目两张清单, 本页内搜索; 点一行进这个客户的详情页(清单留在原地不卸掉, 回来时搜索词和翻到第几页都还在)。询价组没有这两样, 说明一句。 */
         function CustomersView({ t, me }) {
           const [data, setData] = useState(PREVIEW.customersPage || snap.customers || null);
           const [error, setError] = useState('');
           const [tab, setTab] = useState(PREVIEW.customersTab || 'customers');
           const [q, setQ] = useState('');
-          const [hint, ask] = useAsk(t);
+          const [sel, setSel] = useState(PREVIEW.customerDetail ? { id: PREVIEW.customerDetail.customer.customer_id, name: PREVIEW.customerDetail.customer.name, focus: PREVIEW.detailFocus || null } : null);
           const load = useCallback(() => { setError(''); fresh('customers', () => api('/customers'), setData, (e) => setError(e.message)); }, []);
           useEffect(() => { if (!PREVIEW.customersPage && me.role !== 'inquiry') load(); }, [load]);
           if (me.role === 'inquiry') return h('div', { className: 'rgbsd-enter' }, h(PageHead, { title: t('cp.title') }), h(Blank, null, t('cp.na')));
@@ -2933,9 +3360,8 @@ canvas[data-home-whale]{display:none}
           const customers = arr(data.customers && data.customers.items), projects = arr(data.projects && data.projects.items);
           const cRows = customers.filter((c) => has(c.name, c.country, c.region));
           const pRows = [...projects].sort((x, y) => (y.days_since || 0) - (x.days_since || 0)).filter((x) => has(x.customer, x.project, x.last_note));
-          return h('div', { className: 'rgbsd-enter' },
+          return h(React.Fragment, null, sel ? h(CustomerDetail, { key: sel.id, t, id: sel.id, name: sel.name, focus: sel.focus, onBack: () => setSel(null) }) : null, h('div', { className: 'rgbsd-enter', style: sel ? { display: 'none' } : undefined },
             h(PageHead, { title: t('cp.title'), note: t('cp.note') }),
-            hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-tb' },
               h(Seg, { value: tab, onPick: setTab, options: [{ value: 'customers', label: t('cp.tab.customers', { n: cRows.length }) }, { value: 'projects', label: t('cp.tab.projects', { n: pRows.length }) }] }),
               h('span', { className: 'rgbsd-grow' }),
@@ -2943,19 +3369,19 @@ canvas[data-home-whale]{display:none}
             tab === 'customers'
               ? (cRows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
                 h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l', style: { width: 56 } }, t('cp.level')), h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('cp.country')), h('th', null, t('cp.open')))),
-                h(Paged, { as: 'tbody', key: word, size: 12 }, cRows.map((c) => clickRow(c.customer_id, () => ask(sayT(t, 'cust.view', { name: c.name, id: c.customer_id })), [
+                h(Paged, { as: 'tbody', key: word, size: 12 }, cRows.map((c) => clickRow(c.customer_id, () => setSel({ id: c.customer_id, name: c.name }), [
                   h('td', { key: 'l', className: 'rgbsd-pt-l' }, h('span', { className: levelClass(c.level) }, c.level)),
                   h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip' }, h('b', null, text(c.name))),
                   h('td', { key: 'c', className: 'rgbsd-pt-l' }, [text(c.country), text(c.region)].filter(Boolean).join(' · ')),
                   h('td', { key: 'o', className: c.open_projects ? 'rgbsd-pt-main' : '' }, c.open_projects || 0)]))))) : h(Blank, null, t('cp.none')))
               : (pRows.length ? h('div', { className: 'rgbsd-pt-wrap' }, h('table', { className: 'rgbsd-pt rgbsd-pt-flat' },
                 h('thead', null, h('tr', null, h('th', { className: 'rgbsd-pt-l', style: { width: 56 } }, t('cp.level')), h('th', { className: 'rgbsd-pt-l' }, t('dp.customer')), h('th', { className: 'rgbsd-pt-l' }, t('cp.project')), h('th', { className: 'rgbsd-pt-l' }, t('cp.state')), h('th', { className: 'rgbsd-pt-l' }, t('cp.last')))),
-                h(Paged, { as: 'tbody', key: word, size: 12 }, pRows.map((x) => clickRow(x.project_id, () => ask(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id })), [
+                h(Paged, { as: 'tbody', key: word, size: 12 }, pRows.map((x) => clickRow(x.project_id, () => (x.customer_id ? setSel({ id: x.customer_id, name: x.customer, focus: x.project_id }) : startChat(sayT(t, 'row.ask', { customer: x.customer, project: x.project, id: x.project_id }))), [
                   h('td', { key: 'l', className: 'rgbsd-pt-l' }, h('span', { className: levelClass(x.priority) }, x.priority)),
                   h('td', { key: 'c', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 180 } }, h('b', null, text(x.customer))),
                   h('td', { key: 'p', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 300 } }, text(x.project)),
                   h('td', { key: 's', className: `rgbsd-pt-l ${x.state === 'due' ? 'rgbsd-warn' : ''}` }, text(x.reason) || text(x.status)),
-                  h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]))))) : h(Blank, null, t('cp.none'))));
+                  h('td', { key: 'n', className: 'rgbsd-pt-l rgbsd-pt-clip', style: { maxWidth: 260 } }, [day(x.last_note_date), text(x.last_note)].filter(Boolean).join(' '))]))))) : h(Blank, null, t('cp.none')))));
         }
 
         /** 侧栏会话列表里的小标记: 这段对话在办哪个客户的事(鼠标停留显示名字)。没办过客户的事就不出现。 */

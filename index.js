@@ -219,6 +219,28 @@ export function apply(ctx) {
       const [customers, projects] = await Promise.all([soft(crm.searchCustomers('')), soft(crm.followUps({ state: 'all', limit: 200 }))]);
       return { customers, projects };
     },
+    // 客户详情页(v0.24): 资料 + 项目 + 往来给全, 外加这个客户的报价单与 PI(取不到单据不拦着看资料)
+    'POST /customer': async (body) => {
+      const id = Number(body.id);
+      const soft = (p) => p.then((r) => r, () => null);
+      const [customer, quotes, pis] = await Promise.all([crm.customer(id, undefined, true), soft(crm.docs({ customer_id: id, limit: 30 })), soft(crm.docs({ type: 'pi', customer_id: id, limit: 30 }))]);
+      return { customer, quotes, pis };
+    },
+    // 工作台首页顶上几个数字各自的清单页(v0.26): 要的条数比首页多(CRM 给多少算多少, 回包里有总数)
+    'POST /list': async (body) => {
+      const k = String(body.kind || '');
+      if (k === 'followups') return crm.followUps({ state: 'due', limit: 200 });
+      if (k === 'inquiries') return crm.inquiries({ limit: 100 });
+      if (k === 'review') return crm.reviewEmails({ limit: 100 });
+      if (k === 'approvals') return crm.approvals();
+      if (k === 'drafts') return crm.docs({ limit: 30 });
+      throw new CrmError('bad_list', '没有这张清单。', 400);
+    },
+    // 单据详情页(v0.25): 一份报价单或 PI 的全部内容; 导出文件直接存到本机「下载/RGBs 单据」, 回文件信息
+    'POST /doc': async (body) => (body.type === 'pi' ? crm.pi(String(body.no || '').slice(0, 40)) : crm.quote(String(body.no || '').slice(0, 40))),
+    'POST /doc/file': async (body) => fetchPdf(body.type === 'pi' ? 'pi' : 'quote', String(body.no || '').slice(0, 40), undefined, body.format === 'xlsx' ? 'xlsx' : 'pdf'),
+    // 详情页里就地展开一封邮件的原文
+    'POST /mail': async (body) => crm.email(Number(body.id)),
     'GET /update': async () => {
       const u = await checkUpdate();
       const mode = u.newer && u.pinned ? await installMode(get('pluginManager')) : 'manual';
