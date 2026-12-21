@@ -239,6 +239,22 @@ export function apply(ctx) {
     // 单据详情页(v0.25): 一份报价单或 PI 的全部内容; 导出文件直接存到本机「下载/RGBs 单据」, 回文件信息
     'POST /doc': async (body) => (body.type === 'pi' ? crm.pi(String(body.no || '').slice(0, 40)) : crm.quote(String(body.no || '').slice(0, 40))),
     'POST /doc/file': async (body) => fetchPdf(body.type === 'pi' ? 'pi' : 'quote', String(body.no || '').slice(0, 40), undefined, body.format === 'xlsx' ? 'xlsx' : 'pdf'),
+    // 客户详情页里就地改客户资料(v0.27, 用户 12-21): 与助理改资料走同一条接口、同样留痕可撤销。
+    // 只收这几栏——名称和区域用户定了不能在这里改; 空值 = 清空那一栏; contacts 给了就是整份联系人清单。
+    'POST /customer/save': async (body) => {
+      const me = await meNow();
+      if (!toolAllowed('rgbs_update_customer', me)) throw new CrmError('forbidden', '这个账号不能改客户资料。', 403);
+      if (!(me.features || []).includes('customer_edit')) throw new CrmError('crm_old', 'CRM 还没更新到支持在这里改客户资料的版本，先让助理改，或到 CRM 网页上改。', 409);
+      const req = { customer_id: Number(body.id) }, clear = [], f = body.fields || {};
+      for (const k of ['address', 'contact_emails', 'notes', 'country', 'level']) {
+        if (typeof f[k] !== 'string') continue;
+        const v = f[k].trim();
+        if (v) req[k] = v.slice(0, k === 'notes' ? 4000 : 500); else if (k !== 'level') clear.push(k);
+      }
+      if (clear.length) req.clear = clear;
+      if (Array.isArray(body.contacts)) req.contacts_set = body.contacts.slice(0, 40).map((x) => ({ contact_id: x && x.contact_id != null ? Number(x.contact_id) : undefined, name: String((x && x.name) || ''), title: String((x && x.title) || ''), email: String((x && x.email) || ''), phone: String((x && x.phone) || ''), primary: !!(x && x.primary) }));
+      return crm.updateCustomer(req);
+    },
     // 详情页里就地展开一封邮件的原文
     'POST /mail': async (body) => crm.email(Number(body.id)),
     'GET /update': async () => {

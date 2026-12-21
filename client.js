@@ -47,6 +47,7 @@ window.__ModuleLoader__.load({
       'dp.title': '报价与 PI', 'dp.note': '列的是最近 30 份；更早的用搜索找，或到 CRM 里看。点一行看这份单据的明细。', 'dp.tab.quotes': '报价单 {n}', 'dp.tab.todo': '未发出 {n}', 'dp.tab.pis': 'PI {n}', 'dp.ph': '搜单号、客户或内容', 'dp.no': '单号', 'dp.customer': '客户', 'dp.what': '内容', 'dp.amount': '金额', 'dp.date': '日期', 'dp.none': '没有符合的单据', 'dp.shown': '显示 {shown} 份 · 共 {total} 份',
       'cp.title': '客户与项目', 'cp.note': '你名下的客户和在跟的项目。点一行看这个客户的资料、项目和往来。', 'cp.tab.customers': '客户 {n}', 'cp.tab.projects': '在跟项目 {n}', 'cp.ph': '搜客户、国家或项目', 'cp.level': '等级', 'cp.country': '国家 / 区域', 'cp.open': '在跟项目', 'cp.project': '项目', 'cp.state': '跟进情况', 'cp.last': '最近进度', 'cp.none': '没有符合的', 'cp.na': '这个账号没有客户和项目（询价组只管价格与审批）。', 'mark.tip': '这段对话在办 {name} 的事',
       'hl.shown': '显示 {shown} 条 · 共 {total} 条', 'hl.more': '其余的到 CRM 里看', 'hl.ph': '在这张清单里搜', 'hl.inq.wait': '未回复 {n}', 'hl.inq.all': '全部 {n}', 'hl.col.from': '来信方', 'hl.col.subject': '主题与摘要', 'hl.col.spec': '规格', 'hl.col.when': '来信', 'hl.inq.todo': '未回复', 'hl.col.type': '类型', 'hl.col.flag': '要看的点', 'hl.col.by': '建单人', 'hl.review.go': '让助理逐封确认', 'hl.none': '没有符合的', 'hl.drafts.note': '只在最近 30 份报价单里找；更早的到「报价与 PI」页搜', 'hl.col.guess': '可能的项目',
+      'ce.edit': '编辑', 'ce.save': '保存', 'ce.saving': '保存中…', 'ce.cancel': '取消', 'ce.country': '国家', 'ce.level': '等级', 'ce.mails': '客户邮箱', 'ce.mails.tip': '多个用逗号分开；系统靠它把来信归到这个客户', 'ce.name': '姓名', 'ce.title': '职务', 'ce.phone': '电话', 'ce.primary': '主联系人', 'ce.remove': '删除', 'ce.add': '加一位联系人', 'ce.saved': '已保存', 'ce.same': '没有改动', 'ce.addr.ph': '公司注册地址或收件地址', 'ce.fixed': '客户名称和区域要到 CRM 网页上改', 'ce.leave': '改的内容还没保存，确定不要了吗？',
       'md.prev': '返回', 'md.mail': '邮件', 'md.cc': '抄送', 'md.customer': '看这个客户', 'md.noBody': '（这封邮件没有正文）', 'dd.act.approve': '去审批',
       'dd.back': '报价与 PI', 'dd.lines': '屏体与明细', 'dd.terms': '条款与状态', 'dd.buyer': '买方', 'dd.buyer.note': '印在单据上的', 'dd.company': '公司', 'dd.email': '邮箱', 'dd.phone': '电话', 'dd.approval': '审批', 'dd.lead': '交期', 'dd.warranty': '质保', 'dd.by': '建单', 'dd.version': '版本', 'dd.ver': 'V{v} · 共 {n} 版', 'dd.old': '不是最新版', 'dd.order': '整单', 'dd.warrantyOver': '质保超标准',
       'dd.pdf': '导出 PDF', 'dd.xlsx': '导出 Excel', 'dd.exporting': '正在导出…', 'dd.act.revise': '让助理改', 'dd.act.pi': '转成 PI', 'dd.say.revise': '改一下报价 {no}', 'dd.say.revisePi': '改一下 PI {no}', 'dd.say.pi': '把报价 {no} 转成 PI',
@@ -387,6 +388,7 @@ window.__ModuleLoader__.load({
       'dp.title': 'Quotes & PIs', 'dp.note': 'The latest 30 are listed; search for older ones or open the CRM. Click a row to see the document.', 'dp.tab.quotes': 'Quotes {n}', 'dp.tab.todo': 'Not sent {n}', 'dp.tab.pis': 'PIs {n}', 'dp.ph': 'Number, customer or content', 'dp.no': 'Number', 'dp.customer': 'Customer', 'dp.what': 'Content', 'dp.amount': 'Amount', 'dp.date': 'Date', 'dp.none': 'No matching documents', 'dp.shown': 'Showing {shown} of {total}',
       'cp.title': 'Customers & projects', 'cp.note': 'Your customers and open projects. Click a row to see the customer\'s profile, projects and history.', 'cp.tab.customers': 'Customers {n}', 'cp.tab.projects': 'Open projects {n}', 'cp.ph': 'Customer, country or project', 'cp.level': 'Level', 'cp.country': 'Country / region', 'cp.open': 'Open projects', 'cp.project': 'Project', 'cp.state': 'Follow-up', 'cp.last': 'Latest note', 'cp.none': 'Nothing matches', 'cp.na': 'This account has no customers or projects (the pricing team handles prices and approvals only).', 'mark.tip': 'This conversation is about {name}',
       'hl.shown': '{shown} shown · {total} in total', 'hl.more': 'see the CRM for the rest', 'hl.ph': 'Search this list', 'hl.inq.wait': 'Not replied {n}', 'hl.inq.all': 'All {n}', 'hl.col.from': 'From', 'hl.col.subject': 'Subject & summary', 'hl.col.spec': 'Spec', 'hl.col.when': 'Received', 'hl.inq.todo': 'Not replied', 'hl.col.type': 'Type', 'hl.col.flag': 'Check', 'hl.col.by': 'Created by', 'hl.review.go': 'Go through them with the assistant', 'hl.none': 'Nothing matches', 'hl.drafts.note': 'Only the latest 30 quotes are searched; use the Quotes & PIs page for older ones', 'hl.col.guess': 'Likely project',
+      'ce.edit': 'Edit', 'ce.save': 'Save', 'ce.saving': 'Saving…', 'ce.cancel': 'Cancel', 'ce.country': 'Country', 'ce.level': 'Level', 'ce.mails': 'Emails', 'ce.mails.tip': 'Separate with commas; incoming mail is matched to this customer by these', 'ce.name': 'Name', 'ce.title': 'Job title', 'ce.phone': 'Phone', 'ce.primary': 'Primary contact', 'ce.remove': 'Remove', 'ce.add': 'Add a contact', 'ce.saved': 'Saved', 'ce.same': 'No changes', 'ce.addr.ph': 'Registered or delivery address', 'ce.fixed': 'Name and region are changed in the CRM web app', 'ce.leave': 'Your changes are not saved. Discard them?',
       'md.prev': 'Back', 'md.mail': 'Email', 'md.cc': 'Cc', 'md.customer': 'View customer', 'md.noBody': '(this email has no body)', 'dd.act.approve': 'Review for approval',
       'dd.back': 'Quotes & PIs', 'dd.lines': 'Screens & items', 'dd.terms': 'Terms & status', 'dd.buyer': 'Buyer', 'dd.buyer.note': 'as printed on the document', 'dd.company': 'Company', 'dd.email': 'Email', 'dd.phone': 'Phone', 'dd.approval': 'Approval', 'dd.lead': 'Lead time', 'dd.warranty': 'Warranty', 'dd.by': 'Created', 'dd.version': 'Version', 'dd.ver': 'V{v} · {n} versions', 'dd.old': 'not the latest', 'dd.order': 'Whole order', 'dd.warrantyOver': 'Warranty above standard',
       'dd.pdf': 'Export PDF', 'dd.xlsx': 'Export Excel', 'dd.exporting': 'Exporting…', 'dd.act.revise': 'Ask assistant to edit', 'dd.act.pi': 'Convert to PI', 'dd.say.revise': 'Revise quote {no}', 'dd.say.revisePi': 'Revise PI {no}', 'dd.say.pi': 'Convert quote {no} to a PI',
@@ -959,6 +961,17 @@ canvas[data-home-whale]{display:none}
 .rgbsd-dl-total{font-size:15px;font-weight:600;border-top:1px solid var(--dsw-alias-border-l3)}
 .rgbsd-linkbtn{border:0;background:transparent;padding:0;font:inherit;color:var(--dsw-alias-link,var(--dsw-alias-state-business-primary));cursor:pointer;text-align:left}
 .rgbsd-linkbtn:hover{text-decoration:underline}
+.rgbsd-ef{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px 12px;margin:2px 0 4px;font-size:13px}
+.rgbsd-ef>label,.rgbsd-ef>.rgbsd-ef-l{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:32px}
+.rgbsd-ef .rgbsd-input{height:32px;font-size:13px;box-sizing:border-box;min-width:0}
+.rgbsd-ef textarea.rgbsd-input{height:auto;min-height:64px;padding:6px 10px;line-height:1.5;resize:vertical;display:block}
+.rgbsd-ef-p{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px}
+.rgbsd-ef-p+.rgbsd-ef-p{margin-top:8px}
+.rgbsd-ef-ph{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:24px;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.rgbsd-ef-ph label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.rgbsd-ef-tip{font-size:12px;color:var(--dsw-alias-label-tertiary);margin-top:4px}
+.rgbsd-ef-foot{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+@container (max-width:560px){.rgbsd-ef{grid-template-columns:minmax(0,1fr);gap:4px}.rgbsd-ef>label,.rgbsd-ef>.rgbsd-ef-l{line-height:1.5;margin-top:8px}.rgbsd-ef-p{grid-template-columns:minmax(0,1fr)}.rgbsd-ef-foot{padding-top:12px}}
 .rgbsd-pt td.rgbsd-pt-two{white-space:normal;min-width:260px;max-width:420px;line-height:1.45;padding-top:8px;padding-bottom:8px}
 .rgbsd-pt td.rgbsd-pt-two>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rgbsd-cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:start}
@@ -2932,10 +2945,10 @@ canvas[data-home-whale]{display:none}
 
         // 页内「下一层」页面(客户详情、单据详情)共用: 进来回到页顶, 退回时回到原来的位置; Esc 只退最上面那一层
         const backStack = [];
-        function useBack(onBack) {
+        function useBack(onBack, stay) { // stay = 只接管 Esc, 不动滚动位置(页内的编辑态用)
           const ref = React.useRef(onBack); ref.current = onBack;
           useEffect(() => {
-            const el = document.querySelector('.rgbsd-page'), y = el ? el.scrollTop : 0;
+            const el = stay ? null : document.querySelector('.rgbsd-page'), y = el ? el.scrollTop : 0;
             if (el) el.scrollTop = 0;
             const me = {};
             backStack.push(me);
@@ -3225,6 +3238,68 @@ canvas[data-home-whale]{display:none}
         }
 
         /**
+         * 客户资料就地编辑(v0.27, 用户 12-21「客户资料是否可以直接在客户资料页内编辑」): 地址 / 联系人 / 客户邮箱 / 备注 / 国家 / 等级。
+         * 名称和区域不能在这里改(用户定)。只把改过的栏交上去; 联系人动过就整份交。保存 = 一笔可撤销的改动, 与助理改的一样留痕。
+         */
+        let ceSeq = 0;
+        function CustomerEdit({ t, c, onDone, onCancel, dirtyRef }) {
+          const contact = c.contact || {};
+          const init = { country: text(c.country), level: text(c.level) || 'D', address: text(c.address), contact_emails: text(contact.emails).split(',').map((x) => x.trim()).filter(Boolean).join(', '), notes: text(c.notes) }; // 邮箱之间补上空格, 好读好改(只在开头整理一次, 不在输入时改人打的字)
+          const initRows = () => arr(c.contacts).map((x) => ({ key: `c${x.contact_id}`, contact_id: x.contact_id, name: text(x.name), title: text(x.title), email: text(x.email), phone: text(x.phone), primary: !!x.primary }));
+          const [f, setF] = useState(init);
+          const [rows, setRows] = useState(() => { const r = initRows(); return r.length ? r : [{ key: `n${++ceSeq}`, name: '', title: '', email: '', phone: '', primary: true }]; });
+          const [busy, setBusy] = useState(false);
+          const [error, setError] = useState('');
+          const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+          const setRow = (key, k, v) => setRows((l) => l.map((x) => (x.key === key ? { ...x, [k]: v } : x)));
+          const primaryKey = (rows.find((x) => x.primary) || rows[0] || {}).key;
+          const diff = () => {
+            const fields = {};
+            Object.keys(init).forEach((k) => { if (f[k].trim() !== init[k].trim()) fields[k] = f[k]; });
+            const pack = (l, pk) => l.filter((x) => x.name.trim() || x.title.trim() || x.email.trim() || x.phone.trim()).map((x) => ({ contact_id: x.contact_id, name: x.name.trim(), title: x.title.trim(), email: x.email.trim(), phone: x.phone.trim(), primary: x.key === pk }));
+            const orig = initRows(), now = pack(rows, primaryKey);
+            const contacts = JSON.stringify(now) !== JSON.stringify(pack(orig, (orig.find((x) => x.primary) || orig[0] || {}).key)) ? now : undefined; // 联系人没动就不交
+            return { fields, contacts, dirty: !!(Object.keys(fields).length || contacts) };
+          };
+          const cur = diff();
+          if (dirtyRef) dirtyRef.current = cur.dirty && !busy;
+          // 编辑到一半按 Esc: 退出编辑而不是离开这一页; 改过东西先问一句
+          useBack(() => { if (busy) return; if (!dirtyRef || !dirtyRef.current || window.confirm(t('ce.leave'))) onCancel(); }, true);
+          useEffect(() => () => { if (dirtyRef) dirtyRef.current = false; }, []);
+          const save = () => {
+            const { fields, contacts } = cur;
+            if (!Object.keys(fields).length && !contacts) { onDone(null); return; }
+            setBusy(true); setError('');
+            api('/customer/save', { id: c.customer_id, fields, contacts }).then((r) => onDone(r || {}), (e) => { setError(e.message); setBusy(false); });
+          };
+          const inp = (value, onChange, ph, extra) => h('input', { className: 'rgbsd-input', value, placeholder: ph, 'aria-label': ph, onChange, disabled: busy, ...(extra || {}) });
+          return h('form', { className: 'rgbsd-ef', onSubmit: (e) => { e.preventDefault(); save(); } },
+            h('label', { htmlFor: 'rgbsd-ce-country' }, t('ce.country')), h('input', { id: 'rgbsd-ce-country', className: 'rgbsd-input', value: f.country, maxLength: 120, onChange: set('country'), disabled: busy }),
+            h('span', { className: 'rgbsd-ef-l' }, t('ce.level')), h('div', { style: { display: 'flex', alignItems: 'center', minHeight: 32 } }, h(Seg, { value: f.level, onPick: (v) => setF((x) => ({ ...x, level: v })), options: ['A', 'B', 'C', 'D'].map((v) => ({ value: v, label: v })) })),
+            h('label', { htmlFor: 'rgbsd-ce-addr' }, t('card.address')), h('input', { id: 'rgbsd-ce-addr', className: 'rgbsd-input', value: f.address, maxLength: 500, placeholder: t('ce.addr.ph'), onChange: set('address'), disabled: busy }),
+            h('span', { className: 'rgbsd-ef-l' }, t('card.contact')), h('div', null,
+              rows.map((x) => h('div', { key: x.key, className: 'rgbsd-ef-p' },
+                h('div', { className: 'rgbsd-ef-ph' },
+                  h('label', null, h('input', { type: 'radio', name: 'rgbsd-ce-primary', checked: x.key === primaryKey, disabled: busy, onChange: () => setRows((l) => l.map((y) => ({ ...y, primary: y.key === x.key }))) }), t('ce.primary')),
+                  h('span', { className: 'rgbsd-grow' }),
+                  h('button', { type: 'button', className: 'rgbsd-linkbtn', style: { color: 'var(--dsw-alias-label-tertiary)' }, disabled: busy, onClick: () => setRows((l) => l.filter((y) => y.key !== x.key)) }, t('ce.remove'))),
+                inp(x.name, (e) => setRow(x.key, 'name', e.target.value), t('ce.name'), { maxLength: 120 }),
+                inp(x.title, (e) => setRow(x.key, 'title', e.target.value), t('ce.title'), { maxLength: 120 }),
+                inp(x.email, (e) => setRow(x.key, 'email', e.target.value), t('dd.email'), { maxLength: 200, type: 'email' }),
+                inp(x.phone, (e) => setRow(x.key, 'phone', e.target.value), t('ce.phone'), { maxLength: 80 }))),
+              rows.length < 20 ? h('button', { type: 'button', className: 'rgbsd-btn', style: { marginTop: rows.length ? 8 : 0 }, disabled: busy, onClick: () => setRows((l) => [...l, { key: `n${++ceSeq}`, name: '', title: '', email: '', phone: '', primary: !l.length }]) }, `+ ${t('ce.add')}`) : null),
+            h('label', { htmlFor: 'rgbsd-ce-mails' }, t('ce.mails')), h('div', null,
+              h('textarea', { id: 'rgbsd-ce-mails', className: 'rgbsd-input', style: { minHeight: 44, overflowWrap: 'anywhere' }, rows: Math.min(4, Math.max(1, Math.ceil(f.contact_emails.length / 38))), value: f.contact_emails, maxLength: 500, onChange: set('contact_emails'), disabled: busy }),
+              h('div', { className: 'rgbsd-ef-tip' }, t('ce.mails.tip'))),
+            h('label', { htmlFor: 'rgbsd-ce-notes' }, t('cd.notes')), h('textarea', { id: 'rgbsd-ce-notes', className: 'rgbsd-input', rows: 3, value: f.notes, maxLength: 4000, onChange: set('notes'), disabled: busy }),
+            error ? h('div', { className: 'rgbsd-warn rgbsd-wrap', role: 'alert', style: { gridColumn: '1 / -1', fontSize: 12 } }, error) : null,
+            h('div', { className: 'rgbsd-ef-foot' },
+              h('span', { className: 'rgbsd-ter rgbsd-grow', style: { fontSize: 12, flexBasis: 160 } }, t('ce.fixed')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', disabled: busy, onClick: onCancel }, t('ce.cancel')),
+              h('button', { type: 'submit', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', disabled: busy }, busy ? t('ce.saving') : t('ce.save'))));
+        }
+
+        /**
          * 客户详情页(v0.24, 用户 12-21: 点客户应该进详情页, 不是跳去对话): 资料 / 项目 / 往来 / 报价与 PI 都在页面里看,
          * 邮件原文就地展开。只看不改; 要办事(记跟进、起草报价、改资料)才交给助理, 话里带上这个客户。
          * focus = 从「在跟项目」那一行点进来时的项目, 往来先只看它。旧版 CRM 给的是精简的那份(往来 5 条), 照样能显示。
@@ -3242,8 +3317,16 @@ canvas[data-home-whale]{display:none}
           const load = useCallback(() => { setError(''); fresh(key, () => api('/customer', { id }), setData, (e) => setError(e.message)); }, [id]);
           useEffect(() => { if (!PREVIEW.customerDetail) load(); }, [load]);
           const [doc, setDoc] = useState(PREVIEW.detailDoc || null); // { no, type }: 从这个客户点开的那份单据
-          useBack(onBack);
-          const back = h(BackBtn, { label: backLabel || t('cd.back'), onBack });
+          const [editing, setEditing] = useState(!!PREVIEW.detailEdit);
+          const dirtyRef = React.useRef(false); // 编辑表单里有没保存的改动(点返回 / 按 Esc 前问一句)
+          const leave = () => { if (!dirtyRef.current || window.confirm(t('ce.leave'))) onBack(); };
+          const [saved, setSaved] = useState(PREVIEW.detailSaved || null); // 刚保存的那一笔(可撤销); { same: true } = 没有改动
+          const myself = useStore(conn).me || {};
+          // 能不能改: 账号有写权限(业务员; 管理员在业务台只看不改) 且 CRM 已支持页内编辑。CRM 还是旧版时退回「改资料」交给助理
+          const canWrite = !!(myself.can || {}).write, canEdit = canWrite && arr(myself.features).includes('customer_edit');
+          const afterSave = (r) => { setEditing(false); setSaved(r && r.change_id ? r : { same: true }); if (r && r.change_id) { delete snap.customers; delete snap.home; load(); } };
+          useBack(() => leave());
+          const back = h(BackBtn, { label: backLabel || t('cd.back'), onBack: () => leave() });
           const c = data && data.customer;
           if (!c) return h('div', { className: 'rgbsd-enter' }, back,
             h(PageHead, { title: text(name) }),
@@ -3273,13 +3356,17 @@ canvas[data-home-whale]{display:none}
               h('div', { className: 'rgbsd-grow' },
                 h('h1', { className: 'rgbsd-wrap' }, text(c.name), h('span', { className: levelClass(c.level), style: { marginLeft: 8, verticalAlign: 3 } }, t('card.level', { level: c.level }))),
                 h('p', null, [c.country, c.region, c.owner ? `${t('cd.owner')} ${c.owner}` : ''].filter(Boolean).join(' · '))),
-              act(t('cd.act.follow'), 'cd.say.follow', true), act(t('cd.act.quote'), 'cd.say.quote'), act(t('cd.act.edit'), 'cd.say.edit'),
+              act(t('cd.act.follow'), 'cd.say.follow', true), act(t('cd.act.quote'), 'cd.say.quote'), canEdit || !canWrite ? null : act(t('cd.act.edit'), 'cd.say.edit'), // 能在页内编辑时不再放「改资料」(交给助理的那个)
               webUrl(c.url) ? h('a', { className: 'rgbsd-btn rgbsd-btn-m', href: c.url, target: '_blank', rel: 'noreferrer', style: { textDecoration: 'none' } }, h(Icon, { name: 'external', size: 14 }), t('card.open')) : null),
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             h('div', { className: 'rgbsd-cd' },
               h('div', { className: 'rgbsd-cd-col' },
-                h(Panel, { title: t('cd.info'), icon: 'customer' },
-                  h('dl', { className: 'rgbsd-cd-kv' },
+                h(Panel, { title: t('cd.info'), icon: 'customer', extra: canEdit && !editing ? h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => { setSaved(null); setEditing(true); } }, h(Icon, { name: 'pen', size: 13 }), h('span', { style: { marginLeft: 4 } }, t('ce.edit'))) : null },
+                  saved && !editing ? h('div', { className: 'rgbsd-row rgbsd-sec', role: 'status', style: { fontSize: 12, margin: '0 0 8px', minHeight: 28 } },
+                    h('span', { className: saved.same ? '' : 'rgbsd-ok', style: { fontWeight: 600 } }, t(saved.same ? 'ce.same' : 'ce.saved')),
+                    saved.same ? null : h('span', { className: 'rgbsd-wrap rgbsd-grow', style: { flexBasis: 120 } }, arr(saved.changes).map((x) => x.label).filter((x, i, l) => l.indexOf(x) === i).join('、')),
+                    saved.change_id ? h(UndoButton, { changeId: saved.change_id, t, onDone: () => { setSaved(null); delete snap.customers; delete snap.home; load(); } }) : null) : null,
+                  editing ? h(CustomerEdit, { t, c, dirtyRef, onDone: afterSave, onCancel: () => setEditing(false) }) : h('dl', { className: 'rgbsd-cd-kv' },
                     dd(t('card.address'), text(c.address), t('card.noAddress')),
                     dd(t('card.contact'), people.length ? people.map((x, i) => h('div', { key: x.contact_id || i, className: 'rgbsd-cd-person' },
                       h('div', null, h('span', { className: 'rgbsd-name' }, text(x.name) || t('card.noName')),

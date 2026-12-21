@@ -1,6 +1,6 @@
 {
   "name": "@rgbs/sales-desk",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "private": true,
   "type": "module",
   "description": "RGBs 业务台：业务员用对话办 CRM 的事。",
