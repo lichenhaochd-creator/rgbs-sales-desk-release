@@ -17,12 +17,14 @@ const PKG = '@rgbs/sales-desk';
 const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 const cleanVer = (v) => String(v || '').replace(/[^0-9.]/g, '').slice(0, 20);
 const rawFile = async (name) => {
-  const res = await fetch(`https://raw.githubusercontent.com/${RELEASE_REPO}/main/${name}`, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+  // 带个每分钟变一次的参数: GitHub 对这类文件有 5 分钟缓存, 刚发版那几分钟会拿到旧版本号
+  const res = await fetch(`https://raw.githubusercontent.com/${RELEASE_REPO}/main/${name}?t=${Math.floor(Date.now() / 60_000)}`, { redirect: 'error', signal: AbortSignal.timeout(6000) });
   return res.ok ? JSON.parse(await res.text()) : null;
 };
 let updateCache = { at: 0, value: null };
 async function checkUpdate() {
-  if (updateCache.value && Date.now() - updateCache.at < 600_000) return updateCache.value;
+  // 查到有新版本: 记 10 分钟; 没有新版本: 只记 90 秒, 免得发版后开着的人要等十来分钟才看到提示(12-21 用户实际遇到)
+  if (updateCache.value && Date.now() - updateCache.at < (updateCache.value.newer ? 600_000 : 90_000)) return updateCache.value;
   let current = '';
   try { current = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version || ''; } catch { /* 读不到就不比 */ }
   let latest = '', pinned = '';
