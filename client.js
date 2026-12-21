@@ -24,7 +24,8 @@ window.__ModuleLoader__.load({
       'rgbs_price_export', // 12-17 补: 此前漏登记, 导出价格表的文件卡在对话里一直没显示
       // 第五批(§7.205)
       'rgbs_revise_pi', 'rgbs_addon_price_change', 'rgbs_model_listing', 'rgbs_company_info', 'rgbs_outreach_list', 'rgbs_draft_emails',
-      'rgbs_radar', 'rgbs_radar_lead', 'rgbs_radar_decide', 'rgbs_radar_status', 'rgbs_radar_convert'];
+      'rgbs_radar', 'rgbs_radar_lead', 'rgbs_radar_decide', 'rgbs_radar_status', 'rgbs_radar_convert',
+      'rgbs_fill_customers']; // 12-21: 交表代补客户资料
 
     const zh = {
       'nav': 'RGBs 业务台',
@@ -100,6 +101,11 @@ window.__ModuleLoader__.load({
       'card.noRecent': '还没有往来记录',
       'card.contact': '联系人',
       'card.noContact': '未填联系人',
+      'card.address': '地址', 'card.noAddress': '未填地址', 'card.primary': '主联系人', 'card.noName': '（未填姓名）', 'card.contactsMore': '还有 {n} 位', 'card.custMail': '客户邮箱',
+      'fill.preview': '补客户资料 · 待确认', 'fill.done': '客户资料已补', 'fill.sum.will': '{n} 个会补上', 'fill.sum.done': '已补 {n} 个', 'fill.sum.same': '{n} 个已有内容', 'fill.sum.miss': '{n} 个没找到', 'fill.sum.many': '{n} 个有重名', 'fill.sum.error': '{n} 个有问题',
+      'fill.st.will': '会补', 'fill.st.done': '已补', 'fill.st.same': '不动', 'fill.st.miss': '没找到', 'fill.st.many': '有重名', 'fill.st.error': '有问题', 'fill.st.empty': '没内容',
+      'fill.same': '要补的栏已有内容', 'fill.many': '对上多个客户：{names}', 'fill.empty': '这一行没有可补的内容', 'fill.miss': '我的客户里没有这家，名字可能写法不同，或还没建档', 'fill.note.fill': '只补空着的栏，已有内容的不动', 'fill.note.over': '表里有的栏会盖掉现有内容',
+      'fill.go': '确认写入', 'fill.go.say': '清单没问题，按这张清单写入。', 'fill.hint': '还没有写入 CRM',
       'card.days': '{n} 天未联系',
       'card.scheduled': '排期 {date}',
       'card.paused': '已暂停',
@@ -427,6 +433,11 @@ window.__ModuleLoader__.load({
       'card.noRecent': 'No activity yet',
       'card.contact': 'Contact',
       'card.noContact': 'No contact on file',
+      'card.address': 'Address', 'card.noAddress': 'No address on file', 'card.primary': 'Primary', 'card.noName': '(no name)', 'card.contactsMore': '{n} more', 'card.custMail': 'Customer emails',
+      'fill.preview': 'Fill customer details · to confirm', 'fill.done': 'Customer details filled', 'fill.sum.will': '{n} to fill', 'fill.sum.done': '{n} filled', 'fill.sum.same': '{n} already set', 'fill.sum.miss': '{n} not found', 'fill.sum.many': '{n} ambiguous', 'fill.sum.error': '{n} with problems',
+      'fill.st.will': 'To fill', 'fill.st.done': 'Filled', 'fill.st.same': 'Kept', 'fill.st.miss': 'Not found', 'fill.st.many': 'Ambiguous', 'fill.st.error': 'Problem', 'fill.st.empty': 'Empty',
+      'fill.same': 'These fields already have content', 'fill.many': 'Matches several customers: {names}', 'fill.empty': 'Nothing to fill in this row', 'fill.miss': 'Not among my customers. The name may be written differently, or not on file yet', 'fill.note.fill': 'Only empty fields are filled', 'fill.note.over': 'Fields in the sheet overwrite existing content',
+      'fill.go': 'Confirm and write', 'fill.go.say': 'The list looks right, write it in.', 'fill.hint': 'Nothing written to CRM yet',
       'card.days': '{n} days since contact',
       'card.scheduled': 'Scheduled {date}',
       'card.paused': 'Paused',
@@ -1343,7 +1354,11 @@ canvas[data-home-whale]{display:none}
           const projects = arr(m.open_projects);
           const shown = projects.slice(0, 5);
           const contact = m.contact || {};
+          // 迁移 081: 地址一栏 + 多位联系人(主联系人在前); 旧版 CRM 没有 contacts 时退回原来的一行
+          const people = Array.isArray(m.contacts) ? m.contacts : null;
           const contactLine = [contact.name, text(contact.emails).split(',').slice(0, 2).join(', '), contact.phone].filter(Boolean).join(' · ');
+          const info = (label, value, empty) => h('div', { className: 'rgbsd-row rgbsd-sec', style: { fontSize: 12, alignItems: 'baseline', flexWrap: 'nowrap' } },
+            h('span', { className: 'rgbsd-ter', style: { flex: 'none', width: 56 } }, label), h('span', { className: value ? 'rgbsd-wrap' : 'rgbsd-ter rgbsd-wrap', style: { minWidth: 0 } }, value || empty));
           return h('div', { className: 'rgbsd rgbsd-card' },
             h('div', { className: 'rgbsd-head' },
               h('span', { className: 'rgbsd-title rgbsd-wrap' }, m.name),
@@ -1351,7 +1366,18 @@ canvas[data-home-whale]{display:none}
               h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, [m.region, m.country, m.owner].filter(Boolean).join(' · ')),
               h('span', { className: 'rgbsd-grow' }),
               h(OpenLink, { url: m.url, t })),
-            h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, `${t('card.contact')}：${contactLine || t('card.noContact')}`),
+            people ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 2 } },
+              info(t('card.address'), text(m.address), t('card.noAddress')),
+              people.length ? people.slice(0, 3).map((x, i) => h('div', { key: x.contact_id || i, className: 'rgbsd-row rgbsd-sec', style: { fontSize: 12, alignItems: 'baseline', flexWrap: 'nowrap' } },
+                h('span', { className: 'rgbsd-ter', style: { flex: 'none', width: 56 } }, i === 0 ? t('card.contact') : ''),
+                h('span', { className: 'rgbsd-wrap', style: { minWidth: 0 } },
+                  h('span', { className: 'rgbsd-name' }, text(x.name) || t('card.noName')),
+                  x.primary && people.length > 1 ? h('span', { className: 'rgbsd-badge rgbsd-t-c', style: { marginLeft: 6 } }, t('card.primary')) : null,
+                  h('span', { className: 'rgbsd-ter' }, [text(x.title), text(x.email), text(x.phone)].filter(Boolean).map((v) => ` · ${v}`).join('')))))
+                : info(t('card.contact'), '', t('card.noContact')),
+              people.length > 3 ? info('', '', t('card.contactsMore', { n: people.length - 3 })) : null,
+              info(t('card.custMail'), text(contact.emails).split(',').filter(Boolean).slice(0, 3).join(', ') + (text(contact.emails).split(',').filter(Boolean).length > 3 ? ' …' : ''), '—'))
+              : h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, `${t('card.contact')}：${contactLine || t('card.noContact')}`),
             h('div', { className: 'rgbsd-label' }, t('card.projects')),
             shown.length ? h('div', null, shown.map((p) => h('div', { key: p.project_id, className: 'rgbsd-static' },
               h('div', { className: 'rgbsd-row' },
@@ -1973,6 +1999,30 @@ canvas[data-home-whale]{display:none}
             m.total > items.length ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 6 } }, t('cust.more', { n: items.length })) : null);
         }
 
+        // ---------- 交表代补客户资料(12-21) ----------
+        // 第一步是核对清单(什么都没写), 用户看过点「确认写入」→ 由助理带 apply 再调一次; 写入后每个客户一笔, 可撤销。
+        const fillTone = { will: 'c', done: 'ok', same: 'd', miss: 'a', many: 'b', error: 'a', empty: 'd' };
+        function FillCard({ m, t, inputActions }) {
+          const items = arr(m.items), c = m.counts || {};
+          const sums = [[m.applied ? 'done' : 'will', m.applied ? c.done : c.will], ['same', c.same], ['miss', c.miss], ['many', c.many], ['error', c.error]].filter((x) => x[1] > 0);
+          return h('div', { className: 'rgbsd rgbsd-card' },
+            h('div', { className: 'rgbsd-head' },
+              h('span', { className: 'rgbsd-title' }, t(m.applied ? 'fill.done' : 'fill.preview')),
+              h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, sums.map((x) => t(`fill.sum.${x[0]}`, { n: x[1] })).join(' · '))),
+            h('div', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t(m.overwrite ? 'fill.note.over' : 'fill.note.fill')),
+            h(Paged, { className: 'rgbsd-list', size: 5 }, items.map((x, i) => h('div', { key: i, className: 'rgbsd-static' },
+              h('div', { className: 'rgbsd-row' },
+                h('span', { className: `rgbsd-badge rgbsd-t-${fillTone[x.state] || 'd'}` }, t(`fill.st.${x.state}`)),
+                h('span', { className: 'rgbsd-name rgbsd-wrap rgbsd-grow', style: { flexBasis: 140 } }, text(x.customer || x.said)),
+                x.customer && text(x.said) && text(x.said) !== text(x.customer) ? h('span', { className: 'rgbsd-ter rgbsd-wrap', style: { fontSize: 12 } }, text(x.said)) : null),
+              h('div', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12, marginTop: 2 } },
+                x.state === 'will' || x.state === 'done' ? arr(x.changes).map((ch, j) => h('div', { key: j }, h('span', { className: 'rgbsd-ter' }, `${text(ch.label)}　`), ch.from && ch.from !== '—' ? `${text(ch.from)} → ${text(ch.to)}` : text(ch.to)))
+                  : x.state === 'same' ? t('fill.same') : x.state === 'many' ? t('fill.many', { names: arr(x.candidates).map((y) => text(y.name)).join('、') }) : x.state === 'empty' ? t('fill.empty') : x.state === 'miss' ? t('fill.miss') : text(x.message))))),
+            !m.applied && c.will > 0 ? h('div', { className: 'rgbsd-row', style: { marginTop: 8 } },
+              h('span', { className: 'rgbsd-ter rgbsd-grow', style: { fontSize: 12 } }, t('fill.hint')),
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-solid', onClick: () => say(inputActions, t('fill.go.say')) }, t('fill.go'))) : null);
+        }
+
         // ---------- 客户雷达(§7.205) ----------
         const verdictClass = (v) => `rgbsd-badge rgbsd-t-${({ '合格': 'ok', '低分': 'b', '已淘汰': 'a' })[v] || 'd'}`;
         function RadarCard({ m, t, inputActions }) {
@@ -2140,6 +2190,7 @@ canvas[data-home-whale]{display:none}
           quote_form: (m) => m.form_id && m.body && Array.isArray(m.screens),
           // 第五批(§7.205)
           outreach: (m) => Array.isArray(m.items),
+          fill: (m) => Array.isArray(m.items),
           drafts: (m) => Array.isArray(m.drafts) && m.drafts.length,
           radar: (m) => Array.isArray(m.items) && Array.isArray(m.counts),
           lead: (m) => m.lead_id && m.name,
@@ -2171,6 +2222,7 @@ canvas[data-home-whale]{display:none}
           if (m.kind === 'draft') return h(DraftCard, { m, t });
           if (m.kind === 'drafts') return h(DraftsCard, { m, t });
           if (m.kind === 'outreach') return h(OutreachCard, { m, t, inputActions });
+          if (m.kind === 'fill') return h(FillCard, { m, t, inputActions });
           if (m.kind === 'radar') return h(RadarCard, { m, t, inputActions });
           if (m.kind === 'lead') return h(LeadCard, { m, t, inputActions });
           if (m.kind === 'prices') return h(PricesCard, { m, t });
@@ -2192,6 +2244,7 @@ canvas[data-home-whale]{display:none}
           if (m.kind === 'draft') return `${t('draft.title')} · ${text(m.subject)}`;
           if (m.kind === 'drafts') return t('drafts.title', { n: arr(m.drafts).length });
           if (m.kind === 'outreach') return t('out.title', { total: m.total || 0 });
+          if (m.kind === 'fill') return t(m.applied ? 'fill.done' : 'fill.preview');
           if (m.kind === 'radar') return t('radar.title', { tab: text(m.tab_label), total: m.total || 0 });
           if (m.kind === 'lead') return `${t('radar.lead')} · ${text(m.name)}`;
           if (m.kind === 'prices') return t('price.title', { q: text(m.q) });
@@ -2274,17 +2327,28 @@ canvas[data-home-whale]{display:none}
          *   · 这一轮办了事(有上面两类卡) → 查询卡一张都不显示: 那些是办事前的准备;
          *   · 这一轮查了很多次(超过 4 次) → 也不显示: 这是在做分析, 答案在文字里;
          *   · 其余(最多查了 4 次): 留最后三张不同种类的查询卡(如「看看某客户」= 客户 + 邮件 + 报价)。今日待办 / 跟进清单是助理最爱顺手查的背景, 只有这一轮查的全是它们(= 用户问的就是这个)才显示;
-         *   · 空结果只在它是唯一一张时显示。
+         *   · 空结果只在它是唯一一张时显示;
+         *   · 同一轮里写了又被助理自己撤掉的, 回执和撤销都不显示。
          */
         function pickTurnCards(cards) {
-          const isWrite = (m) => m.kind === 'receipt' || m.kind === 'draft' || m.kind === 'drafts' || m.kind === 'undone' || m.kind === 'pending' || m.kind === 'file' || m.kind === 'quote_form' || (m.kind === 'doc' && m.change_id);
+          const isWrite = (m) => m.kind === 'receipt' || m.kind === 'draft' || m.kind === 'drafts' || m.kind === 'undone' || m.kind === 'pending' || m.kind === 'file' || m.kind === 'quote_form' || m.kind === 'fill' || (m.kind === 'doc' && m.change_id);
           const isEmpty = (m) => m.kind === 'empty' || ((m.kind === 'emails' || m.kind === 'docs' || m.kind === 'inquiries' || m.kind === 'review' || m.kind === 'followups' || m.kind === 'outreach' || m.kind === 'radar') && !arr(m.items).length)
             || (m.kind === 'prices' && !arr(m.models).length && !arr(m.options).length && !arr(m.accessories).length);
           const isBackground = (m) => m.kind === 'today' || m.kind === 'followups';
           const keep = new Set();
           const readIdx = [];
+          // 助理在同一轮里自己又撤掉的写入, 结果等于没发生: 原回执和「已撤销」那一行都不显示, 只留最后算数的
+          // (生产记录 12-17: 一条跟进先记成两条、撤两条、合并重记, 用户看到三张回执加两行撤销)。
+          const gone = new Set();
           cards.forEach((c, i) => {
             const m = c.meta;
+            if (m.kind !== 'undone' || !m.change_id) return;
+            const j = cards.findIndex((x, k) => k < i && x.meta.kind !== 'undone' && x.meta.change_id === m.change_id);
+            if (j >= 0) { gone.add(i); gone.add(j); }
+          });
+          cards.forEach((c, i) => {
+            const m = c.meta;
+            if (gone.has(i)) return;
             if (isWrite(m)) keep.add(i);
             else if (m.kind === 'choose') { if (i === cards.length - 1) keep.add(i); }
             else readIdx.push(i);
@@ -2916,7 +2980,20 @@ canvas[data-home-whale]{display:none}
          */
         function FootInner({ wide, t }) {
           const c = useStore(conn);
-          useEffect(() => { loadConn(false); const id = setInterval(() => loadConn(true), 5 * 60 * 1000); return () => clearInterval(id); }, []);
+          useEffect(() => {
+            // 每 5 分钟取一次, 为的是「待审批」数字不旧。只在有人在用的时候取: 窗口看不见、或 10 分钟没有任何操作就跳过,
+            // 人回来(点了、按了键、窗口重新露出)再补一次。原来不分昼夜一直取, 一台开着的电脑一天要连 CRM 近 300 次。
+            loadConn(false);
+            const EVERY = 5 * 60 * 1000, IDLE = 10 * 60 * 1000;
+            let at = Date.now(), active = Date.now();
+            const refresh = () => { if (document.hidden || Date.now() - at < EVERY - 1000) return; at = Date.now(); loadConn(true); };
+            const id = setInterval(() => { if (Date.now() - active < IDLE) refresh(); }, EVERY);
+            const alive = () => { active = Date.now(); refresh(); };
+            const evs = ['pointerdown', 'keydown', 'focus'];
+            evs.forEach((e) => window.addEventListener(e, alive, { passive: true }));
+            document.addEventListener('visibilitychange', alive);
+            return () => { clearInterval(id); evs.forEach((e) => window.removeEventListener(e, alive)); document.removeEventListener('visibilitychange', alive); };
+          }, []);
           if (c.status !== 'ready') return null;
           const rail = wide ? undefined : '';
           const label = (s2) => (wide ? h('span', { className: 'rgbsd-one' }, s2) : null);
