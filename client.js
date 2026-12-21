@@ -3385,7 +3385,7 @@ canvas[data-home-whale]{display:none}
           const runUpdate = () => {
             setUpdErr(''); setPhase('running');
             api('/update/run', {}).then((r) => { if (r && r.restart) setPhase('restart'); else watchUpdate(); },
-              // 插件说了原因(连不上 GitHub 等) = 没动过, 直接告诉人; 请求断了 = 正在换插件, 等它起来
+              // 插件说了原因(连不上下载地址等) = 没动过, 直接告诉人; 请求断了 = 正在换插件, 等它起来
               (e) => { if (e instanceof TypeError || /^HTTP /.test(e.message)) watchUpdate(); else { setUpdErr(e.message); setPhase('failed'); } });
           };
           const copySpec = () => { try { navigator.clipboard.writeText(text(upd.spec)); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch (e) { /* 复制不了就照着地址手填 */ } };

@@ -13,6 +13,14 @@ import { createFiles } from './lib/files.js';
 
 // 成品仓库(公开, 只放可安装的文件): 业务员从这里装和更新; 页面据此提示有没有新版本。只读公开文件, 不带任何凭据。
 const RELEASE_REPO = 'lichenhaochd-creator/rgbs-sales-desk-release';
+// 下载地址(用户 12-21 定: 安装和更新都从公司自己的 Cloudflare 数据桶走, 不靠 GitHub —— 同事电脑上 git 不一定能用, 国内也常连不上 GitHub)。
+// 桶里每版一个压缩包 rgbs-sales-desk-<版本>.tgz, 另有 latest.json = { version, url }。GitHub 成品仓库留作备用: 桶读不到时才看它。
+const BUCKET = 'https://desk.rgb-shine.com';
+const BUCKET_HOST = 'desk.rgb-shine.com';
+const bucketFile = async (name) => {
+  const res = await fetch(`${BUCKET}/${name}`, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+  return res.ok ? JSON.parse(await res.text()) : null;
+};
 const PKG = '@rgbs/sales-desk';
 const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 const cleanVer = (v) => String(v || '').replace(/[^0-9.]/g, '').slice(0, 20);
@@ -27,30 +35,40 @@ async function checkUpdate() {
   if (updateCache.value && Date.now() - updateCache.at < (updateCache.value.newer ? 600_000 : 90_000)) return updateCache.value;
   let current = '';
   try { current = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version || ''; } catch { /* 读不到就不比 */ }
-  let latest = '', pinned = '';
+  let latest = '', pinned = '', url = '';
   try {
+    // 先看数据桶: 网址必须正是「桶 + 这一版的包名」, 别的一概不认(latest.json 即使被改, 也指不到别处去)
+    const b = await bucketFile('latest.json').catch(() => null);
+    const v = cleanVer(b && b.version);
+    if (v && String(b.url) === `${BUCKET}/rgbs-sales-desk-${v}.tgz`) { latest = v; url = String(b.url); }
+  } catch { /* 桶读不到: 往下看 GitHub */ }
+  if (!latest) try {
     // latest.json(发版脚本写的): 最新版本号 + 那一版成品的提交号。一键更新要用「钉到某次提交」的地址, DSH 才肯原地替换。
     const l = await rawFile('latest.json').catch(() => null);
     if (l && /^[0-9a-f]{40}$/.test(String(l.commit || ''))) { latest = cleanVer(l.version); pinned = `github:${RELEASE_REPO}#${l.commit}`; }
     if (!latest) latest = cleanVer((await rawFile('package.json') || {}).version);
   } catch { /* 连不上 GitHub: 不提示 */ }
-  const value = { current, latest, newer: !!(current && latest && newer(latest, current)), spec: pinned || `github:${RELEASE_REPO}`, pinned };
+  const value = { current, latest, newer: !!(current && latest && newer(latest, current)), spec: url || pinned || `github:${RELEASE_REPO}`, pinned, url };
   if (latest) updateCache = { at: Date.now(), value };
   return value;
 }
 /**
  * 这份插件是怎么装的, 决定能不能一键更新:
- *   update  = 从成品仓库装、且地址钉到某次提交 → 用 DSH 的 updateBundle(失败会自动装回原版本);
- *   install = 从成品仓库装、但地址没钉提交(早先的装法) → 用钉了提交的地址再装一次盖过去, 之后就是 update;
+ *   install = 数据桶里有新版本(平常都是这样) → 用新版本的压缩包网址再装一次盖过去(DSH: 换一个地址添加 = 替换);
+ *             从桶装的、早先从 GitHub 成品仓库装的都走这条, 后者借此换到桶上;
+ *   update  = 桶读不到、只有 GitHub 可用, 且是钉了提交的 Git 安装 → 用 DSH 的 updateBundle(失败会自动装回原版本);
  *   manual  = 开发目录链接 / 别的来源 / 拿不到插件管理服务 → 不自动动它, 只给地址。
  */
-async function installMode(pm) {
+async function installMode(pm, u) {
   if (!pm || typeof pm.listBundles !== 'function') return 'manual';
   try {
     const b = (await pm.listBundles({ names: [PKG] }) || []).find((x) => x && x.name === PKG);
     const source = String((b && b.source) || '').toLowerCase();
-    if (!b || !b.installed || !source.includes(RELEASE_REPO.toLowerCase())) return 'manual';
-    return b.update === 'git' ? 'update' : 'install';
+    const fromRepo = source.includes(RELEASE_REPO.toLowerCase());
+    if (!b || !b.installed || !(fromRepo || source.includes(BUCKET_HOST))) return 'manual';
+    if (u.url) return 'install';
+    if (fromRepo && u.pinned) return b.update === 'git' ? 'update' : 'install';
+    return 'manual';
   } catch { return 'manual'; }
 }
 // 更新时本插件会被换掉, 结果没法从这次请求带回去: 开始前在临时目录记一笔「要更新到哪一版」, 新装好的(或被装回的旧版)起来后据此告诉页面成没成。
@@ -284,28 +302,28 @@ export function apply(ctx) {
     'POST /mail': async (body) => crm.email(Number(body.id)),
     'GET /update': async () => {
       const u = await checkUpdate();
-      const mode = u.newer && u.pinned ? await installMode(get('pluginManager')) : 'manual';
+      const mode = u.newer ? await installMode(get('pluginManager'), u) : 'manual';
       return { ...u, auto: mode !== 'manual', ...(await updateMark(u.current)) };
     },
-    // 一键更新: 只装成品仓库里 latest.json 指的那一版(地址由本插件拼, 页面传不进别的地址)
+    // 一键更新: 只装数据桶(读不到时是成品仓库)里 latest.json 指的那一版(地址由本插件拼, 页面传不进别的地址)
     'POST /update/run': async () => {
       const pm = get('pluginManager');
       const u = await checkUpdate();
-      const mode = u.newer && u.pinned ? await installMode(pm) : 'manual';
+      const mode = u.newer ? await installMode(pm, u) : 'manual';
       if (mode === 'manual') throw new CrmError('no_auto_update', '这台电脑上不能自动更新，请按下面的地址手动更新。', 409);
       if (updating) return { started: true };
       updating = true;
       try {
         await writeFile(UPDATE_MARK, JSON.stringify({ to: u.latest, at: Date.now() }));
         const r = mode === 'update' ? await pm.updateBundle(PKG, u.latest, { spec: u.pinned })
-          : { result: await pm.installBundle(u.pinned, { expected: { name: PKG, version: u.latest } }) };
+          : { result: await pm.installBundle(u.url || u.pinned, { expected: { name: PKG, version: u.latest } }) };
         const res = (r && r.result) || {};
         if (res.application === 'applied' || res.application === 'restart-required') {
           updateCache = { at: 0, value: null };
           return { ok: true, restart: res.application === 'restart-required' };
         }
         await rm(UPDATE_MARK, { force: true });
-        throw new CrmError('update_failed', res.failedAt === 'spec-host' ? '连不上 GitHub，没有更新。请检查网络后再试。' : '更新没有成功，现在仍是原来的版本。可以按下面的地址手动更新。', 409);
+        throw new CrmError('update_failed', res.failedAt === 'spec-host' ? (u.url ? '连不上下载地址，没有更新。请检查网络后再试。' : '连不上 GitHub，没有更新。请检查网络后再试。') : '更新没有成功，现在仍是原来的版本。可以按下面的地址手动更新。', 409);
       } catch (e) {
         if (e instanceof CrmError) throw e;
         await rm(UPDATE_MARK, { force: true }).catch(() => {});
