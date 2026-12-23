@@ -7,7 +7,7 @@
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { createCrm, CrmError, DEFAULT_BASE_URL, allowedBase } from './lib/crm.js';
+import { createCrm, CrmError, DEFAULT_BASE_URL, allowedBase, withOrigin } from './lib/crm.js';
 import { createTools, PROMPT, toolAllowed, accountNote } from './lib/tools.js';
 import { createFiles } from './lib/files.js';
 
@@ -154,7 +154,8 @@ export function apply(ctx) {
   };
   for (const tool of allTools) {
     const run = tool.execute;
-    tool.execute = async (args, exec) => { try { return await run(args, exec); } finally { meDrop(); if (Date.now() - syncedAt > 60000) sync().catch(() => {}); } };
+    // 带上「哪段对话、哪个工具」, CRM 的调用记录里就能把一件事用掉的请求归到一起(只是标记, 取不到也照常办)
+    tool.execute = async (args, exec) => { try { return await withOrigin({ session: exec && exec.agent && exec.agent.id, tool: tool.name }, () => run(args, exec)); } finally { meDrop(); if (Date.now() - syncedAt > 60000) sync().catch(() => {}); } };
   }
   ctx.effect(() => {
     apply_(null, false); // 先只放「今日」, 取到账号后按权限补齐
@@ -206,6 +207,9 @@ export function apply(ctx) {
     },
     // 首页(工作台 + 业务概览): 各块各取各的, 某一块没权限或出错就不带那一块, 不拖累整页
     'GET /home': async () => {
+      // CRM 支持一次给齐(features 里有 home)就只发一个请求; 不支持(旧版 CRM)或这一趟没成, 照原来的办法各取各的
+      const known_ = known && account && (account.features || []).includes('home');
+      if (known_) { try { const all = await crm.home(); if (all && all.me) { meAt = Date.now(); meP = Promise.resolve(all.me); return all; } } catch (e) { if (e && (e.status === 401 || e.status === 403)) throw e; } }
       const me = await meNow();
       const soft = (p) => p.then((r) => r, () => null);
       const sales = me.role !== 'inquiry';
@@ -352,7 +356,7 @@ export function apply(ctx) {
       path: ROUTE + path,
       handler: (req, res) => {
         if (method === 'POST' && !READ_POSTS.has(path)) meDrop(); // 页面上按了会改东西的按钮: 账号那几个数字可能变了
-        handle(req, res, method, run).catch((e) => send(res, 500, { error: { code: 'internal', message: message(e) } }));
+        withOrigin({ tool: `page:${path}` }, () => handle(req, res, method, run)).catch((e) => send(res, 500, { error: { code: 'internal', message: message(e) } }));
       },
     }));
   }

@@ -9,7 +9,7 @@ DeepSeek Harness（DSH）插件：在对话里办 RGBs CRM 的事——查客户
 1. 打开 DSH → 插件（Plugins）→ 添加插件，填下面这个地址：
 
    ```
-   https://desk.rgb-shine.com/rgbs-sales-desk-0.29.0.tgz
+   https://desk.rgb-shine.com/rgbs-sales-desk-0.30.0.tgz
    ```
 
 2. 登录 CRM 网页，点右上角的钥匙图标，生成你自己的 Key 并复制。
