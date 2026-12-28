@@ -60,8 +60,14 @@ window.__ModuleLoader__.load({
       'theme': 'RGBs 主题', 'theme.tip': '给整个界面换上 RGBs 的蓝色配色（浅色、深色各一套，跟着 DSH 的外观设置走）；随时可以关掉，只影响这台电脑',
       'disconnect.confirm': '断开后助理不能再读写 CRM，Key 会从这台电脑上清除。确定断开？',
       'loading': '加载中…', 'refreshing': '正在刷新',
+      'set.summary': '连接 CRM 的 Key、配色和版本',
+      'set.conn': 'CRM 连接', 'set.conn.off': '还没有连接。填入你的 Key 后助理才能读写 CRM。', 'set.conn.at': '地址 {url}',
+      'set.theme': 'RGBs 主题', 'set.theme.d': '给整个界面换上 RGBs 的蓝色配色，浅色、深色各一套；只影响这台电脑。',
+      'set.ver': '版本', 'set.ver.cur': '当前 {v}', 'set.ver.latest': '已是最新。', 'set.ver.new': '有新版本 {latest}。', 'set.ver.checking': '正在检查…',
+      'set.open.h': '业务台页面', 'set.open': '打开业务台', 'set.open.d': '今日工作台、客户、价格表、报价与 PI 都在侧栏的业务台里。',
+      'act.title': '业务台已启用', 'act.body': '还差一步：填入你的 Key。登录 CRM 网页，点右上角的钥匙图标生成。', 'act.go': '去填 Key', 'act.later': '以后再说',
       'retry': '重试',
-      'conn.down': 'CRM 暂时连不上。你的 Key 还保存着，不用重填，稍等一下再试。',
+      'conn.down': 'CRM 暂时连不上。你的 Key 还保存着，不用重填，稍等一下再试。', 'conn.at': '现在连的地址是 {url}，不是公司的正式地址。', 'conn.change': '换 Key 或地址',
       'role.admin': '管理员',
       'count.followups': '该跟进',
       'count.inquiries': '新询盘',
@@ -546,8 +552,14 @@ window.__ModuleLoader__.load({
       'theme': 'RGBs theme', 'theme.tip': 'Give the whole app the RGBs blue look (light and dark, following the app appearance). Turn it off any time; this computer only',
       'disconnect.confirm': 'The assistant will no longer read or change the CRM, and the key is removed from this computer. Disconnect?',
       'loading': 'Loading…', 'refreshing': 'Refreshing',
+      'set.summary': 'CRM key, theme and version',
+      'set.conn': 'CRM connection', 'set.conn.off': 'Not connected yet. Enter your key so the assistant can read and change the CRM.', 'set.conn.at': 'Address {url}',
+      'set.theme': 'RGBs theme', 'set.theme.d': 'Give the whole app the RGBs blue look, light and dark. This computer only.',
+      'set.ver': 'Version', 'set.ver.cur': 'Current {v}', 'set.ver.latest': 'Up to date.', 'set.ver.new': 'Version {latest} is available.', 'set.ver.checking': 'Checking…',
+      'set.open.h': 'Sales Desk page', 'set.open': 'Open Sales Desk', 'set.open.d': "Today's desk, customers, price list, quotes and PIs are under Sales Desk in the sidebar.",
+      'act.title': 'Sales Desk is on', 'act.body': 'One more step: enter your key. Sign in to the CRM website and click the key icon at the top right to create one.', 'act.go': 'Enter key', 'act.later': 'Later',
       'retry': 'Retry',
-      'conn.down': 'The CRM is unreachable right now. Your Key is still saved — no need to re-enter it. Try again in a moment.',
+      'conn.down': 'The CRM is unreachable right now. Your Key is still saved — no need to re-enter it. Try again in a moment.', 'conn.at': 'It is set to {url}, which is not the company address.', 'conn.change': 'Change key or address',
       'role.admin': 'Admin',
       'count.followups': 'Follow-ups due',
       'count.inquiries': 'New inquiries',
@@ -1127,6 +1139,7 @@ canvas[data-home-whale]{display:none}
 .rgbsd-btn-solid,.rgbsd-btn-solid:hover{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}
 .rgbsd-btn-solid:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-button-primary-fill))}
 .rgbsd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.rgbsd-kpis:empty{display:none}
 .rgbsd-kpi{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-card-fill);padding:14px 16px 12px;color:inherit;font:inherit;cursor:pointer;transition:translate .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .18s ease}
 .rgbsd-kpi-l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .rgbsd-kpi-l .rgbsd-ic{color:var(--dsw-alias-state-business-primary);opacity:.75}
@@ -1217,6 +1230,25 @@ canvas[data-home-whale]{display:none}
 .rgbsd-section{margin-top:26px}
 .rgbsd-section h2{font-size:14px;font-weight:600;margin:0 0 6px}
 .rgbsd-form{max-width:440px;margin-top:20px}
+.rgbsd-set{display:flex;flex-direction:column}
+.rgbsd-set-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--dsw-alias-border-l1);min-width:0}
+.rgbsd-set-row:first-child{border-top:0;padding-top:0}
+.rgbsd-set-txt{flex:1 1 0;min-width:0}
+.rgbsd-set-h{font-size:14px;font-weight:600;line-height:1.4}
+.rgbsd-set-d{margin-top:2px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}
+.rgbsd-set-sub{padding:0 0 14px}
+.rgbsd-set-sub .rgbsd-form{margin-top:0}
+.rgbsd-set-sub .rgbsd-update{margin-top:0}
+.rgbsd-set-sub .rgbsd-banner{margin-top:0!important}
+.rgbsd-set-swbtn{border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;flex:none}
+.rgbsd-set .rgbsd-sw{width:32px;height:18px;border-radius:9px}
+.rgbsd-set .rgbsd-sw::after{width:14px;height:14px;background:var(--dsw-alias-switch-thumb,#fff)}
+.rgbsd-set .rgbsd-sw[data-on]::after{transform:translateX(14px)}
+@media (max-width:520px){.rgbsd-set-row{flex-wrap:wrap;gap:10px}.rgbsd-set-txt{flex-basis:100%}}
+.rgbsd-act{position:fixed;right:24px;bottom:24px;z-index:60;width:320px;max-width:calc(100vw - 32px);padding:16px;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-card-fill,var(--dsw-alias-background-primary,#fff));box-shadow:0 8px 28px rgba(0,0,0,.14)}
+.rgbsd-act-h{font-size:14px;font-weight:600}
+.rgbsd-act-b{margin:6px 0 14px;font-size:13px;line-height:1.55;color:var(--dsw-alias-label-secondary)}
+.rgbsd-act-f{display:flex;gap:8px;justify-content:flex-end}
 .rgbsd-field{display:block;margin-top:14px}
 .rgbsd-field span{display:block;font-size:12px;color:var(--dsw-alias-label-secondary);margin-bottom:4px}
 .rgbsd-input{width:100%;height:36px;padding:0 10px;border-radius:var(--dsw-radius-sm,8px);border:1px solid var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:14px}
@@ -1485,6 +1517,8 @@ canvas[data-home-whale]{display:none}
     const statusClass = (s) => `rgbsd-badge rgbsd-t-${({ '进行中': 'c', '暂停': 'b', '已转订单': 'ok', '丢单': 'a' })[s] || 'd'}`;
     const arr = (v) => (Array.isArray(v) ? v : []);
     const text = (v) => (v == null ? '' : String(v));
+    /** 这套 CRM 装着这个模块吗(CRM §7.247: /me 的 modules)。旧版 CRM 不报这一栏, 当作都装着。模块没装的, 页面上相应的入口、数字、按钮一律不出现(用户 12-28)。 */
+    const modOn = (me, m) => !me || !Array.isArray(me.modules) || me.modules.includes(m);
 
     return {
       inject: ['slots', 'locale'],
@@ -1653,6 +1687,7 @@ canvas[data-home-whale]{display:none}
         // ---------- 共享状态 ----------
         // PREVIEW: 只给 dev/home.cjs 出静态截图用(服务端渲染不跑 effect, 要把数据预先放好); 正常运行时不存在
         const PREVIEW = (typeof globalThis !== 'undefined' && globalThis.__RGBSD_PREVIEW__) || {};
+        const OFFICIAL_URL = 'https://crm.rgb-shine.com';
         const conn = createStore(PREVIEW.conn || { status: 'loading' }); // loading | ready
         if (PREVIEW.capture) PREVIEW.capture.theme = THEME; // 给 dev 预览取配色表
         let connLoading = null;
@@ -1784,9 +1819,10 @@ canvas[data-home-whale]{display:none}
           const Num = (n) => h('b', { className: n ? '' : 'rgbsd-zero' }, n || 0);
           return h('div', { className: 'rgbsd-tiles' },
             h('button', { type: 'button', className: 'rgbsd-tile', onClick: onFollowups }, Num(c.followups_due), h('span', null, t('count.followups'))),
-            onInquiries ? h('button', { type: 'button', className: 'rgbsd-tile', onClick: onInquiries }, Num(c.new_inquiries), h('span', null, t('count.inquiries')))
+            // 新询盘、待确认邮件属于 CRM 的邮件模块: 没装就不摆这两格
+            !modOn(me, 'email') ? null : onInquiries ? h('button', { type: 'button', className: 'rgbsd-tile', onClick: onInquiries }, Num(c.new_inquiries), h('span', null, t('count.inquiries')))
               : h('a', { className: 'rgbsd-tile', href: `${base}/new-inquiries`, target: '_blank', rel: 'noreferrer' }, Num(c.new_inquiries), h('span', null, t('count.inquiries'))),
-            onReview ? h('button', { type: 'button', className: 'rgbsd-tile', onClick: onReview }, Num(c.review_emails), h('span', null, t('count.review')))
+            !modOn(me, 'email') ? null : onReview ? h('button', { type: 'button', className: 'rgbsd-tile', onClick: onReview }, Num(c.review_emails), h('span', null, t('count.review')))
               : h('a', { className: 'rgbsd-tile', href: `${base}/review-emails`, target: '_blank', rel: 'noreferrer' }, Num(c.review_emails), h('span', null, t('count.review'))),
           );
         }
@@ -2932,8 +2968,8 @@ canvas[data-home-whale]{display:none}
         // send = 点了直接发出去(不需要补内容的查询); 否则把一句带(括号占位)的话填进输入框, 补完再发。
         // 每种账号各一套(用户 12-17 定按角色分): 要调某个角色的按钮, 改 STARTER_SETS 里那一行的清单和顺序就行。
         const STARTER_DEFS = {
-          newCustomer: { need: 'write' }, newProject: { need: 'write' }, mail: { need: 'crm', send: true }, price: { need: 'any' }, quote: { need: 'any' }, revise: { need: 'any' }, outreach: { need: 'crm' },
-          transfer: { need: 'transfer' }, approvals: { need: 'approve', send: true, count: 'approvals' }, priceChange: { need: 'edit_prices' },
+          newCustomer: { need: 'write' }, newProject: { need: 'write' }, mail: { need: 'crm', send: true, mod: 'email' }, price: { need: 'any', mod: 'quote' }, quote: { need: 'any', mod: 'quote' }, revise: { need: 'any', mod: 'quote' }, outreach: { need: 'crm' },
+          transfer: { need: 'transfer' }, approvals: { need: 'approve', send: true, count: 'approvals', mod: 'quote' }, priceChange: { need: 'edit_prices', mod: 'quote' },
         };
         const STARTER_SETS = {
           sales: ['newCustomer', 'newProject', 'mail', 'price', 'quote', 'revise', 'outreach'],
@@ -2951,7 +2987,7 @@ canvas[data-home-whale]{display:none}
         };
         function Starters({ me, t, inputActions }) {
           // 清单按角色给; 权限这一层照留(角色清单里的事这个账号实际办不了时不显示, 例如权限在 CRM 里被调过)
-          const list = starterSet(me).map((k) => ({ k, ...STARTER_DEFS[k] })).filter((x) => starterAllowed(x.need, me));
+          const list = starterSet(me).map((k) => ({ k, ...STARTER_DEFS[k] })).filter((x) => starterAllowed(x.need, me) && (!x.mod || modOn(me, x.mod)));
           const counts = me.counts || {};
           if (!list.length) return null;
           return h(React.Fragment, null,
@@ -2981,7 +3017,7 @@ canvas[data-home-whale]{display:none}
             const me = connected();
             if (!me) return [];
             const q = text(req.query).trim().toLowerCase();
-            const [home, table] = await Promise.all([me.role === 'inquiry' ? null : atHome(), atTable()]);
+            const [home, table] = await Promise.all([me.role === 'inquiry' ? null : atHome(), modOn(me, 'quote') ? atTable() : null]);
             if (req.signal && req.signal.aborted) return [];
             const out = [];
             const customers = arr(home && home.customers && home.customers.items).filter((c) => hit(q, c.name, c.country)).slice(0, q ? 6 : 4);
@@ -3004,7 +3040,7 @@ canvas[data-home-whale]{display:none}
             const me = connected();
             if (!me || req.position !== 'leading') return [];
             const q = text(req.query).trim().toLowerCase();
-            return SLASH_ORDER.filter((k) => starterAllowed(SLASH_DEFS[k].need, me) && hit(q, k, tr(`st.${k}`), tr(`st.${k}.d`)))
+            return SLASH_ORDER.filter((k) => starterAllowed(SLASH_DEFS[k].need, me) && (!SLASH_DEFS[k].mod || modOn(me, SLASH_DEFS[k].mod)) && hit(q, k, tr(`st.${k}`), tr(`st.${k}.d`)))
               .map((k) => ({ name: tr(`st.${k}`), description: tr(`st.${k}.d`), icon: iconOf(SLASH_ICON[k]), section: tr('slash.title'), value: k }));
           },
           onPick(pick) { const k = text(pick.candidate.value); return SLASH_DEFS[k] ? { text: tr(`st.${k}.d`) } : undefined; },
@@ -3047,14 +3083,20 @@ canvas[data-home-whale]{display:none}
 
         // ---------- 主区「今日」页 ----------
         /** 有 Key 但 CRM 一时连不上: 说清楚 Key 还在、不用重填, 给一个重试(不出填 Key 的表单, 免得以为 Key 掉了)。 */
-        function Unreachable({ t }) {
+        // v0.32(用户 12-28): 连不上也要有出路——地址填错了(或那台 CRM 已经不在了)光重试没用, 所以写明正在连哪个地址(不是公司正式地址时), 并可以就地换 Key / 地址。
+        function Unreachable({ t, state, bare }) {
           const [busy, setBusy] = useState(false);
+          const [change, setChange] = useState(!!PREVIEW.connChange);
           const retry = () => { if (busy) return; setBusy(true); loadConn(true).then(() => setBusy(false), () => setBusy(false)); };
-          return h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert', style: { marginTop: 20 } },
-            h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('conn.down')),
-            h('button', { type: 'button', className: 'rgbsd-btn', disabled: busy, onClick: retry }, busy ? t('loading') : t('retry')));
+          const url = text((state && state.base_url) || '').replace(/\/+$/, ''), custom = url && url !== OFFICIAL_URL;
+          return h(React.Fragment, null,
+            h('div', { className: 'rgbsd-banner rgbsd-row', role: 'alert', style: { marginTop: 20 } },
+              h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('conn.down'), custom ? ` ${t('conn.at', { url })}` : ''),
+              h('button', { type: 'button', className: 'rgbsd-btn', disabled: busy, onClick: retry }, busy ? t('loading') : t('retry')),
+              change ? null : h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => setChange(true) }, t('conn.change'))),
+            change ? h('div', { style: { marginTop: bare ? 14 : 0 } }, h(ConnectForm, { t, state: { base_url: OFFICIAL_URL }, bare, title: t('conn.change') })) : null);
         }
-        function ConnectForm({ t, state }) {
+        function ConnectForm({ t, state, bare, title }) {
           const [key, setKey] = useState('');
           const [url, setUrl] = useState(state.base_url || '');
           const [busy, setBusy] = useState(false);
@@ -3068,8 +3110,8 @@ canvas[data-home-whale]{display:none}
               (err) => { setError(err.message); setBusy(false); });
           };
           return h('form', { className: 'rgbsd-form', onSubmit: submit },
-            h('h2', { className: 'rgbsd-title', style: { margin: 0 } }, t('connect.title')),
-            h('p', { className: 'rgbsd-sec', style: { margin: '6px 0 0' } }, t('connect.lead')),
+            bare ? null : h('h2', { className: 'rgbsd-title', style: { margin: 0 } }, title || t('connect.title')),
+            h('p', { className: 'rgbsd-sec', style: { margin: bare ? 0 : '6px 0 0' } }, t('connect.lead')),
             h('label', { className: 'rgbsd-field' }, h('span', null, t('connect.key')),
               h('input', { className: 'rgbsd-input', type: 'password', autoComplete: 'off', spellCheck: false, value: key, placeholder: 'rgbs_…', onChange: (e) => setKey(e.target.value) })),
             webUrl(url.trim()) ? h('a', { href: `${url.trim().replace(/\/+$/, '')}/desk-key`, target: '_blank', rel: 'noreferrer', className: 'rgbsd-ter', style: { fontSize: 12, display: 'inline-block', marginTop: 6 } }, `${t('connect.get')} ↗`) : null,
@@ -3308,6 +3350,7 @@ canvas[data-home-whale]{display:none}
           if (!data) return h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'));
           const who2 = data.me || me;
           const sales = who2.role !== 'inquiry';
+          const mailOn = modOn(who2, 'email'), quoteOn = modOn(who2, 'quote'); // 模块没装: 相应的数字和按钮不出现
           const boss = isBoss(who2), sd = (boss && data.sales_data && data.sales_data.kpis) || null;
           const c = who2.counts || {};
           const drafts = arr(data.quotes && data.quotes.items).filter((x) => /草稿|draft/i.test(text(x.status_label)) && !/作废|void/i.test(text(x.status_label)));
@@ -3322,20 +3365,20 @@ canvas[data-home-whale]{display:none}
                 h('p', null, `${now.toLocaleDateString(t('home.locale'), { month: 'long', day: 'numeric', weekday: 'long' })} · ${who(who2, t)}`)),
               sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.logDraft')) }, h(Icon, { name: 'follow', size: 15 }), t('starter.log')) : null,
               sales ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m', onClick: () => ask(sayT(t, 'starter.customerDraft')) }, h(Icon, { name: 'customer', size: 15 }), t('starter.customer')) : null,
-              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, h(Icon, { name: 'quote', size: 15 }), t('home.say.quote'))),
+              quoteOn ? h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-m rgbsd-btn-solid', onClick: () => ask(sayT(t, 'home.say.quoteDraft')) }, h(Icon, { name: 'quote', size: 15 }), t('home.say.quote')) : null),
             hint ? h('div', { className: 'rgbsd-sec', role: 'status', style: { fontSize: 12, marginBottom: 8 } }, hint) : null,
             boss ? h('div', { className: 'rgbsd-kpis' },
-              kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve'),
+              quoteOn ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve') : null,
               kpi(t('home.kpi.a'), c.a_unread, t('home.kpi.a.note'), () => go.page('aupdates'), 'project'),
-              kpi(t('home.kpi.binq'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.binq.note'), () => go.page('binq'), 'inbox'),
+              mailOn ? kpi(t('home.kpi.binq'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.binq.note'), () => go.page('binq'), 'inbox') : null,
               kpi(t('home.kpi.open'), sd ? sd.open : 0, t('home.kpi.open.note'), () => go.page('bsales'), 'chart'),
-              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote'))
+              quoteOn ? kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote') : null)
             : h('div', { className: 'rgbsd-kpis' },
               sales ? kpi(t('count.followups'), c.followups_due, t('home.kpi.followups'), () => go.list('followups'), 'follow') : null,
-              sales ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => go.list('inquiries'), 'inbox') : null,
-              sales ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => go.list('review'), 'mail') : null,
+              sales && mailOn ? kpi(t('count.inquiries'), c.new_inquiries, waiting ? t('home.kpi.inq.wait', { n: waiting }) : t('home.kpi.inq'), () => go.list('inquiries'), 'inbox') : null,
+              sales && mailOn ? kpi(t('count.review'), c.review_emails, t('home.kpi.review'), () => go.list('review'), 'mail') : null,
               !sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve') : null,
-              kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote'),
+              quoteOn ? kpi(t('home.kpi.drafts'), drafts.length, t('home.kpi.drafts.note'), () => go.list('drafts'), 'quote') : null,
               sales && (who2.can || {}).approve ? kpi(t('home.kpi.approve'), data.approvals ? (data.approvals.total || 0) : c.approvals, t('home.kpi.approve.note'), () => go.approval(), 'approve') : null),
             // 左右两栏按行对齐(用户 12-17: 内容权重不变, 只理排版): 同一行两块等高、翻页条贴底; 哪一栏少一块, 它的最后一块就占满剩下的行, 两栏底边齐平
             (() => {
@@ -3357,10 +3400,8 @@ canvas[data-home-whale]{display:none}
         }
 
         // 侧栏拆成四个独立入口(用户 12-17): 工作台 / 价格表 / 报价与 PI / 客户, 各是一页; 页头(标志、主题开关、连接状态)四页共用
-        function PageInner({ t, view: fixed }) {
-          const c = useStore(conn);
-          const view = PREVIEW.view || fixed || 'home'; // home | prices | docs | customers
-          useEffect(() => { loadConn(true); }, []);
+        // 新版本提示与一键更新: 业务台页面顶部和「插件 → 设置」里共用(v0.32, DSH 0.4 起插件有了自己的设置页)
+        function useUpdate() {
           // 有没有新版本(成品仓库里的版本号比本机的新): 给出安装地址, 在 DSH 插件页重新添加一次即更新
           const [upd, setUpd] = useState(PREVIEW.update || null);
           const [copied, setCopied] = useState(false);
@@ -3389,6 +3430,27 @@ canvas[data-home-whale]{display:none}
               (e) => { if (e instanceof TypeError || /^HTTP /.test(e.message)) watchUpdate(); else { setUpdErr(e.message); setPhase('failed'); } });
           };
           const copySpec = () => { try { navigator.clipboard.writeText(text(upd.spec)); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch (e) { /* 复制不了就照着地址手填 */ } };
+          return { upd, phase, updErr, copied, runUpdate, copySpec };
+        }
+        function UpdateBar({ t, u }) {
+          const { upd, phase, updErr, copied, runUpdate, copySpec } = u;
+          return (upd && upd.newer ? h('div', { className: 'rgbsd-update', role: 'status' },
+            phase === 'running' ? h(React.Fragment, null, h('span', { className: 'rgbsd-sync' }, h('i', null)), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('upd.running')))
+              : phase === 'restart' ? h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.restart')))
+                : h(React.Fragment, null,
+                  h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.title', { latest: text(upd.latest) })),
+                    h('span', { className: 'rgbsd-sec' }, ` ${phase === 'failed' ? (updErr || t('upd.failed')) : upd.auto ? t('upd.now', { current: text(upd.current) }) : t('upd.how', { current: text(upd.current) })}`)),
+                  !upd.auto || phase === 'failed' ? h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)) : null,
+                  !upd.auto || phase === 'failed' ? h('button', { type: 'button', className: 'rgbsd-btn' + (upd.auto ? ' rgbsd-btn-ghost' : ''), onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy')) : null,
+                  upd.auto ? h('button', { type: 'button', className: 'rgbsd-btn', onClick: runUpdate }, phase === 'failed' ? t('upd.retry') : t('upd.run')) : null))
+            : upd && upd.done ? h('div', { className: 'rgbsd-update', role: 'status' }, h('span', { className: 'rgbsd-wrap rgbsd-grow rgbsd-sec' }, t('upd.done', { version: text(upd.done) }))) : null);
+        }
+
+        function PageInner({ t, view: fixed }) {
+          const c = useStore(conn);
+          const view = PREVIEW.view || fixed || 'home'; // home | prices | docs | customers
+          useEffect(() => { loadConn(true); }, []);
+          const u = useUpdate();
           const disconnect = () => {
             if (!window.confirm(t('disconnect.confirm'))) return;
             api('/disconnect', {}).then(() => { dropSnap(); conn.set({ status: 'ready', connected: false, base_url: c.base_url }); }, () => {});
@@ -3406,23 +3468,14 @@ canvas[data-home-whale]{display:none}
               c.status === 'ready' && c.connected ? h(React.Fragment, null,
                 h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, minWidth: 0 } }, h('span', { className: 'rgbsd-dot' }), h('span', { className: 'rgbsd-sec rgbsd-wrap', style: { fontSize: 12 } }, `${who(c.me || {}, t)} · ${t('connected')}`)),
                 h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: disconnect }, t('disconnect'))) : null),
-            upd && upd.newer ? h('div', { className: 'rgbsd-update', role: 'status' },
-              phase === 'running' ? h(React.Fragment, null, h('span', { className: 'rgbsd-sync' }, h('i', null)), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, t('upd.running')))
-                : phase === 'restart' ? h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.restart')))
-                  : h(React.Fragment, null,
-                    h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('upd.title', { latest: text(upd.latest) })),
-                      h('span', { className: 'rgbsd-sec' }, ` ${phase === 'failed' ? (updErr || t('upd.failed')) : upd.auto ? t('upd.now', { current: text(upd.current) }) : t('upd.how', { current: text(upd.current) })}`)),
-                    !upd.auto || phase === 'failed' ? h('code', { className: 'rgbsd-update-spec' }, text(upd.spec)) : null,
-                    !upd.auto || phase === 'failed' ? h('button', { type: 'button', className: 'rgbsd-btn' + (upd.auto ? ' rgbsd-btn-ghost' : ''), onClick: copySpec }, copied ? t('upd.copied') : t('upd.copy')) : null,
-                    upd.auto ? h('button', { type: 'button', className: 'rgbsd-btn', onClick: runUpdate }, phase === 'failed' ? t('upd.retry') : t('upd.run')) : null))
-              : upd && upd.done ? h('div', { className: 'rgbsd-update', role: 'status' }, h('span', { className: 'rgbsd-wrap rgbsd-grow rgbsd-sec' }, t('upd.done', { version: text(upd.done) }))) : null,
+            h(UpdateBar, { t, u }),
             c.status === 'ready' && c.connected && (c.me || {}).demo ? h('div', { className: 'rgbsd-update rgbsd-demo', role: 'status' },
               h(Icon, { name: 'warn', size: 16 }), h('span', { className: 'rgbsd-wrap rgbsd-grow' }, h('b', null, t('demo.bar')), h('span', { className: 'rgbsd-sec' }, ` ${t('demo.note')}`))) : null,
             c.status !== 'ready' ? h('div', { className: 'rgbsd-ter', style: { marginTop: 20 } }, t('loading'))
-              : c.connected ? (view === 'prices' ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} })
-                : view === 'approvals' && canCode(c.me) ? h(ApprovalsView, { t }) : view === 'bsales' && isBoss(c.me) ? h(BossSalesView, { t }) : view === 'aupdates' && isBoss(c.me) ? h(BossUpdatesView, { t }) : view === 'binq' && isBoss(c.me) ? h(BossInquiriesView, { t })
+              : c.connected ? (view === 'prices' && modOn(c.me, 'quote') ? h(PricesView, { t, me: c.me || {} }) : view === 'docs' && modOn(c.me, 'quote') ? h(DocsView, { t, me: c.me || {} }) : view === 'customers' ? h(CustomersView, { t, me: c.me || {} })
+                : view === 'approvals' && canCode(c.me) ? h(ApprovalsView, { t }) : view === 'bsales' && isBoss(c.me) ? h(BossSalesView, { t }) : view === 'aupdates' && isBoss(c.me) ? h(BossUpdatesView, { t }) : view === 'binq' && isBoss(c.me) && modOn(c.me, 'email') ? h(BossInquiriesView, { t })
                   : h(Today, { t, me: c.me || {} }))
-                : c.unreachable ? h(Unreachable, { t }) : h(ConnectForm, { t, state: c }))));
+                : c.unreachable ? h(Unreachable, { t, state: c }) : h(ConnectForm, { t, state: c }))));
         }
         const pageOf = (view) => (props) => h(Boundary, null, h(PageInner, { ...props, view }));
 
@@ -4560,6 +4613,53 @@ canvas[data-home-whale]{display:none}
             sub ? h('span', { className: 'rgbsd-hero-s' }, sub) : null);
         }
 
+        // ---------- 「插件 → 业务台 → 设置」里的一块(DSH 0.4 起; v0.32) ----------
+        // 与业务台页头是同一套东西(连接 / 配色 / 更新), 只是换了个地方也能办; 0.3 没有这个位置, 登记了也不会出现。
+        function SettingsInner({ t, view }) {
+          const c = useStore(conn);
+          const themed = useStore(themeOn);
+          const u = useUpdate();
+          useEffect(() => { loadConn(false); }, []);
+          if (view === 'summary') return t('set.summary');
+          const ready = c.status === 'ready', on = ready && c.connected;
+          const disconnect = () => {
+            if (!window.confirm(t('disconnect.confirm'))) return;
+            api('/disconnect', {}).then(() => { dropSnap(); conn.set({ status: 'ready', connected: false, base_url: c.base_url }); }, () => {});
+          };
+          const custom = on && c.base_url && c.base_url.replace(/\/+$/, '') !== OFFICIAL_URL;
+          const upd = u.upd;
+          const row = (key, title, desc, control) => h('div', { key, className: 'rgbsd-set-row' },
+            h('div', { className: 'rgbsd-set-txt' }, h('div', { className: 'rgbsd-set-h' }, title), desc ? h('div', { className: 'rgbsd-set-d' }, desc) : null),
+            control || null);
+          return h('div', { className: 'rgbsd rgbsd-set' },
+            row('conn', t('set.conn'),
+              !ready ? t('loading') : on ? [`${who(c.me || {}, t)} · ${t('connected')}`, custom ? t('set.conn.at', { url: text(c.base_url) }) : ''].filter(Boolean).join(' · ') : c.unreachable ? '' : t('set.conn.off'),
+              on ? h('button', { type: 'button', className: 'rgbsd-btn', onClick: disconnect }, t('disconnect')) : null),
+            ready && !on ? h('div', { key: 'connf', className: 'rgbsd-set-sub' }, c.unreachable ? h(Unreachable, { t, state: c, bare: true }) : h(ConnectForm, { t, state: c, bare: true })) : null,
+            themeState.apply || PREVIEW.themeSwitch ? row('theme', t('set.theme'), t('set.theme.d'),
+              h('button', { type: 'button', className: 'rgbsd-set-swbtn', role: 'switch', 'aria-checked': themed, 'aria-label': t('set.theme'), onClick: () => setTheme(!themed) }, h('span', { className: 'rgbsd-sw', 'data-on': themed ? '' : undefined }))) : null,
+            row('ver', t('set.ver'),
+              !upd ? t('set.ver.checking') : `${t('set.ver.cur', { v: text(upd.current) })} · ${upd.newer ? t('set.ver.new', { latest: text(upd.latest) }) : t('set.ver.latest')}`, null),
+            upd && (upd.newer || upd.done) ? h('div', { key: 'updb', className: 'rgbsd-set-sub' }, h(UpdateBar, { t, u })) : null,
+            nav.open ? row('open', t('set.open.h'), t('set.open.d'), h('button', { type: 'button', className: 'rgbsd-btn', onClick: () => { try { nav.open(); } catch (e) { /* 打不开就算了 */ } } }, t('set.open'))) : null);
+        }
+        const SettingsBlock = (props) => h(Boundary, null, h(SettingsInner, props));
+        // 启用插件之后的一句引导: 没填 Key 才出现; 填过的(或正在读)不打扰
+        function ActivationInner({ t, onDismiss, onOpenDetails }) {
+          const c = useStore(conn);
+          useEffect(() => { loadConn(false); }, []);
+          const need = c.status === 'ready' && !c.connected && !c.unreachable;
+          useEffect(() => { if (c.status === 'ready' && !need) { try { onDismiss(); } catch (e) { /* 已关 */ } } }, [c.status, need]);
+          if (!need) return null;
+          return h('div', { className: 'rgbsd rgbsd-act', role: 'dialog', 'aria-label': t('act.title') },
+            h('div', { className: 'rgbsd-act-h' }, t('act.title')),
+            h('div', { className: 'rgbsd-act-b' }, t('act.body')),
+            h('div', { className: 'rgbsd-act-f' },
+              h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', onClick: onDismiss }, t('act.later')),
+              h('button', { type: 'button', className: 'rgbsd-btn', onClick: onOpenDetails }, t('act.go'))));
+        }
+        const ActivationCard = (props) => h(Boundary, null, h(ActivationInner, props));
+
         // ---------- 注册 ----------
         // 每个位置单独注册: 某一处注册失败只影响它自己, 不拖垮其余界面
         const reg = (slot, options, component) => {
@@ -4570,7 +4670,10 @@ canvas[data-home-whale]{display:none}
           }
         };
         const PAGES = [[PANEL, 'home', 'desk'], [`${PANEL}-prices`, 'prices', 'price'], [`${PANEL}-docs`, 'docs', 'quote'], [`${PANEL}-customers`, 'customers', 'customer']];
+        // 价格表、报价与 PI 属于 CRM 的报价模块: 模块没装就不摆这两个入口(用户 12-28), 登记放到下面跟着连接状态走; 工作台和客户两页常在
+        const MODULE_PAGES = { prices: 'quote', docs: 'quote' };
         PAGES.forEach(([id, view, icon], i) => {
+          if (MODULE_PAGES[view]) return;
           reg('main', { key: id }, pageOf(view));
           reg('sidebar.panellist', { id, order: 5 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
         });
@@ -4578,15 +4681,20 @@ canvas[data-home-whale]{display:none}
         // 权限要连上 CRM 才知道, 所以跟着连接状态登记 / 撤掉; 上次的结果记在本机, 下次一开就先摆出来, 不用等。
         const SEEN_KEY = 'rgbsd.pages';
         const lastPages = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { return []; } };
-        const allowedPage = { approvals: canCode, bsales: isBoss, aupdates: isBoss, binq: isBoss };
+        const allowedPage = { approvals: canCode, bsales: isBoss, aupdates: isBoss, binq: (me) => isBoss(me) && modOn(me, 'email') };
         const pageOn = (view) => { const c = conn.get(); return c.status === 'ready' && !c.unreachable ? !!(c.connected && allowedPage[view](c.me)) : lastPages().includes(view); };
+        // 模块页(价格表 / 报价与 PI): 平时一直在(没连接时点进去是连接页, 与原来一样); 只有连上了、CRM 说这个模块没装, 才撤掉。上次撤过的记在本机, 下次一开就先不摆。
+        const OFF_KEY = 'rgbsd.pagesOff';
+        const lastOff = () => { try { return JSON.parse(localStorage.getItem(OFF_KEY) || '[]'); } catch (e) { return []; } };
+        const modulePageOn = (view) => { const c = conn.get(); return c.status === 'ready' && !c.unreachable ? !(c.connected && !modOn(c.me, MODULE_PAGES[view])) : !lastOff().includes(view); };
+        try { conn.subscribe(() => { const c = conn.get(); if (c.status !== 'ready' || c.unreachable) return; try { localStorage.setItem(OFF_KEY, JSON.stringify(Object.keys(MODULE_PAGES).filter((v) => c.connected && !modOn(c.me, MODULE_PAGES[v])))); } catch (e) { /* 存不了就每次等连接 */ } }); } catch (e) { /* 忽略 */ }
         try { conn.subscribe(() => { const c = conn.get(); if (c.status !== 'ready' || c.unreachable) return; try { localStorage.setItem(SEEN_KEY, JSON.stringify(Object.keys(allowedPage).filter((v) => c.connected && allowedPage[v](c.me)))); } catch (e) { /* 存不了就每次等连接 */ } }); } catch (e) { /* 忽略 */ }
         const regWhen = (slot, view, options, component) => {
           try {
             ctx.slots.inject(slot, () => {
               let off = null;
               const sync = () => {
-                const on = pageOn(view);
+                const on = MODULE_PAGES[view] ? modulePageOn(view) : pageOn(view);
                 if (on && !off) { try { off = ctx.slots.register({ name: slot, locale: NS, ...options }, component) || (() => {}); } catch (e) { try { console.warn('[rgbs-sales-desk] slot registration failed:', slot, view, e); } catch (e2) { /* 无 console */ } } }
                 else if (!on && off) { try { off(); } catch (e) { /* 已撤 */ } off = null; }
               };
@@ -4598,12 +4706,20 @@ canvas[data-home-whale]{display:none}
             try { console.warn('[rgbs-sales-desk] slot registration failed:', slot, view, e); } catch (e2) { /* 无 console */ }
           }
         };
+        PAGES.forEach(([id, view, icon], i) => {
+          if (!MODULE_PAGES[view]) return;
+          regWhen('main', view, { key: id }, pageOf(view));
+          regWhen('sidebar.panellist', view, { id, order: 5 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
+        });
         [['approvals', 'approve'], ['bsales', 'chart'], ['aupdates', 'project'], ['binq', 'inbox']].forEach(([view, icon], i) => {
           const id = PAGE_ID[view];
           regWhen('main', view, { key: id }, pageOf(view));
           regWhen('sidebar.panellist', view, { id, order: 9 + i, label: () => tr(`nav.${view}`) }, ({ size }) => h(Icon, { name: icon, size }));
           if (view !== 'bsales') regWhen('sidebar.panellist.trailing', view, { id }, () => h(Boundary, null, h(NavCount, { view })));
         });
+        // DSH 0.4 的插件详情页: 设置标签里放连接 / 配色 / 版本; 启用后没填 Key 的给一句引导。键 = 包名
+        reg('plugins.bundle.config', { key: '@rgbs/sales-desk' }, SettingsBlock);
+        reg('plugins.bundle.activation', { key: '@rgbs/sales-desk' }, ActivationCard);
         reg('sidebar.session.row.leading', { id: 'rgbs-desk-mark' }, SessionMarkSafe);
         // chain 槽: select 返回非空就由我们来写这句提示; 优先级取小, 排在自带提示之前
         reg('conversation.input.placeholder', { id: 'rgbs-desk-hint', priority: -10, select: () => true }, InputHint);

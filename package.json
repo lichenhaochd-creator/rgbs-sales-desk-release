@@ -1,9 +1,9 @@
 {
   "name": "@rgbs/sales-desk",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "private": true,
   "type": "module",
-  "description": "RGBs 业务台：业务员用对话办 CRM 的事。",
+  "description": "RGBs 业务台：在对话里办公司 CRM 的事。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -17,10 +17,11 @@
     "assets",
     "cordis.patch.yml",
     "locale/*.json",
+    "about",
     "icon.png"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": ">=0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {
