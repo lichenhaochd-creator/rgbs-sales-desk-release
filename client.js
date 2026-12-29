@@ -310,6 +310,11 @@ window.__ModuleLoader__.load({
       'qf.install.tbc': "待确认",
       'qf.spare': "收费备品",
       'qf.free': "免费备品按规则自动送：{s}",
+      'qf.free.perSet': "免费备品按规则每套送：{s}",
+      'qf.free.merged': "免费备品同型号 {n} 套合并算，一共送：{s}",
+      'qf.free.follower': "免费备品已并到第 {n} 套屏合计",
+      'qf.freeMerge': "免费备品",
+      'qf.freeMerge.label': "同型号多套合并算（加在一起按 1% 算一次）",
       'qf.free.module': "模组 {n} 块",
       'qf.free.psu': "电源 {n} 个",
       'qf.free.card': "接收卡 {n} 个",
@@ -802,6 +807,11 @@ window.__ModuleLoader__.load({
       'qf.install.tbc': "To be confirmed",
       'qf.spare': "Paid spares",
       'qf.free': "Free spares are added by rule: {s}",
+      'qf.free.perSet': "Free spares added by rule, per set: {s}",
+      'qf.free.merged': "Free spares pooled over {n} sets of this model, in total: {s}",
+      'qf.free.follower': "Free spares are pooled under screen {n}",
+      'qf.freeMerge': "Free spares",
+      'qf.freeMerge.label': "Pool same-model sets (1% of the combined quantity, once)",
       'qf.free.module': "{n} modules",
       'qf.free.psu': "{n} PSU",
       'qf.free.card': "{n} receiving cards",
@@ -2188,7 +2198,8 @@ canvas[data-home-whale]{display:none}
           const vendors = [...new Set(arr(c.controller.list).map((a) => a.vendor))];
           const picked = arr(b.controllers);
           const hasMore = c.layout.half_ok || (c.card && !c.card.fixed && arr(c.card.list).length) || (c.cut && c.cut.support) || arr(c.options).length || c.loose_module_usd != null || c.warranty_std != null || !!pw;
-          const free = c.spare.free || {};
+          const free = c.spare.free_sent || c.spare.free || {}; // free_sent = 实际送的(网页上改少过的按改后的数, CRM 12-29 起有); 旧 CRM 只有规则值 free
+          const fmg = c.spare.free_merge || null; // 免费备品合并算(CRM 12-29): 有值 = 这套屏已合并, lead 那套列全组合计
           const freeText = [free.module != null ? t('qf.free.module', { n: free.module }) : '', free.psu != null ? t('qf.free.psu', { n: free.psu }) : '', free.card != null ? t('qf.free.card', { n: free.card }) : '', free.hub != null ? t('qf.free.hub', { n: free.hub }) : ''].filter(Boolean).join(' · ');
           return h('div', { className: 'rgbsd-qscreen' },
             h('div', { className: 'rgbsd-row', style: { alignItems: 'baseline' } },
@@ -2225,7 +2236,7 @@ canvas[data-home-whale]{display:none}
                 arr(c.layout.installations).includes(b.installation) ? null : h('option', { value: b.installation || '' }, t('qf.install.tbc')),
                 arr(c.layout.installations).map((n) => h('option', { key: n, value: n }, n)))) : null,
             // 收费备品
-            h(QRow, { label: t('qf.spare'), hint: freeText ? t('qf.free', { s: freeText }) : null },
+            h(QRow, { label: t('qf.spare'), hint: fmg && !fmg.lead ? t('qf.free.follower', { n: fmg.lead_screen }) : freeText ? (fmg ? t('qf.free.merged', { n: fmg.sets, s: freeText }) : t(x.sets > 1 ? 'qf.free.perSet' : 'qf.free', { s: freeText })) : null },
               h('div', { className: 'rgbsd-row', style: { gap: 12 } }, arr(c.spare.items).map((it) => {
                 // 每项二选一: 按比例, 或按每套个数。切到「个数」先放 1, 切回「比例」把个数清掉
                 const byQty = b.spare[it.qty_key] != null;
@@ -2338,7 +2349,9 @@ canvas[data-home-whale]{display:none}
                   hd.has_freight ? h('span', { className: 'rgbsd-row', style: { gap: 4, flexWrap: 'nowrap' } }, h('span', { className: 'rgbsd-sec', style: { fontSize: 12 } }, t('qf.freight')), h(NumBox, { value: body.freight_usd || null, placeholder: 0, min: 0, width: 80, suffix: 'USD', onCommit: (n) => setHead({ freight_usd: n || undefined }) })) : null)),
               h(QRow, { label: t('qf.lead') }, h(TextBox, { value: body.lead_time || '', placeholder: '30 days after receipt of deposit', onCommit: (v) => setHead({ lead_time: v || undefined }) })),
               h(QRow, { label: t('qf.valid') }, h('div', { className: 'rgbsd-row' }, h(NumBox, { value: body.valid_days, min: 1, max: 365, width: 56, suffix: t('qf.days'), onCommit: (n) => setHead({ valid_days: n || 30 }) }),
-                h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('qf.warrantyHead', { w: text(hd.warranty) }))))),
+                h('span', { className: 'rgbsd-ter', style: { fontSize: 12 } }, t('qf.warrantyHead', { w: text(hd.warranty) })))),
+              form.free_spare_merge && (form.free_spare_merge.available || form.free_spare_merge.on) ? h(QRow, { label: t('qf.freeMerge') },
+                h('label', { className: 'rgbsd-check' }, h('input', { type: 'checkbox', checked: !!body.free_spare_merge, onChange: (e) => setHead({ free_spare_merge: e.target.checked }) }), h('span', { className: 'rgbsd-wrap' }, t('qf.freeMerge.label')))) : null),
             h('button', { type: 'button', className: 'rgbsd-btn rgbsd-btn-ghost', style: { paddingLeft: 0, marginTop: 4 }, onClick: () => setLines(!lines) }, `${lines ? '▾' : '▸'} ${t('qf.lines', { n: lineCount })}`),
             lines ? h('div', { style: { maxHeight: 360, overflowY: 'auto' } },
               arr(form.screens).map((x, si) => h('div', { key: si }, arr(form.screens).length > 1 ? h('div', { className: 'rgbsd-ter', style: { fontSize: 12, marginTop: 4 } }, text(x.model)) : null, arr(x.lines).map((l, k) => lineRow(l, k, si)))),
